@@ -22,7 +22,7 @@ One goal, two human gates, one long run. The human and the agent iterate on the 
 - `events.jsonl` — append-only, one JSON event per line: dispatches, verification verdicts with reasons, redispatches, discoveries, blocks, human answers, stops. Schema in `references/events.md`. Record only; it is the raw material for measuring runs and, later, learning from them.
 - `next.md` — resume pointer: what is in flight, what is ready next.
 - `report.html` — live oversight view, built from the bundled template; contract below.
-- The workspace stays **out of git**: gitignore it (and add formatter ignores) at admission — a tracked workspace pollutes every work-branch diff. Durability comes from code commits, graduation, and the report. On graduation, distill through `/to-ctx`, then archive the directory instead of deleting it: keep `goal.md`, `ledger.json`, `events.jsonl`, `log.md` and the final `report.html`, because later runs learn from them.
+- The workspace stays **out of git**: gitignore it (and add formatter ignores) at admission — a tracked workspace pollutes every work-branch diff. Durability comes from code commits, graduation, and the report. On graduation, distill through `/to-ctx` (and run `/adlc-doctor` lite if the run changed repository contracts), then archive the directory instead of deleting it: keep `goal.md`, `ledger.json`, `events.jsonl`, `log.md` and the final `report.html`, because later runs learn from them.
 
 ## Gate 1 — Spec (interactive; iterate as long as it takes)
 
@@ -30,7 +30,9 @@ One goal, two human gates, one long run. The human and the agent iterate on the 
    - every Done-when clause names a runnable check — no check, no entry;
    - non-goals and invariants written;
    - the **authorization envelope** — what the run may do unattended. Default: committing to work branches, opening PRs, pushing its own branches — allowed; merging, deleting outside the workspace, sending anything external, spending — forbidden. Tighten or loosen only here, explicitly.
-   - the **verification setup** — ask once: which checks the orchestrator reruns itself, which acceptance items get a black-box verifier agent, and the verifier model tier (default: a mid-tier model);
+   - the **execution & verification setup** — ask once (deferring to the repo's `WORKFLOW.md` and `verify/README.md` when present) and record both the **verification tiers** and the **three-layer model policy** in `goal.md`:
+     - tier verification by DAG role instead of treating every ledger item like a merge-ready PR: reversible leaf items run fast mechanical checks, high-fanout contract items freeze compatibility assertions before downstream fan-out, and merge/milestone items get behavioral black-box `smoke` or `REVIEW.md` evaluation;
+     - confirm explicit model tiers for (1) **orchestrator**, (2) **execution workers** (recommended: cheaper than the orchestrator for bounded contract-shaped work), and (3) **black-box verifier** (default: mid-tier). If the spec is silent on any layer, ask rather than silently letting workers inherit the most expensive parent model;
    - the initial ledger, with dependencies.
 2. Refuse goals that fit one sitting — do them normally instead.
 3. On sign-off: write the workspace and start the run.
@@ -39,7 +41,7 @@ One goal, two human gates, one long run. The human and the agent iterate on the 
 
 - **Orchestrate, don't execute.** Load `/fan-out` and dispatch ledger items as task contracts to subagents; keep only the spec, the ledger, evidence summaries, and decisions in your own context — workers absorb the exploration noise. This is structural, not optional: a whole ledger's execution does not fit one context window.
 - **Schedule off the DAG**: dispatch the ready set (all deps passed); independent items in parallel — worktree isolation when they mutate the same repo; coupled clusters go to one worker.
-- **Verify before flipping**: worker claims are never evidence. Mechanical checks (tests, lint, build) — rerun them yourself. Behavioral acceptance — a black-box verifier subagent (the spec'd tier) that sees only the artifact and the acceptance criteria.
+- **Verify before flipping (single budget, no stacking)**: worker claims are never evidence, and each dispatched contract states its exact verification tier so `/fan-out` inherits it rather than adding duplicate verifiers. Rerun assigned mechanical checks (`unit` / targeted `gate`) yourself on leaf items; reserve black-box verifier subagents (seeing only the artifact and acceptance criteria) and independent `REVIEW.md` passes for behavioral/UX outcomes, contract cut-points, and milestone merges where mechanical checks leave blind spots.
 - **A failure buys one rewrite, never a repeat**: when a dispatched item fails — the worker errors out, or verification rejects its claim — redispatch it once with the contract rewritten around the failure evidence: what was attempted, which check failed, how it failed. Change the angle or change the worker; never resend the same contract verbatim. One tactical retry per item per dispatch round; if the retry fails too, the item counts as unmoved for stagnation accounting and the failure goes into `log.md` — it does not earn a third attempt in that round.
 - **Every flip appends an event and refreshes the report's data block** — the report is the human's live dashboard while the run is in flight.
 - **Discovery is expected**: new problems become new ledger items (`discovered-from`) and join the schedule. A question that would change the spec's direction becomes a blocked item with the question written down — and the run continues on every branch that does not depend on it.
@@ -70,4 +72,4 @@ The template already meets the contract; keep it that way:
 - Ledger rows are write-protected for the agent: flip `passes`, append `evidence`, add new items; rewording or deleting rows happens only in review, by the human.
 - `passes` flips on verification, not on code written.
 - A chat correction that contradicts a workspace file is written back in the same turn — otherwise the stale file wins.
-- Dependency direction: may use `/ctx-grill`, `/fan-out`, `/handoff`, and `/to-ctx`; long-horizon sits at the top of the graph and nothing invokes it.
+- Dependency direction: may use `/ctx-grill`, `/fan-out`, `/handoff`, `/to-ctx`, and optionally `/adlc-doctor` (lite on graduation); long-horizon sits at the top of the graph and nothing invokes it.

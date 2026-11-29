@@ -2,11 +2,11 @@
 
 [中文版](./INSTALL.zh-CN.md)
 
-Everything below installs `skills/`, the English pack. `skills-zh/` is its Chinese mirror, kept for reading rather than as a separate release; see [Reading the skills in Chinese](#reading-the-skills-in-chinese).
+Everything below installs `skills/`, the English pack (`v0.2.0`). `skills-zh/` is its 1:1 Chinese reading mirror rather than a separate release; see [Reading the skills in Chinese](#reading-the-skills-in-chinese).
 
 ## Install as ordinary skills
 
-This route works across agents supported by the `skills` CLI. Skills are installed without a plugin namespace, so you invoke `readout`, `handoff`, and the other skills by their own names.
+This route works across agents supported by the `skills` CLI. Skills are installed without a plugin namespace, so you invoke `/adlc-doctor`, `/long-horizon`, `/handoff`, and the other skills by their own names.
 
 ### Project install
 
@@ -28,7 +28,7 @@ The installer can target a specific agent with `-a`, for example `-a codex`, `-a
 
 ## Install as a plugin
 
-Plugin installation keeps the skills together under the `rondo` namespace. For example, `/long-horizon` becomes `/rondo:long-horizon` and `/handoff` becomes `/rondo:handoff`.
+Plugin installation keeps the skills together under the `rondo` namespace. For example, `/adlc-doctor` becomes `/rondo:adlc-doctor` and `/long-horizon` becomes `/rondo:long-horizon`.
 
 Codex:
 
@@ -46,11 +46,19 @@ claude plugin install rondo@rondo
 
 These are terminal commands. You do not need to start an interactive Codex or Claude Code session first.
 
+## First command after install (Step 1 first)
+
+Open any repository and diagnose its ADLC foundation first (read-only, zero edits):
+
+```text
+/adlc-doctor
+```
+
+If the repository already has `AGENTS.md` or `CLAUDE.md`, Rondo scores truncation risk, routing, hidden wrapper hacks, and cross-contract conflicts — and offers `/adlc-doctor deep` for a lossless refactor. If it has no setup yet, Rondo reports readiness gaps and offers `/adlc-doctor init` to propose minimal, proportional scaffolds. Once the repo foundation is in place, Layer 2 execution skills (`/ctx-grill`, `/ctx-research`, `/fan-out`, `/long-horizon`) work at full strength.
+
 ## Migrating from devai
 
-Rondo replaces the `devai` plugin namespace and the `dev-skills` marketplace name. It is a new plugin identity, so an existing installation does not automatically become `rondo@rondo`. Skill names and behavior stay the same; update saved plugin invocations such as `/devai:long-horizon` to `/rondo:long-horizon`.
-
-To migrate, replace the old plugin and marketplace with the new ones. These examples use the default user scope; for a Claude Code project or local installation, add the matching `--scope project` or `--scope local` to both plugin commands.
+Rondo replaces the legacy `devai` plugin namespace and the `dev-skills` marketplace name. Existing installations do not automatically become `rondo@rondo`; replace the old plugin and marketplace with the new ones (for Claude Code project or local installs, pass the matching `--scope project` or `--scope local`):
 
 Codex:
 
@@ -70,12 +78,12 @@ claude plugin marketplace add keli-wen/rondo
 claude plugin install rondo@rondo
 ```
 
-If you installed ordinary skills with `npx skills`, keep using `/long-horizon`, `/handoff`, and the other unnamespaced names. Use `keli-wen/rondo` for future installs; the skill directories keep their existing names.
+If you installed ordinary skills with `npx skills`, keep using `/long-horizon`, `/handoff`, and the other unnamespaced names, and re-run `npx skills@latest add keli-wen/rondo` to pick up `/adlc-doctor` and `v0.2.0` updates.
 
 For command details, see the [Codex plugin reference](https://learn.chatgpt.com/docs/developer-commands#codex-plugin), [Codex marketplace guide](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli), and [Claude Code plugin reference](https://code.claude.com/docs/en/plugins/cli-reference).
 
 ## Reading the skills in Chinese
 
-`skills-zh/` holds a Chinese mirror of every skill under the same names. It exists so Chinese-speaking users can read what each rule actually says; the agent itself does not need it. The English pack already mirrors the user's language when it replies, and it carries the Chinese-specific writing rules in `skills/readout/references/chinese.md`.
+`skills-zh/` holds a 1:1 Chinese mirror of every skill under the same names. It exists so Chinese-speaking users can read what each rule says; the agent itself does not need it. The English pack already mirrors the user's language when it replies, and it carries the Chinese-specific writing rules in `skills/readout/references/chinese.md`.
 
 The mirror follows `skills/` and has no install path of its own. Nothing stops you from installing it, but the skill names collide with the English pack, so remove one before adding the other.

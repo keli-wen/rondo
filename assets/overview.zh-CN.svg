@@ -1,164 +1,250 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="620" viewBox="0 0 880 620" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" role="img" aria-label="Rondo Skill 总览">
-  <title>Rondo Skill 总览</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="726" viewBox="0 0 980 726" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" role="img" aria-label="Rondo 两层 ADLC 架构">
+  <title>Rondo 两层 ADLC 架构</title>
   <style>
-    .surface { fill: #fcfcfb; stroke: rgba(11,11,11,0.10); }
-    .node    { fill: #ffffff; stroke: rgba(11,11,11,0.10); }
-    .frame   { fill: none; stroke: #898781; stroke-dasharray: 5 5; }
-    .ink  { fill: #0b0b0b; }
-    .ink2 { fill: #52514e; }
-    .muted { fill: #898781; }
-    .halo { paint-order: stroke; stroke: #fcfcfb; stroke-width: 4; }
-    .edge { fill: none; stroke: #898781; stroke-width: 1.6; }
+    .surface   { fill: #fcfcfb; stroke: rgba(11,11,11,0.10); }
+    .band1     { fill: rgba(15,143,114,0.055); stroke: rgba(15,143,114,0.42); stroke-width: 1.5; }
+    .band2     { fill: rgba(11,11,11,0.015); stroke: rgba(11,11,11,0.12); stroke-width: 1.2; }
+    .blueprint { fill: #ffffff; stroke: rgba(15,143,114,0.34); stroke-dasharray: 4 3; }
+    .pill      { fill: rgba(15,143,114,0.10); stroke: rgba(15,143,114,0.22); }
+    .node      { fill: #ffffff; stroke: rgba(11,11,11,0.11); }
+    .frame     { fill: none; stroke: #898781; stroke-dasharray: 5 5; }
+    .ink       { fill: #0b0b0b; }
+    .ink2      { fill: #52514e; }
+    .muted     { fill: #898781; }
+    .teal-ink  { fill: #0c745c; }
+    .halo      { paint-order: stroke; stroke: #fcfcfb; stroke-width: 4.5; }
+    .edge      { fill: none; stroke: #898781; stroke-width: 1.6; }
     .edge-soft { stroke-dasharray: 4 4; }
+    .edge-teal { fill: none; stroke: #0f8f72; stroke-width: 2; }
+    .acc-teal   { fill: #0f8f72; }
     .acc-blue   { fill: #2a78d6; }
     .acc-orange { fill: #eb6834; }
-    .acc-aqua   { fill: #1baf7a; }
-    .acc-yellow { fill: #eda100; }
+    .acc-violet { fill: #7e57c2; }
+    .acc-yellow { fill: #e59700; }
     .acc-mode   { fill: #898781; }
-    .label-bg   { fill: #fcfcfb; }
+    .badge1     { fill: #0f8f72; }
+    .badge2     { fill: #52514e; }
+    .badge-ink  { fill: #ffffff; }
+    .label-bg   { fill: #fafaf8; }
     .mono { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace; }
     @media (prefers-color-scheme: dark) {
-      .surface { fill: #1a1a19; stroke: rgba(255,255,255,0.10); }
-      .node    { fill: #232322; stroke: rgba(255,255,255,0.10); }
-      .ink  { fill: #ffffff; }
-      .ink2 { fill: #c3c2b7; }
-      .halo { stroke: #1a1a19; }
+      .surface   { fill: #1a1a19; stroke: rgba(255,255,255,0.10); }
+      .band1     { fill: rgba(40,184,145,0.08); stroke: rgba(40,184,145,0.45); }
+      .band2     { fill: rgba(255,255,255,0.02); stroke: rgba(255,255,255,0.12); }
+      .blueprint { fill: #202423; stroke: rgba(40,184,145,0.38); }
+      .pill      { fill: rgba(40,184,145,0.14); stroke: rgba(40,184,145,0.28); }
+      .node      { fill: #232322; stroke: rgba(255,255,255,0.11); }
+      .ink       { fill: #ffffff; }
+      .ink2      { fill: #c3c2b7; }
+      .teal-ink  { fill: #6be0be; }
+      .halo      { stroke: #1d1d1c; }
+      .edge-teal { stroke: #28b891; }
+      .acc-teal   { fill: #28b891; }
       .acc-blue   { fill: #3987e5; }
-      .acc-orange { fill: #d95926; }
-      .acc-aqua   { fill: #199e70; }
-      .acc-yellow { fill: #c98500; }
-      .label-bg   { fill: #1a1a19; }
+      .acc-orange { fill: #e06d42; }
+      .acc-violet { fill: #9c7be0; }
+      .acc-yellow { fill: #d99a1e; }
+      .badge1     { fill: #28b891; }
+      .badge2     { fill: #6e6d68; }
+      .badge-ink  { fill: #0e1c18; }
+      .label-bg   { fill: #1e1e1d; }
     }
   </style>
   <defs>
     <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
       <path d="M0,0 L7,3.5 L0,7 Z" fill="#898781"/>
     </marker>
+    <marker id="arrow-teal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#0f8f72"/>
+    </marker>
   </defs>
 
-  <rect class="surface" x="0.5" y="0.5" width="879" height="619" rx="14"/>
+  <rect class="surface" x="0.5" y="0.5" width="979" height="725" rx="14"/>
 
-  <text class="ink" x="32" y="44" font-size="19" font-weight="650">Skill 总览</text>
-  <text class="ink2" x="32" y="68" font-size="12.5">箭头表示依赖：一个 skill 只依赖比它更基础的 skill，因此不会成环；模式不在依赖链上，它切换的是 agent 的工作方式。</text>
+  <!-- 标题与核心愿景 -->
+  <text class="ink" x="32" y="40" font-size="19" font-weight="650">Rondo · 两层 ADLC 架构</text>
+  <text class="ink2" x="32" y="64" font-size="12.5">第一步建好 Agent-Native 仓库根基（ADLC 与自我进化的真正载体）；第二步在整洁的仓库上跑实证驱动的执行流。</text>
 
-  <!-- 模式：lowband 与 readout，卡片嵌在它们作用的范围上 -->
-  <rect class="frame" x="32" y="110" width="608" height="476" rx="12"/>
-  <rect class="label-bg" x="524" y="104" width="98" height="14"/>
-  <text class="ink2" x="530" y="115" font-size="11.5">切换 agent 行为</text>
+  <!-- ====================================================================== -->
+  <!-- 第一层：仓库 SETUP 与根基（母题 A · 最重要）                             -->
+  <!-- ====================================================================== -->
+  <rect class="band1" x="32" y="84" width="916" height="196" rx="12"/>
+  <rect class="badge1" x="50" y="99" width="58" height="21" rx="5"/>
+  <text class="badge-ink" x="79" y="113.5" font-size="11" font-weight="700" text-anchor="middle">第一步</text>
+  <text class="ink" x="118" y="114" font-size="14.5" font-weight="650">仓库 Setup 与根基层</text>
+  <text class="teal-ink" x="268" y="114" font-size="12" font-weight="500">母题 A · 最核心 —— 显式脚手架、只读诊断与持续沉淀</text>
+
+  <!-- 卡片：adlc-doctor -->
   <g>
-    <rect class="node" x="52" y="81" width="210" height="58" rx="9"/>
-    <rect class="acc-mode" x="62" y="95" width="4" height="30" rx="2"/>
-    <text class="mono ink" x="76" y="106" font-size="14" font-weight="600">lowband</text>
-    <text class="ink2" x="76" y="124" font-size="11">以低带宽模式工作</text>
-  </g>
-  <g>
-    <rect class="node" x="286" y="81" width="210" height="58" rx="9"/>
-    <rect class="acc-mode" x="296" y="95" width="4" height="30" rx="2"/>
-    <text class="mono ink" x="310" y="106" font-size="14" font-weight="600">readout</text>
-    <text class="ink2" x="310" y="124" font-size="11">提升 agent 回复的可读性</text>
-  </g>
-
-  <!-- 依赖边 -->
-  <path class="edge edge-soft" d="M400,214 C450,232 498,248 520,265" marker-end="url(#arrow)"/>
-  <path class="edge edge-soft" d="M268,214 C205,244 175,300 155,382" marker-end="url(#arrow)"/>
-  <path class="edge edge-soft" d="M240,188 C130,196 52,254 52,340 C52,430 110,510 148,528" marker-end="url(#arrow)"/>
-  <path class="edge edge-soft" d="M440,188 C560,196 626,254 626,320 C626,360 606,390 580,402" marker-end="url(#arrow)"/>
-  <path class="edge" d="M262,326 C240,352 195,368 165,383" marker-end="url(#arrow)"/>
-  <path class="edge" d="M376,326 C416,348 474,362 502,383" marker-end="url(#arrow)"/>
-  <path class="edge" d="M320,326 C332,380 332,450 276,500" marker-end="url(#arrow)"/>
-  <path class="edge" d="M160,444 C170,468 188,486 205,500" marker-end="url(#arrow)"/>
-  <path class="edge" d="M530,326 C529,346 528,364 528,382" marker-end="url(#arrow)"/>
-
-  <text class="muted halo" x="446" y="234" font-size="11">磨清规格</text>
-  <text class="muted halo" x="172" y="300" font-size="11" text-anchor="end">派发任务</text>
-  <text class="muted halo" x="150" y="184" font-size="11" text-anchor="end">结束交接</text>
-  <text class="muted halo" x="496" y="186" font-size="11">沉淀结论</text>
-  <text class="muted halo" x="452" y="348" font-size="11">归档结论</text>
-  <text class="muted halo" x="338" y="432" font-size="11">任务交接</text>
-  <text class="muted halo" x="180" y="482" font-size="11" text-anchor="end">升级为交接</text>
-  <text class="muted halo" x="538" y="352" font-size="11">写回决定</text>
-
-  <!-- 第零层：长程执行 -->
-  <g>
-    <rect class="node" x="240" y="156" width="200" height="58" rx="9"/>
-    <rect class="acc-yellow" x="250" y="170" width="4" height="30" rx="2"/>
-    <text class="mono ink" x="264" y="181" font-size="14" font-weight="600">long-horizon</text>
-    <text class="ink2" x="264" y="199" font-size="11">端到端交付一个长程目标</text>
+    <rect class="node" x="50" y="136" width="246" height="126" rx="10"/>
+    <rect class="acc-teal" x="60" y="150" width="4" height="98" rx="2"/>
+    <text class="mono ink" x="74" y="164" font-size="15" font-weight="650">adlc-doctor</text>
+    <text class="ink2" x="74" y="182" font-size="11.5">诊断、初始化并收敛仓库契约</text>
+    <text class="mono teal-ink" x="74" y="206" font-size="10.5" font-weight="600">lite</text>
+    <text class="ink2" x="114" y="206" font-size="10.5">只读健康诊断（零改动）</text>
+    <text class="mono teal-ink" x="74" y="226" font-size="10.5" font-weight="600">init</text>
+    <text class="ink2" x="114" y="226" font-size="10.5">按需初始化 ADLC 脚手架</text>
+    <text class="mono teal-ink" x="74" y="246" font-size="10.5" font-weight="600">deep</text>
+    <text class="ink2" x="114" y="246" font-size="10.5">多代理无损重构与冲突检查</text>
   </g>
 
-  <!-- 第一层：入口编排者 -->
+  <!-- 箭头：adlc-doctor -> 仓库基线 -->
+  <path class="edge-teal" d="M296,199 L336,199" marker-end="url(#arrow-teal)"/>
+
+  <!-- 中间蓝图：Agent-Native 仓库基线 -->
   <g>
-    <rect class="node" x="218" y="268" width="196" height="58" rx="9"/>
-    <rect class="acc-blue" x="228" y="282" width="4" height="30" rx="2"/>
-    <text class="mono ink" x="242" y="293" font-size="14" font-weight="600">ctx-research</text>
-    <text class="ink2" x="242" y="311" font-size="11">先读项目文档，再做深度调研</text>
-  </g>
-  <g>
-    <rect class="node" x="452" y="268" width="156" height="58" rx="9"/>
-    <rect class="acc-blue" x="462" y="282" width="4" height="30" rx="2"/>
-    <text class="mono ink" x="476" y="293" font-size="14" font-weight="600">ctx-grill</text>
-    <text class="ink2" x="476" y="311" font-size="11">带着上下文追问方案</text>
+    <rect class="blueprint" x="342" y="136" width="320" height="126" rx="10"/>
+    <text class="teal-ink" x="358" y="158" font-size="11" font-weight="650">AGENT-NATIVE 仓库基线（五项正交职能）</text>
+    <!-- 第一行 -->
+    <rect class="pill" x="358" y="170" width="136" height="28" rx="6"/>
+    <text class="mono ink" x="368" y="188" font-size="11" font-weight="600">AGENTS.md</text>
+    <text class="ink2" x="438" y="188" font-size="10">路由</text>
+
+    <rect class="pill" x="504" y="170" width="142" height="28" rx="6"/>
+    <text class="mono ink" x="514" y="188" font-size="11" font-weight="600">contexts/</text>
+    <text class="ink2" x="582" y="188" font-size="10">持久记忆</text>
+
+    <!-- 第二行 -->
+    <rect class="pill" x="358" y="206" width="102" height="28" rx="6"/>
+    <text class="mono ink" x="409" y="224" font-size="10.5" font-weight="600" text-anchor="middle">WORKFLOW.md</text>
+
+    <rect class="pill" x="468" y="206" width="84" height="28" rx="6"/>
+    <text class="mono ink" x="510" y="224" font-size="10.5" font-weight="600" text-anchor="middle">verify/</text>
+
+    <rect class="pill" x="560" y="206" width="86" height="28" rx="6"/>
+    <text class="mono ink" x="603" y="224" font-size="10.5" font-weight="600" text-anchor="middle">REVIEW.md</text>
+
+    <text class="muted" x="358" y="252" font-size="10.5">显式进版本库的纯文本契约 · 按需拆分 · 零隐性 hack</text>
   </g>
 
-  <!-- 第二层 -->
+  <!-- 箭头：to-ctx -> 仓库基线 -->
+  <path class="edge-teal" d="M708,199 L668,199" marker-end="url(#arrow-teal)"/>
+
+  <!-- 卡片：to-ctx -->
   <g>
-    <rect class="node" x="72" y="386" width="170" height="58" rx="9"/>
-    <rect class="acc-orange" x="82" y="400" width="4" height="30" rx="2"/>
-    <text class="mono ink" x="96" y="411" font-size="14" font-weight="600">fan-out</text>
-    <text class="ink2" x="96" y="429" font-size="11">基于多智能体的工作模式</text>
-  </g>
-  <g>
-    <rect class="node" x="436" y="386" width="140" height="58" rx="9"/>
-    <rect class="acc-blue" x="446" y="400" width="4" height="30" rx="2"/>
-    <text class="mono ink" x="460" y="411" font-size="14" font-weight="600">to-ctx</text>
-    <text class="ink2" x="460" y="429" font-size="11">持久化对话中的结论</text>
+    <rect class="node" x="708" y="136" width="222" height="126" rx="10"/>
+    <rect class="acc-blue" x="718" y="150" width="4" height="98" rx="2"/>
+    <text class="mono ink" x="732" y="164" font-size="15" font-weight="650">to-ctx</text>
+    <text class="ink2" x="732" y="182" font-size="11.5">把已验证结论沉淀回仓库</text>
+    <text class="ink2" x="732" y="208" font-size="10.5">• 领域规格与决策 → <tspan class="mono">contexts/</tspan></text>
+    <text class="ink2" x="732" y="228" font-size="10.5">• 全局红线与检查 → 顶层契约</text>
+    <text class="muted" x="732" y="248" font-size="10.5">一个事实，唯一归属</text>
   </g>
 
-  <!-- 第三层 -->
+  <!-- ====================================================================== -->
+  <!-- 连接桥：回旋曲闭环 A -> B -> A'                                          -->
+  <!-- ====================================================================== -->
+  <path class="edge-teal" d="M130,280 L130,324" marker-end="url(#arrow-teal)"/>
+  <text class="teal-ink" x="144" y="303" font-size="11.5" font-weight="600">从母题 A 出发</text>
+  <text class="ink2" x="230" y="303" font-size="11.5">执行层读取契约、contexts/ 与 verify/ 基线</text>
+
+  <path class="edge-teal" d="M850,328 L850,284" marker-end="url(#arrow-teal)"/>
+  <text class="teal-ink" x="836" y="303" font-size="11.5" font-weight="600" text-anchor="end">回到更强的 A′ · 实证结论反哺仓库本身</text>
+
+  <!-- ====================================================================== -->
+  <!-- 第二层：执行与交付层（插部 B、C）                                         -->
+  <!-- ====================================================================== -->
+  <rect class="band2" x="32" y="330" width="916" height="368" rx="12"/>
+  <rect class="badge2" x="50" y="345" width="58" height="21" rx="5"/>
+  <text class="badge-ink" x="79" y="359.5" font-size="11" font-weight="700" text-anchor="middle">第二步</text>
+  <text class="ink" x="118" y="360" font-size="14.5" font-weight="650">执行与交付层（Execution）</text>
+  <text class="ink2" x="316" y="360" font-size="12">插部 B、C · 在第一步整理好的仓库之上跑出稳定效果（单向无环 DAG）</text>
+
+  <!-- 注意力模式虚线框 -->
+  <rect class="frame" x="50" y="408" width="650" height="272" rx="11"/>
+  <rect class="label-bg" x="530" y="401" width="156" height="14"/>
+  <text class="ink2" x="536" y="412" font-size="11">注意力模式（包覆每一轮）</text>
+
+  <!-- 模式卡片 -->
   <g>
-    <rect class="node" x="152" y="504" width="160" height="58" rx="9"/>
-    <rect class="acc-aqua" x="162" y="518" width="4" height="30" rx="2"/>
-    <text class="mono ink" x="176" y="529" font-size="14" font-weight="600">handoff</text>
-    <text class="ink2" x="176" y="547" font-size="11">交接最小充分的上下文</text>
+    <rect class="node" x="68" y="382" width="198" height="50" rx="8"/>
+    <rect class="acc-mode" x="78" y="394" width="4" height="26" rx="2"/>
+    <text class="mono ink" x="92" y="404" font-size="13.5" font-weight="600">lowband</text>
+    <text class="ink2" x="92" y="421" font-size="10.5">过滤决策，授权边界不变</text>
+  </g>
+  <g>
+    <rect class="node" x="282" y="382" width="210" height="50" rx="8"/>
+    <rect class="acc-mode" x="292" y="394" width="4" height="26" rx="2"/>
+    <text class="mono ink" x="306" y="404" font-size="13.5" font-weight="600">readout</text>
+    <text class="ink2" x="306" y="421" font-size="10.5">一眼读懂（也可贴进 AGENTS）</text>
   </g>
 
-  <!-- 图例 -->
-  <g font-size="11.5">
-    <rect class="acc-blue" x="664" y="102" width="12" height="12" rx="3"/>
-    <text class="ink2" x="684" y="112">ctx-* 家族</text>
-    <rect class="acc-orange" x="664" y="130" width="12" height="12" rx="3"/>
-    <text class="ink2" x="684" y="140">派发</text>
-    <rect class="acc-aqua" x="664" y="158" width="12" height="12" rx="3"/>
-    <text class="ink2" x="684" y="168">任务交接</text>
-    <rect class="acc-yellow" x="664" y="186" width="12" height="12" rx="3"/>
-    <text class="ink2" x="684" y="196">长程执行</text>
-    <rect class="acc-mode" x="664" y="214" width="12" height="12" rx="3"/>
-    <text class="ink2" x="684" y="224">模式：作用于整段协作</text>
-    <path class="edge" d="M664,246 L676,246" marker-end="url(#arrow)"/>
-    <text class="ink2" x="684" y="250">可调用（单向）</text>
-    <path class="edge edge-soft" d="M664,274 L676,274" marker-end="url(#arrow)"/>
-    <text class="ink2" x="684" y="278">long-horizon 的编排调用</text>
+  <!-- 第二层依赖边（零交叉） -->
+  <path class="edge edge-soft" d="M378,500 L378,530" marker-end="url(#arrow)"/>
+  <path class="edge edge-soft" d="M462,500 C512,512 554,518 582,530" marker-end="url(#arrow)"/>
+  <path class="edge edge-soft" d="M266,473 C106,473 62,510 62,576 C62,626 138,642 268,642" marker-end="url(#arrow)"/>
+
+  <path class="edge" d="M254,559 L280,559" marker-end="url(#arrow)"/>
+  <path class="edge" d="M180,586 C210,602 256,608 300,614" marker-end="url(#arrow)"/>
+  <path class="edge" d="M378,586 L378,614" marker-end="url(#arrow)"/>
+
+  <!-- 边标签 -->
+  <text class="muted halo" x="386" y="519" font-size="10">派发任务</text>
+  <text class="muted halo" x="540" y="516" font-size="10">磨清规格</text>
+  <text class="muted halo" x="150" y="468" font-size="10" text-anchor="end">结束交接</text>
+  <text class="muted halo" x="218" y="616" font-size="10" text-anchor="end">任务交接</text>
+  <text class="muted halo" x="386" y="604" font-size="10">升级交接</text>
+
+  <!-- 第零行：long-horizon -->
+  <g>
+    <rect class="node" x="266" y="446" width="224" height="54" rx="9"/>
+    <rect class="acc-yellow" x="276" y="459" width="4" height="28" rx="2"/>
+    <text class="mono ink" x="290" y="470" font-size="14" font-weight="600">long-horizon</text>
+    <text class="ink2" x="290" y="487" font-size="11">规格门控的长程自主交付</text>
   </g>
 
-  <!-- 管道组合 -->
+  <!-- 第一行：ctx-research | fan-out | ctx-grill -->
   <g>
-    <text class="muted" x="664" y="300" font-size="10.5" letter-spacing="1.2">管道组合</text>
-    <text class="mono ink2" x="664" y="322" font-size="10.5">/ctx-research … | /to-ctx</text>
-    <text class="mono ink2" x="664" y="340" font-size="10.5">/ctx-research … | /handoff</text>
-    <text class="mono ink2" x="664" y="358" font-size="10.5">/fan-out … | /to-ctx</text>
-    <text class="ink2" x="664" y="384" font-size="10.5">模式开启后作用于每一轮，</text>
-    <text class="ink2" x="664" y="399" font-size="10.5">直到你关掉它。</text>
-    <text class="ink2" x="664" y="422" font-size="10.5">readout 可整段贴进</text>
-    <text class="ink2" x="664" y="437" font-size="10.5"><tspan class="mono">AGENTS.md</tspan> / <tspan class="mono">CLAUDE.md</tspan>，</text>
-    <text class="ink2" x="664" y="452" font-size="10.5">无需调用即一直生效。</text>
+    <rect class="node" x="78" y="532" width="176" height="54" rx="9"/>
+    <rect class="acc-blue" x="88" y="545" width="4" height="28" rx="2"/>
+    <text class="mono ink" x="102" y="556" font-size="13.5" font-weight="600">ctx-research</text>
+    <text class="ink2" x="102" y="573" font-size="10.5">先读上下文再深研</text>
+  </g>
+  <g>
+    <rect class="node" x="282" y="532" width="192" height="54" rx="9"/>
+    <rect class="acc-orange" x="292" y="545" width="4" height="28" rx="2"/>
+    <text class="mono ink" x="306" y="556" font-size="13.5" font-weight="600">fan-out</text>
+    <text class="ink2" x="306" y="573" font-size="10.5">按耦合度并行派发</text>
+  </g>
+  <g>
+    <rect class="node" x="498" y="532" width="184" height="54" rx="9"/>
+    <rect class="acc-blue" x="508" y="545" width="4" height="28" rx="2"/>
+    <text class="mono ink" x="522" y="556" font-size="13.5" font-weight="600">ctx-grill</text>
+    <text class="ink2" x="522" y="573" font-size="10.5">带着上下文拷问方案</text>
   </g>
 
-  <!-- 一次性：只管一个回合，位于流程之外 -->
+  <!-- 第二行：handoff -->
   <g>
-    <text class="muted" x="664" y="512" font-size="10.5" letter-spacing="1.2">一次性，不是模式</text>
-    <rect class="node" x="664" y="522" width="184" height="58" rx="9"/>
-    <rect class="acc-mode" x="674" y="536" width="4" height="30" rx="2"/>
-    <text class="mono ink" x="688" y="547" font-size="14" font-weight="600">just-ask</text>
-    <text class="ink2" x="688" y="565" font-size="11">让 agent 只答不动手</text>
+    <rect class="node" x="272" y="616" width="212" height="52" rx="9"/>
+    <rect class="acc-violet" x="282" y="628" width="4" height="28" rx="2"/>
+    <text class="mono ink" x="296" y="639" font-size="13.5" font-weight="600">handoff</text>
+    <text class="ink2" x="296" y="656" font-size="10.5">按引用压缩的最小充分交接</text>
+  </g>
+
+  <!-- 右侧栏：一次性 + 两步起步 + 图例 -->
+  <g>
+    <text class="muted" x="720" y="398" font-size="10" letter-spacing="1.1">一次性，不是模式</text>
+    <rect class="node" x="720" y="408" width="210" height="54" rx="9"/>
+    <rect class="acc-mode" x="730" y="421" width="4" height="28" rx="2"/>
+    <text class="mono ink" x="744" y="432" font-size="13.5" font-weight="600">just-ask</text>
+    <text class="ink2" x="744" y="449" font-size="10.5">只读调查回答，不动文件</text>
+  </g>
+
+  <g>
+    <text class="muted" x="720" y="488" font-size="10" letter-spacing="1.1">两步起步</text>
+    <text class="teal-ink" x="720" y="508" font-size="10.5" font-weight="600">1. 先把仓库 Setup 好</text>
+    <text class="mono ink2" x="720" y="526" font-size="10.5">/adlc-doctor</text>
+    <text class="mono ink2" x="720" y="544" font-size="10.5">/adlc-doctor init</text>
+
+    <text class="ink" x="720" y="572" font-size="10.5" font-weight="600">2. 再在上面跑执行层</text>
+    <text class="mono ink2" x="720" y="590" font-size="10.5">/ctx-grill &lt;方案&gt;</text>
+    <text class="mono ink2" x="720" y="608" font-size="10.5">/ctx-research … | /to-ctx</text>
+    <text class="mono ink2" x="720" y="626" font-size="10.5">/fan-out … | /to-ctx</text>
+
+    <!-- 紧凑边图例 -->
+    <path class="edge" d="M720,652 L736,652" marker-end="url(#arrow)"/>
+    <text class="ink2" x="744" y="656" font-size="10.5">可调用（单向）</text>
+    <path class="edge edge-soft" d="M720,672 L736,672" marker-end="url(#arrow)"/>
+    <text class="ink2" x="744" y="676" font-size="10.5">long-horizon 编排调用</text>
   </g>
 </svg>

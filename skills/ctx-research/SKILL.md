@@ -13,7 +13,7 @@ Research that starts from what the project already knows and ends with the proje
 
 ## Steps
 
-1. **Ground**: locate the project's durable context layer (e.g. a `contexts/` tree with a map file, or a docs/ADR system). Read the entries relevant to the question. Sort what you find into: already answered (do not re-research), assumed but unverified, genuinely open.
+1. **Ground**: locate the project's durable context layer (starting from `AGENTS.md` if present, then a `contexts/` tree with a map file or a docs/ADR system). Read the entries relevant to the question. Sort what you find into: already answered (do not re-research), assumed but unverified, genuinely open.
 2. **Refine**: restate the research question as the delta between what the user needs and what contexts already hold. Confirm scope with the user only if the delta is ambiguous; otherwise proceed.
 3. **Fan out** (using `/fan-out` patterns): parallel researchers with distinct angles — official docs, community and prior art, papers, code in the wild. Each returns raw, citable findings with source name and URL or path.
 4. **Verify**: every claim that will drive a decision gets an adversarial pass — a separate check that tries to refute it or show it is stale. Mark key claims confirmed / plausible / refuted.

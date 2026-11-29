@@ -1,0 +1,23 @@
+name: Skill or contract proposal
+description: Propose a new skill, scaffold, or kernel refactor
+labels: ["proposal"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem & evidence
+      description: What recurring ADLC gap does this solve, and why do existing Rondo skills not cover it cleanly?
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Proposed design (explicit scaffold, zero hidden hacks)
+      description: Outline the single canonical owner, dependency direction (must stay downward-only), and boundaries.
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Trade-offs & evaluation plan
+      description: Could this shadow existing skills or bloat always-on context? How should we evaluate it?
