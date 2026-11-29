@@ -1,0 +1,35 @@
+name: Field report
+description: Report a failure mode, contradiction, or friction observed in a real run
+labels: ["field-report"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Skill or ADLC area
+      options:
+        - "Layer 1 · Repo Setup (adlc-doctor / to-ctx / ADLC contracts)"
+        - "Layer 2 · Execution (ctx-research / ctx-grill)"
+        - "Layer 2 · Execution (fan-out)"
+        - "Layer 2 · Execution (long-horizon)"
+        - "Layer 2 · Execution (handoff)"
+        - "Attention Protocol (lowband / readout / just-ask)"
+        - "verify / repo setup"
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened
+      description: Describe the run shape (sanitized — no private repo names or secrets) and the exact failure or friction.
+    validations:
+      required: true
+  - type: textarea
+    id: root-cause
+    attributes:
+      label: Root cause or missing contract
+      description: Which rule was missing, ambiguous, or contradicted another skill or contract?
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change & how to verify it
+      description: Concrete edit to skills/ or contracts/, plus how we can tell it fixes the failure without regressions.

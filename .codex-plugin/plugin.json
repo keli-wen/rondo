@@ -1,7 +1,7 @@
 {
   "name": "rondo",
-  "version": "0.1.5",
-  "description": "Agent skills for long-horizon work: turn goals into verified results, and lessons into better runs.",
+  "version": "0.2.0",
+  "description": "Two-layer Agentic Development Lifecycle (ADLC) skills: build an agent-native repo foundation first, then run verified execution on top of it.",
   "author": {
     "name": "Keli Wen",
     "url": "https://github.com/keli-wen"
@@ -10,20 +10,24 @@
   "license": "MIT",
   "keywords": [
     "agent-skills",
-    "long-horizon",
+    "adlc",
+    "agent-native",
+    "agents-md",
+    "context-engineering",
     "multi-agent",
-    "context-engineering"
+    "long-horizon"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Rondo",
-    "shortDescription": "Skills for long-horizon work",
-    "longDescription": "Agent skills for long-horizon work: turn goals into verified results, and lessons into better runs.",
+    "shortDescription": "Two-layer ADLC: repo setup & execution",
+    "longDescription": "Two-layer Agentic Development Lifecycle (ADLC) skills: build an agent-native repo foundation first, then run verified execution on top of it.",
     "developerName": "Keli Wen",
     "category": "Engineering",
     "capabilities": ["Instructions"],
     "defaultPrompt": [
-      "Use Rondo to turn a long-horizon goal into verified results."
+      "Run /adlc-doctor to diagnose this repository's ADLC setup and propose proportional scaffolds.",
+      "Use Rondo to grill a plan, run verified work on top of our repo contracts, and file lessons back with /to-ctx."
     ]
   }
 }

@@ -4,13 +4,21 @@
     "name": "Keli Wen",
     "url": "https://github.com/keli-wen"
   },
-  "description": "Agent skills for long-horizon work: turn goals into verified results, and lessons into better runs.",
+  "description": "Two-layer Agentic Development Lifecycle (ADLC) skills: build an agent-native repo foundation first, then run verified execution on top of it.",
   "plugins": [
     {
       "name": "rondo",
       "source": "./",
-      "description": "Agent skills for long-horizon work: turn goals into verified results, and lessons into better runs.",
-      "tags": ["agent-skills", "long-horizon", "multi-agent", "context-engineering"]
+      "description": "Two-layer Agentic Development Lifecycle (ADLC) skills: build an agent-native repo foundation first, then run verified execution on top of it.",
+      "tags": [
+        "agent-skills",
+        "adlc",
+        "agent-native",
+        "agents-md",
+        "context-engineering",
+        "multi-agent",
+        "long-horizon"
+      ]
     }
   ]
 }

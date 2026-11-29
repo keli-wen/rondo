@@ -1,0 +1,47 @@
+# Declarative GitHub issue & PR label taxonomy for keli-wen/rondo.
+# Sync via `gh label create <name> --color <color> --description <description> --force`.
+
+# Kind
+- name: bug
+  color: "d73a4a"
+  description: "Broken rule, cross-skill contradiction, or script failure"
+- name: field-report
+  color: "d97706"
+  description: "Evidence or friction observed during a real-world run"
+- name: proposal
+  color: "0e8a16"
+  description: "New skill, contract evolution, or kernel refactor proposal"
+- name: docs
+  color: "0075ca"
+  description: "README, install guides, diagrams, or bilingual mirror updates"
+- name: chore
+  color: "6e7781"
+  description: "Repository setup, CI, plugin manifests, or release hygiene"
+
+# Area (matches Rondo's two-layer ADLC architecture + protocol & verify)
+- name: "area:setup"
+  color: "0f8f72"
+  description: "Layer 1: Repo setup, ADLC scaffolds, /adlc-doctor, and /to-ctx"
+- name: "area:execution"
+  color: "2a78d6"
+  description: "Layer 2: Execution on top of setup (ctx-research, ctx-grill, fan-out, long-horizon, handoff)"
+- name: "area:protocol"
+  color: "5319e7"
+  description: "Human attention and reporting (lowband, readout, just-ask)"
+- name: "area:verify"
+  color: "fbca04"
+  description: "Verification harness, scripts, and report layout checks"
+
+# Triage
+- name: needs-eval
+  color: "c5def5"
+  description: "Design trade-off awaiting empirical evaluation before merge"
+- name: "good first issue"
+  color: "7057ff"
+  description: "Scoped and ready for newcomers"
+- name: duplicate
+  color: "cfd3d7"
+  description: "This issue or pull request already exists"
+- name: wontfix
+  color: "cfd3d7"
+  description: "Out of scope or intentionally not pursued"

@@ -1,6 +1,6 @@
 # fan-out: review
 
-Read this before dispatching a fan-out that reviews code — a diff, a PR, a subsystem. Review fans out well because the axes are genuinely independent: each finder needs the same code and a different question.
+Read this before dispatching a multi-agent code review — a high-risk diff, a milestone PR, or a subsystem audit (when the repo's `WORKFLOW.md` assigns a lightweight single-agent or author self-check tier, follow that tier instead of fanning out finders). Review fans out well when deep scrutiny is warranted because the axes are independent: each finder needs the same code, the repo's `REVIEW.md` (if present, so project-specific domain priors, mute lists, and blocker thresholds apply upfront), and one focused question.
 
 **Split by dimension, one finder per axis.** The four defaults:
 
@@ -15,7 +15,7 @@ Add axes when the change earns them — performance, migration and backward comp
 
 **Give every finder the same code and a different question.** Inputs by reference: base ref, changed paths, the originating issue. Each returns findings as items, never prose: location as `file:line`, what is wrong, why it is wrong here, proposed severity, and the evidence — the quoted code, the cited convention, the requirement it misses. Forbid cross-axis commentary; a finder cannot see the other finders and should not guess at them.
 
-**Then verify adversarially, one verifier per finding.** The verifier's job is to kill the finding, not to confirm it — reviewers reliably produce claims that are plausible and wrong. It gets the finding and the code, not the finder's confidence or reasoning. It reproduces the problem, reads the surrounding code, and checks the obvious refutations: the missing check exists upstream, the case is unreachable, the convention was superseded, the requirement is met elsewhere. It returns confirmed / cannot reproduce / refuted with reasoning. Only confirmed findings reach the report; the rest are dropped, and a "cannot reproduce" on something serious is worth one line saying so.
+**Then falsify candidate blockers adversarially (right-sized, never 1-agent-per-nit).** Reviewers reliably produce claims that sound plausible and are wrong. Pass candidate blocking/should-fix findings and the surrounding code — without the finders' confidence or reasoning — to a single adversarial falsification pass (split into parallel verifiers only across genuinely distinct subsystems on a large audit; skip `FYI`/nits). Its job is to kill weak findings by checking obvious refutations: the guard exists upstream, the branch is unreachable, `REVIEW.md` mutes that class of complaint, or the requirement is met elsewhere. Keep only confirmed findings; drop refuted ones, and note in one line if a serious claim could not be reproduced.
 
 **Integrate into one severity-ranked report.** Merge duplicates across axes into a single entry that names every axis that found it — an issue three finders hit independently is usually the most important one on the list. Rank blocking, then should-fix, then nits, and keep nits short. One entry per real problem, written by you. Never pass agent outputs through as a stack.
 

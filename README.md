@@ -5,9 +5,20 @@
 
 [中文版 README](./README.zh-CN.md)
 
-Agent skills for long-horizon work: turn goals into verified results, and lessons into better runs.
+Two-layer skills for the **Agentic Development Lifecycle (ADLC)**: build a well-organized, agent-native repository first, then run verified execution on top of it.
 
-![Skills overview](./assets/overview.svg)
+## Why two layers — and why Setup matters more than Execution
+
+The agent ecosystem already has plenty of execution skills: loops, multi-agent dispatch, plan grilling, coding playbooks. On a messy repository, execution skills burn tokens, re-ask settled questions, and trip over contradictory rules. **Execution only pays off on top of a well-organized, agent-native repository.**
+
+More importantly, **a stronger repository setup is where ADLC and real cross-run self-improvement actually live.** Every contract you clarify, every trap you catch early, and every verified lesson you compound into the repository makes run `N+1` smarter than run `N` — through plain, versioned scaffolds and opt-in diagnostics, never hidden prompt hacks or harness lock-in.
+
+Rondo mirrors the musical rondo form (`A → B → A' → C → A''`) across two explicit layers:
+
+- **Step 1 · Repo Setup & Foundation (`Theme A` — Primary)**: Diagnose, scaffold, and continuously strengthen the repository itself (`/adlc-doctor`, `/to-ctx`). Clean always-on instructions, progressive-disclosure `contexts/`, tiered `WORKFLOW.md`, runnable `verify/`, and calibrated `REVIEW.md`.
+- **Step 2 · Execution & Delivery (`Episodes B, C` — Runs on top of `A`)**: Ground research, grill plans, dispatch parallel work, and run multi-hour verified goals on that foundation (`/ctx-research`, `/ctx-grill`, `/fan-out`, `/long-horizon`, `/handoff`), wrapped by human-attention protocols (`/lowband`, `/readout`, `/just-ask`).
+
+![Rondo two-layer ADLC architecture](./assets/overview.svg)
 
 ## Install
 
@@ -15,7 +26,7 @@ Agent skills for long-horizon work: turn goals into verified results, and lesson
 npx skills@latest add keli-wen/rondo
 ```
 
-That installs ordinary, unnamespaced skills. The same set is also available as a plugin, where the skills are namespaced under `rondo`, so `/long-horizon` becomes `/rondo:long-horizon` and `/handoff` becomes `/rondo:handoff`.
+That installs ordinary, unnamespaced skills (`/adlc-doctor`, `/long-horizon`, `/handoff`, …). The same pack is available as a plugin under the `rondo` namespace (`/rondo:adlc-doctor`, `/rondo:long-horizon`):
 
 Codex:
 
@@ -33,90 +44,112 @@ claude plugin install rondo@rondo
 
 See [the installation guide](./INSTALL.md) for global and project installs, namespace behavior, and migrating from `devai@dev-skills`.
 
+## Start in two steps
+
+1. **Setup the repo first (zero edits to start)** — Run `/adlc-doctor` in any repository for a read-only diagnosis of truncation risk, hidden wrapper hacks, and cross-contract clashes. If the repo has no setup yet, run `/adlc-doctor init` to propose minimal, proportional scaffolds; if existing instructions are bloated or conflicting, run `/adlc-doctor deep` for a lossless refactor.
+2. **Run execution on top of it** — Use `/ctx-grill` and `/ctx-research` grounded in your repo's contracts, dispatch parallel work with `/fan-out`, or drive multi-hour goals with `/long-horizon`. Close every loop with `/to-ctx` so verified lessons strengthen Step 1 for the next run.
+
 ## Skills
+
+### Step 1 · Repo Setup & Foundation (Theme `A` — Start Here)
+
+Everything that transforms a repository into an agent-native codebase and compounds lessons across runs.
 
 | When you… | Use |
 |---|---|
-| have a goal worth hours of autonomous work: agree on the spec and acceptance checks together, let the agent run, then review the report | `/long-horizon` |
-| are mentally drained but the work must keep moving: the agent reports only what matters and turns the decisions only you can make into two-option questions with a recommendation | `/lowband` |
-| find the agent's replies tiring to read: it writes one claim per sentence, keeps the action in the verb, and ties each uncertainty to the claim it belongs to | `/readout` |
-| are only asking a question and want an analyzed answer, without the agent starting to "fix" anything — one turn, then back to normal | `/just-ask` |
-| want to hand the current task to another agent or session without duplicating existing documents, so it can start working immediately | `/handoff` |
-| want the task split across several subagents in parallel, but only after checking that the split is actually worth it | `/fan-out` |
-| need deep research that starts from your project's existing documents and writes verified findings back into them | `/ctx-research` |
-| have conclusions in the chat that deserve to become a properly placed project document | `/to-ctx` |
-| are about to commit to a plan and want the agent to interrogate it first, then write down the decisions you reach | `/ctx-grill` |
+| want to diagnose an existing repo (`lite`, read-only), proportionally scaffold ADLC in a new repo (`init`), or losslessly align bloated/conflicting contracts (`deep`) | `/adlc-doctor` |
+| have verified conclusions in chat that belong in permanent repo memory (`contexts/` for domain specs, or root contracts for global invariants, review pitfalls, and checks) | `/to-ctx` |
+
+### Step 2 · Execution & Delivery (Episodes `B, C` — Runs on a Well-Organized Repo)
+
+Execution primitives designed to leverage the contracts, `contexts/`, and `verify/` foundation built in Step 1.
+
+| When you… | Use |
+|---|---|
+| have a goal worth hours of autonomous work: align Gate 1 with `WORKFLOW.md` and `verify/README.md`, set a three-layer model policy, let the agent run, and review the live board | `/long-horizon` |
+| need deep research starting from the repo's existing contracts and `contexts/`, with adversarial claim checks and file-back | `/ctx-research` |
+| are about to commit to a plan and want direction-changing gaps interrogated first, citing what the repo already settled | `/ctx-grill` |
+| want work split across parallel subagents — after checking economics, cutting along context coupling, and inheriting the repo's single verification budget | `/fan-out` |
+| want to hand the current task to another agent or fresh session by reference, carrying only the unpersisted delta | `/handoff` |
+
+### Human Attention Protocol (Wraps Step 2)
+
+| When you… | Use |
+|---|---|
+| are mentally drained while work must keep moving: shift information digestion to the agent and receive at most one two-option decision with a recommendation | `/lowband` |
+| find agent replies dense and tiring: enforce one claim per sentence, action in the verb, and uncertainty bound to the claim it belongs to (also works pasted into `AGENTS.md`) | `/readout` |
+| are only asking a question and want an investigated read-only answer without the agent editing anything — one turn, then back to normal | `/just-ask` |
+
+Compose skills left-to-right with pipes; dependencies stay strictly downward and acyclic:
+
+```text
+/adlc-doctor                        # Step 1: read-only repo diagnosis
+/adlc-doctor init                   # Step 1: proportional ADLC scaffold
+/ctx-research <topic> | /to-ctx     # Step 2 -> Step 1: research, then compound into repo
+/fan-out <task> | /to-ctx           # Step 2 -> Step 1: dispatch, then archive conclusions
+```
 
 ## 🧭 Design philosophy
 
-### long-horizon: don't run long for the sake of running long
+### Step 1 deep dive: scaffolds and diagnostics, never hidden hacks
 
-The obvious way to set up a long agent run is to break a goal into a few sub-goals, hand over a long instruction document, and let it loose. It looks thorough. In practice it easily becomes long-horizon for its own sake: plenty of tokens burned, nothing reliably delivered.
+Most agent setups degrade into hidden hacks: sprawling prompt dumps truncated by harness caps, private `<repo>-dev` catch-all router skills hiding rules behind four hops of indirection, or bloated checklists that duplicate linters and fight frontier models.
 
-The entire skill is designed around one question: **how do you make a long run valuable, not merely long?**
+Rondo takes the opposite stance — **explicit, auditable scaffolds and high-signal diagnostics**:
 
-- **Before the run**: you and the agent iterate on the spec through `/ctx-grill` until every acceptance criterion names a runnable check. A goal that cannot explain how completion will be verified does not enter the run. At the same time, you set the authorization envelope — what the agent may and may not do unattended.
-- **During the run**: the agent stays an orchestrator and uses `/fan-out` to dispatch ledger items to subagents. Nothing flips to passed without real evidence — a mechanical check rerun by the orchestrator or a verdict from a black-box verifier; "I finished it" is not evidence. A failed attempt buys one rewritten contract around the failure evidence, never a verbatim repeat. Newly discovered problems join the ledger, while a blocked item records who needs to answer what without stalling independent branches.
-- **Watch at any time**: `.long-horizon/<goal-slug>/report.html` refreshes on every state change. It is built from a fixed template shipped with the skill, in the language of your session, and computes ready items, the critical path, and blocking bottlenecks directly from the ledger. You see the dependency graph, what needs your input, key decisions, and acceptance progress in one place instead of reconstructing state from logs.
-- **After the run**: the same HTML report becomes the review surface. You define the goal at the beginning and review the result at the end; in between, you can observe without repeatedly taking the task back. On graduation, durable conclusions are distilled through `/to-ctx`, and the workspace is archived rather than deleted.
+- **Separate five orthogonal functions, not five mandatory filenames** (full spec in [`skills/adlc-doctor/references/contracts.md`](./skills/adlc-doctor/references/contracts.md)):
+
+| Function | Canonical carrier | Owns |
+|---|---|---|
+| **1. Always-on identity & routing** | `AGENTS.md` / `CLAUDE.md` | Repo identity, 5–7 high-consequence global invariants, grouped one-hop scenario routes, essential commands & gotchas (`< 120 lines`, `< 8 KB`) |
+| **2. Constructive domain memory** | `contexts/` + `CONTEXT_MAP.md` | Module specs, architectural boundaries, compatibility contracts, decision rationale |
+| **3. Tiered dispatch & convergence** | `WORKFLOW.md` + executable flows | Verification & review routing by `(blast radius × stage / DAG role)`, decoupling fast preview loops and pure ops fixes from merge gates, Critic/Judge separation, `1 + 1` Scope-Frozen convergence |
+| **4. Reproducible evidence** | `verify/` + `verify/README.md` | Runnable checks (`unit`, `mock`, `integration`, `gate`) and isolated `smoke` harnesses with cost and explicit blind spots |
+| **5. Diff adjudication & style** | `REVIEW.md` *(+ optional `SIMPLIFY.md`, `DESIGN.md`)* | Repo-specific failure priors, real-incident `BLOCKER` floor, non-`BLOCKER` mute list, test adequacy & tier fit, and delete-over-patch subtraction |
+
+- **Split only when distinct readers or triggers exist**: never grade repository maturity by counting root markdown files. A small library or skill pack needs `AGENTS.md`, `contexts/CONTEXT_MAP.md`, and `verify/README.md` — not empty ceremonial stubs.
+- **Explicit precedence hierarchy**: `AGENTS.md > verify/ > REVIEW.md > DESIGN.md > SIMPLIFY.md`. Every subtraction or mute rule declares its applicability boundary so agents never ping-pong across rounds.
+- **How `/adlc-doctor` operates in two steps**:
+  1. **`lite` (default, read-only)**: scores entry size and truncation risk, flags `<repo>-dev` wrapper hacks, broken links, flat routing tables, and cross-contract conflicts — or reports ADLC readiness gaps when unconfigured.
+  2. **`init` or `deep` (after confirmation)**: `init` surveys an unconfigured repo's real stack, CI, and risk surfaces to scaffold only what the repo earns; `deep` fans out parallel read-only auditors, runs a 4-probe conflict walkthrough, migrates detail losslessly into canonical homes, and verifies zero dropped rules in a fresh context.
+
+### Step 2 deep dive: execution that builds on Step 1
+
+Every execution skill in Rondo becomes sharper when Step 1 is in place:
+
+- **`/ctx-grill` & `/ctx-research`** start from `AGENTS.md` and `contexts/`, so constraints the repo already settled are cited instead of re-asked or re-researched, and resolved conclusions flow back into Step 1 via `/to-ctx`.
+- **`/fan-out`** checks single-context economics before splitting, cuts along context coupling rather than work stage, ships dedicated `research`, `implement`, and `review` playbooks, and **inherits the repo's `WORKFLOW.md` / `REVIEW.md` / `verify/` budget** instead of stacking duplicate verifiers or 1-agent-per-nit reviews.
+- **`/long-horizon`** places humans at exactly two gates — **Spec** before and **Review** after — while deferring to the repo's `WORKFLOW.md` and `verify/README.md`:
+  - **Gate 1 (Spec)**: runs the goal through `/ctx-grill` until every Done-when names a runnable check, sets an explicit **authorization envelope**, and records both DAG-tiered verification and a **three-layer model policy** (orchestrator / execution worker / verifier tiers) in `goal.md`.
+  - **Autonomous run**: orchestrates through `/fan-out` under a single verification budget. Worker claims are never evidence; a failure buys one contract rewrite around failure evidence, never a verbatim repeat.
+  - **Live board (`report.html`)**: copied from `assets/report-template.html`, layout-checked at `375px` and `1440px` by `scripts/check-report.py`, and refreshed by rewriting only `lh-data`. Everything shown comes strictly from workspace state files (`goal.md`, `ledger.json`, `log.md`, `next.md`, `events.jsonl`).
+  - **Graduation back to Step 1**: distills durable findings through `/to-ctx`, runs an optional `/adlc-doctor` lite check if contracts changed, and archives `.long-horizon/<goal-slug>/` instead of deleting it.
 
 ![Long Horizon live run board](./assets/long-horizon-board.png)
 
-The board follows one rule: **a fixed template, a data-only refresh**. At admission, the orchestrator copies `assets/report-template.html` into `.long-horizon/<goal-slug>/report.html`, translates the `lh-labels` block once into the session's language, and verifies with `scripts/check-report.py` that every label fits at both 375px and 1440px. From then on, refreshes rewrite only the `lh-data` JSON block — never the markup, styles, or script — and everything shown on the board must already exist in the workspace state files (`goal.md`, `ledger.json`, `log.md`, `next.md`, `events.jsonl`). The report is a view, never a store.
+- **`/handoff`** transfers task ownership across sessions, agents, or compactions by referencing durable artifacts and carrying only the unpersisted delta, with a mandatory secret-redaction pass.
 
-This is the skill I most want to get right, and I am still iterating on it through real work — including one field test that forced a full redesign.
+### Human attention protocols & bilingual packs
 
-### Returning to the theme: from archived runs to better runs
+- **`/lowband`** stays active across turns when your energy is low: the agent absorbs exploration noise, decides safe reversible details, and brings back at most one direction-changing decision as a two-option choice with a recommendation. **Information-processing load moves toward the agent; authorization never moves.**
+- **`/readout`** attacks sentence density rather than length: one claim per sentence, action in the verb, known before new, and uncertainty bound to its specific claim. Every rule explains the reader cost it saves instead of listing banned words, so it works both invoked as `/readout` and pasted directly into `AGENTS.md` / `CLAUDE.md`. **It governs how things are said, never what may be concluded.**
+- **`/just-ask`** covers one read-only turn: investigate thoroughly, answer with evidence, touch nothing.
+- **Language packs**: `skills/` is the English source of truth shipped by all install commands (`skills/readout/references/chinese.md` loads automatically when replying in Chinese). `skills-zh/` is a 1:1 Chinese reading mirror kept in exact structural parity.
 
-A rondo returns to its main theme after each episode, and each return carries what happened in between. Rondo is built around both halves of that loop: pushing an episode to verified completion inside a run, and returning to a stronger starting point across runs.
+> [!NOTE]
+> **Roadmap (TODO)**:
+> - **Offline trajectory consolidation ("dreaming")**: a human-reviewed consolidation skill that reads archived `.long-horizon/` runs (`events.jsonl`, `log.md`, `ledger.json`) between episodes to propose evidence-backed upgrades back into Step 1 (`AGENTS.md`, `contexts/`, `verify/`, `REVIEW.md`).
+> - **Composition cookbook**: concrete two-layer ADLC workflow examples across repo sizes.
 
-Today, the first half is live and the second half is laying its tracks:
+## Dogfooding & contributing
 
-- **What runs today**: `/to-ctx` distills verified findings and decisions from a finished run into your project's durable context documents, and `/ctx-research` and `/ctx-grill` read those documents before the next goal starts. Meanwhile, `/long-horizon` records an append-only trajectory in `.long-horizon/<goal-slug>/` — `events.jsonl` (dispatches, verification verdicts and rejection reasons, tactical retries with rewritten contracts, discovered items, blocks, stops), `log.md` (decisions and dead ends), `ledger.json`, and `goal.md` — and archives the directory on graduation instead of deleting it.
-- **What comes next (TODO — trajectory learning / "dreaming")**: nothing reads `events.jsonl` during a run yet. The next step is an offline consolidation skill that reads archived `.long-horizon/` trajectories between runs — spotting recurring verification rejections, contract rewrites that unblocked a retry, false starts in `log.md`, and where decomposition or verification setup fell short — and turns those lessons into concrete proposals for your project context, skill playbooks, or future admission checks. Human-reviewed, evidence-backed, and grounded in actual run records rather than vague "self-improvement".
+`keli-wen/rondo` practices its own proportional Step 1 setup:
 
-### lowband: let the agent carry the information-processing load
+- Always-on entry and invariants: [`AGENTS.md`](./AGENTS.md) (`CLAUDE.md` symlinks to it)
+- Durable architecture & skill contracts: [`contexts/CONTEXT_MAP.md`](./contexts/CONTEXT_MAP.md)
+- Deterministic verification suite: [`verify/README.md`](./verify/README.md) (`python3 verify/check.py` / `python3 verify/check.py --smoke`)
 
-The usual advice is to stop working when you are drained. In reality the work often has to continue; you simply no longer have the energy to sift through everything the agent gives you and decide what matters.
+## References & License
 
-lowband applies to the whole collaboration rather than joining a pipeline as another step. Once it is on, the agent digests the information and handles routine choices for you. It brings back only decisions that genuinely need your judgment, formatted as two options with a recommendation; most of the time, you can answer with one letter. Other skills stay unchanged. lowband filters their questions and confirmation requests in one place: the agent decides anything that will not change the task's direction, and asks you about anything that might. See [`skills/lowband/SKILL.md`](./skills/lowband/SKILL.md) for the full rules.
-
-One thing never changes: **the information-processing load can move toward the agent; authority cannot.** Deleting, publishing, deploying, spending, and sending anything external still require your explicit approval in every mode.
-
-### readout: the problem is density, not length
-
-The obvious diagnosis of hard-to-read agent output is that there is too much of it. That is usually wrong. Human writing often runs longer; what makes an agent's report tiring is how much it packs into each sentence. Three claims arrive inside one clause, and you resolve them one at a time before any of them can be banked.
-
-readout is a small set of sentence-level rules aimed at exactly that: one claim per sentence, the action in the verb, known information before new, and uncertainty tied to the claim it belongs to rather than sprayed over everything. Metaphor is held to a threshold. An analogy is allowed only when you can name what corresponds to what, and only when the reader does not already hold the model you would be mapping onto.
-
-Every rule states its reason, and none of them is a banned-word list. That is deliberate. A blacklist has to be enforced, and the place this skill most needs to work is a plain markdown file that no enforcement mechanism protects. A rule that explains the cost it saves the reader survives being pasted somewhere with nobody watching; a rule that only forbids does not.
-
-That is also how it ships. Invoke `/readout` and it stays on for the rest of the session. Copy the body into `AGENTS.md` or `CLAUDE.md` and it applies from the first turn, in any tool that reads those files. The body is written to stand on its own, so both paths give the same result.
-
-One line does not move: **readout governs how things are said, never what may be concluded.** No rule in it licenses softening a finding or reporting a result you did not get.
-
-### The rest: composable atoms
-
-The remaining skills are smaller building blocks written to share the same contracts and compose cleanly.
-
-`just-ask` is the smallest atom. It compresses one prompt you would otherwise retype — "I'm only asking; investigate read-only and answer, don't touch anything" — into a single command, because an agent deep in a working context tends to treat every message as the next task. It is the mirror image of the modes: where lowband and readout stay on until turned off, `/just-ask` covers exactly one turn.
-
-The `ctx-*` family includes `ctx-research` for research, `ctx-grill` for interrogation, and `to-ctx` for filing. They share one contract: **read the project's durable context documents before acting, then write back conclusions worth keeping.** A question those documents already answer is never asked again (`ctx-grill`'s interview engine is adapted from `grilling` in mattpocock/skills, MIT). `handoff` compresses the current task into something the next agent can start from directly. It points to existing documents and carries only the new information instead of duplicating the source of truth.
-
-`fan-out` deserves a closer look. Agents do not reliably initiate multi-agent collaboration on their own, so the skill is not merely about spawning more subagents; it teaches them **when a split is worth it and where to cut**. It checks the economics first, because many problems that appear to "need multi-agent" are really failures of single-context management. If a split is worthwhile, the cut follows context coupling between subtasks rather than mechanically dividing work by stage. The full reasoning is in my blog post: [When Multi-Agent?](https://keli-wen.github.io/One-Poem-Suffices/thinking-in-context/when-multi-agent/)
-
-These atoms stay small enough to compose into concrete scenarios with pipes. The agent interprets the convention from left to right:
-
-```
-/ctx-research <topic> | /to-ctx    # research, then file the findings
-/fan-out <task> | /to-ctx          # dispatch, then file the integrated result
-```
-
-Dependencies only flow downward, so they cannot form loops; the graph at the top shows the complete structure. `skills/` is the source of truth and the pack the install commands above cover. `skills-zh/` mirrors it in Chinese, under the same skill names, for people who would rather read the rules in their own language; it follows `skills/` rather than being released on its own. The mirror is a straight translation, because the language-specific writing rules live in the English pack too. Writing defects such as verb-into-noun conversion and stacked four-character set phrases only exist in Chinese, so `readout` keeps them in `references/chinese.md` and loads that file only when the reply is in Chinese.
-
-> [!Note]
-> **TODO**: a set of best-practice examples is coming, along with an offline consolidation ("dreaming") skill that learns from archived `.long-horizon/` trajectories.
-
-## References
-
-- [mattpocock/skills](https://github.com/mattpocock/skills): this repository's organization follows Matt's; `ctx-grill` vendors its `grilling` interview engine (MIT).
+- [mattpocock/skills](https://github.com/mattpocock/skills): repository organization inspiration; `ctx-grill` adapts its `grilling` interview engine and `fan-out:review` adapts its standards and spec-alignment axes (MIT).
+- Licensed under the [MIT License](./LICENSE).

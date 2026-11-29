@@ -13,7 +13,7 @@ metadata:
 
 ## 步骤
 
-1. **定位 context 体系**：找到项目的持久层和它的放置规则——地图文件（如 `contexts/CONTEXT_MAP.md`）、docs/ADR 约定或目录 README。项目自己有 context 管理 skill 的，以它的规则为准，本 skill 只当入口。项目没有 context 体系的，先向用户提议一个位置，再动手创建。
+1. **定位 context 体系**：找到项目的持久层和放置规则——可从 `AGENTS.md`（若存在）、地图文件（如 `contexts/CONTEXT_MAP.md`）、docs/ADR 约定或目录 README 入手。按结论类型匹配归属载体：领域规格、架构边界、调研结论与决策依据归入 `contexts/`；全局硬红线、审查暗坑、工作流分层或可运行验证检查直接更新各自顶层契约（`AGENTS.md`、`REVIEW.md`、`WORKFLOW.md`、`verify/README.md`），绝不在 `contexts/` 里复制第二份真值。项目自己有 context 管理 skill 的，以它的规则为准，本 skill 只当入口。项目没有 context 体系的，先向用户提议一个位置，再动手创建。
 2. **挑出持久的部分**：保留决策及其理由、带来源的已验证事实、发现的约束、开放问题。丢掉过程噪音：探索的死胡同、工具日志、中途的误解。内容已有落盘处的（issue、PR、别的 context 文档），引用它，不复制。
 3. **对齐既有风格**：先读一两份邻近的 context 文件，照它们的结构、标题、命名和日期惯例写。
 4. **先查位置再写入**：按地图文件的放置检查先行，不要写完再挪。
