@@ -5,22 +5,42 @@
 
 [中文版 README](./README.zh-CN.md)
 
-Two-layer skills for the **Agentic Development Lifecycle (ADLC)**: build a well-organized, agent-native repository first, then run verified execution on top of it.
+**Rondo is an ADLC scaffold for people and agents building software together.** Use this repository as a reference or [install the skills](#install) to diagnose and improve your own project.
 
-## Why two layers — and why Setup matters more than Execution
+## What ADLC means here
 
-The agent ecosystem already has plenty of execution skills: loops, multi-agent dispatch, plan grilling, coding playbooks. On a messy repository, execution skills burn tokens, re-ask settled questions, and trip over contradictory rules. **Execution only pays off on top of a well-organized, agent-native repository.**
+The **Agentic Development Lifecycle (ADLC)** is how people and agents deliver software together. People set the goal, define what the agent may do, and agree on acceptance criteria. The agent works within those limits and presents evidence. Review findings and production feedback inform the next change.
 
-More importantly, **a stronger repository setup is where ADLC and real cross-run self-improvement actually live.** Every contract you clarify, every trap you catch early, and every verified lesson you compound into the repository makes run `N+1` smarter than run `N` — through plain, versioned scaffolds and opt-in diagnostics, never hidden prompt hacks or harness lock-in.
+The scaffold consists of code interfaces, project constraints, verification tools, and review criteria. Imagine a new agent arriving without the previous conversation. Can it find the behavior it must preserve, verify its change, and tell which questions still need judgment after the checks pass?
 
-Rondo mirrors the musical rondo form (`A → B → A' → C → A''`) across two explicit layers:
+### Use this repository as a reference
 
-- **Step 1 · Repo Setup & Foundation (`Theme A` — Primary)**: Diagnose, scaffold, and continuously strengthen the repository itself (`/adlc-doctor`, `/to-ctx`). Clean always-on instructions, progressive-disclosure `contexts/`, tiered `WORKFLOW.md`, runnable `verify/`, and calibrated `REVIEW.md`.
-- **Step 2 · Execution & Delivery (`Episodes B, C` — Runs on top of `A`)**: Ground research, grill plans, dispatch parallel work, and run multi-hour verified goals on that foundation (`/ctx-research`, `/ctx-grill`, `/fan-out`, `/long-horizon`, `/handoff`), wrapped by human-attention protocols (`/lowband`, `/readout`, `/just-ask`).
+No installation is required. Consider `/handoff`. A request to hand off work grants no permission to push code. Two independent edits in a temporary copy show where automation stops.
+
+| Change to the Chinese mirror | Result of `python3 verify/check.py` | Review decision |
+|---|---|---|
+| Remove the [Chinese file](./skills-zh/handoff/SKILL.md) | Fails on the missing file | Restore the mirror |
+| Keep the file but translate a handoff request as permission to push | Passes | Compare with the [English source](./skills/handoff/SKILL.md) and correct the permission change |
+
+The [entry point](./AGENTS.md) identifies the authoritative version. The [verification guide](./verify/README.md) says what the checks prove. The [review rubric](./contexts/skill-contracts.md#4-lightweight-pr-review-rubric) asks whether both versions permit the same actions for the same request.
+
+Try it in your project. Pick a recurring problem and give your agent a real failure report with this prompt.
+
+> Investigate this failure and related code without making changes. Identify the behavior to preserve, whether existing checks would catch a recurrence, and what still needs review. Consider an interface change or regression test first. Explain how to reuse existing docs or CI where they already address the problem. Suggest a follow-up task that would show whether the fix worked.
+
+### How the two layers work together
+
+In a musical rondo the theme returns after each episode. In Rondo, `A → B → A′` describes how a task (B) can improve the repository it started from (A).
+
+- **Repo setup (A)** holds the project's constraints, module boundaries, verification methods, and recurring checks. Use `/adlc-doctor` for repository contracts, `/arch-doctor` for code structure, and `/automation` to design or refine recurring automations that earn their interruptions.
+- **Execution and delivery (B)** brings research, implementation, verification, and review to a specific goal. Choose `/ctx-grill`, `/fan-out`, or `/long-horizon` as the task warrants.
+- **Return to the repo (A′)** when evidence calls for a change. Use `/to-adlc` to investigate recurring failures and `/to-ctx` to file settled decisions where they belong. Removing an obsolete rule can make the next task easier too.
 
 ![Rondo two-layer ADLC architecture](./assets/overview.svg)
 
 ## Install
+
+Installation adds skills to your agent. Your project keeps its own rules and checks. Run `/adlc-doctor` for a read-only diagnosis. If you need a starting point, `/adlc-doctor init` proposes a minimal scaffold based on the project’s existing code, docs, and CI.
 
 ```bash
 npx skills@latest add keli-wen/rondo
@@ -44,25 +64,21 @@ claude plugin install rondo@rondo
 
 See [the installation guide](./INSTALL.md) for global and project installs, namespace behavior, and migrating from `devai@dev-skills`.
 
-## Start in two steps
-
-1. **Setup the repo first (zero edits to start)** — Run `/adlc-doctor` in any repository for a read-only diagnosis of truncation risk, hidden wrapper hacks, and cross-contract clashes. If the repo has no setup yet, run `/adlc-doctor init` to propose minimal, proportional scaffolds; if existing instructions are bloated or conflicting, run `/adlc-doctor deep` for a lossless refactor.
-2. **Run execution on top of it** — Use `/ctx-grill` and `/ctx-research` grounded in your repo's contracts, dispatch parallel work with `/fan-out`, or drive multi-hour goals with `/long-horizon`. Close every loop with `/to-ctx` so verified lessons strengthen Step 1 for the next run.
-
 ## Skills
 
-### Step 1 · Repo Setup & Foundation (Theme `A` — Start Here)
+These tables describe the skills in this source tree. Installed versions may differ.
 
-Everything that transforms a repository into an agent-native codebase and compounds lessons across runs.
+### Repo setup and ongoing improvement
 
 | When you… | Use |
 |---|---|
 | want to diagnose an existing repo (`lite`, read-only), proportionally scaffold ADLC in a new repo (`init`), or losslessly align bloated/conflicting contracts (`deep`) | `/adlc-doctor` |
+| want a heuristic, scale-adaptive audit of source-tree layout, reverse imports, SSOT duplication, and dead code (`lite`), a 5-minute self-explaining boundary guard (`guard`), or conflict-safe modular refactoring (`align`) | `/arch-doctor` |
+| want to design a recurring automation from an intention or refine a noisy, unhelpful existing one so every run earns its interruption | `/automation` |
+| need to trace recurring bugs or review findings to code design and context gaps and propose refactors | `/to-adlc` |
 | have verified conclusions in chat that belong in permanent repo memory (`contexts/` for domain specs, or root contracts for global invariants, review pitfalls, and checks) | `/to-ctx` |
 
-### Step 2 · Execution & Delivery (Episodes `B, C` — Runs on a Well-Organized Repo)
-
-Execution primitives designed to leverage the contracts, `contexts/`, and `verify/` foundation built in Step 1.
+### Execution and delivery
 
 | When you… | Use |
 |---|---|
@@ -72,15 +88,14 @@ Execution primitives designed to leverage the contracts, `contexts/`, and `verif
 | want work split across parallel subagents — after checking economics, cutting along context coupling, and inheriting the repo's single verification budget | `/fan-out` |
 | want to hand the current task to another agent or fresh session by reference, carrying only the unpersisted delta | `/handoff` |
 
-### Human Attention Protocol (Wraps Step 2)
+### Human attention protocols
 
 | When you… | Use |
 |---|---|
-| are mentally drained while work must keep moving: shift information digestion to the agent and receive at most one two-option decision with a recommendation | `/lowband` |
-| find agent replies dense and tiring: enforce one claim per sentence, action in the verb, and uncertainty bound to the claim it belongs to (also works pasted into `AGENTS.md`) | `/readout` |
+| want agent-to-human output aligned with your attention — collapse routine checks, surface decision inputs, write one-read prose, or layer `/handback low` cockpit mode when tired (core also works pasted into `AGENTS.md`) | `/handback` |
 | are only asking a question and want an investigated read-only answer without the agent editing anything — one turn, then back to normal | `/just-ask` |
 
-Compose skills left-to-right with pipes; dependencies stay strictly downward and acyclic:
+Combine skills with `|` to pass the output of the first skill to the next.
 
 ```text
 /adlc-doctor                        # Step 1: read-only repo diagnosis
@@ -89,33 +104,27 @@ Compose skills left-to-right with pipes; dependencies stay strictly downward and
 /fan-out <task> | /to-ctx           # Step 2 -> Step 1: dispatch, then archive conclusions
 ```
 
-## 🧭 Design philosophy
+## Choosing the scaffold
 
-### Step 1 deep dive: scaffolds and diagnostics, never hidden hacks
+When a model changes, replay a few representative tasks. Remove one process step at a time and compare acceptance results, rework, and elapsed time. For example, let the agent decide how to split the work. If the results hold up, retire the fixed decomposition step. Keep the project's permissions and acceptance criteria constant throughout the comparison.
 
-Most agent setups degrade into hidden hacks: sprawling prompt dumps truncated by harness caps, private `<repo>-dev` catch-all router skills hiding rules behind four hops of indirection, or bloated checklists that duplicate linters and fight frontier models.
+The [repository contract guide](./skills/adlc-doctor/references/contracts.md) separates five responsibilities. Use the questions to find where your project already answers them.
 
-Rondo takes the opposite stance — **explicit, auditable scaffolds and high-signal diagnostics**:
+| Question | Typical home |
+|---|---|
+| What behavior and constraints must survive a change? | `AGENTS.md` points to details in `contexts/` or existing domain docs |
+| When do checks run, how deep do they go, and when do they stop? | Existing CI, workflow scripts, and `WORKFLOW.md` if needed |
+| How can someone reproduce the evidence? What can the checks miss? | Tests, `verify/`, and a verification guide |
+| Which findings block a merge given the diff and the evidence? | Review rubric or `REVIEW.md`, optionally `SIMPLIFY.md` |
+| What style applies to the user interface? | Design system or `DESIGN.md` for projects with a UI |
 
-- **Separate five orthogonal functions, not five mandatory filenames** (full spec in [`skills/adlc-doctor/references/contracts.md`](./skills/adlc-doctor/references/contracts.md)):
+Split out a file when readers, triggers, or update schedules differ. Rondo keeps its review rubric in the skill contracts and runs its checks directly in [CI](./.github/workflows/verify.yml).
 
-| Function | Canonical carrier | Owns |
-|---|---|---|
-| **1. Always-on identity & routing** | `AGENTS.md` / `CLAUDE.md` | Repo identity, 5–7 high-consequence global invariants, grouped one-hop scenario routes, essential commands & gotchas (`< 120 lines`, `< 8 KB`) |
-| **2. Constructive domain memory** | `contexts/` + `CONTEXT_MAP.md` | Module specs, architectural boundaries, compatibility contracts, decision rationale |
-| **3. Tiered dispatch & convergence** | `WORKFLOW.md` + executable flows | Verification & review routing by `(blast radius × stage / DAG role)`, decoupling fast preview loops and pure ops fixes from merge gates, Critic/Judge separation, `1 + 1` Scope-Frozen convergence |
-| **4. Reproducible evidence** | `verify/` + `verify/README.md` | Runnable checks (`unit`, `mock`, `integration`, `gate`) and isolated `smoke` harnesses with cost and explicit blind spots |
-| **5. Diff adjudication & style** | `REVIEW.md` *(+ optional `SIMPLIFY.md`, `DESIGN.md`)* | Repo-specific failure priors, real-incident `BLOCKER` floor, non-`BLOCKER` mute list, test adequacy & tier fit, and delete-over-patch subtraction |
+### Repository diagnosis
 
-- **Split only when distinct readers or triggers exist**: never grade repository maturity by counting root markdown files. A small library or skill pack needs `AGENTS.md`, `contexts/CONTEXT_MAP.md`, and `verify/README.md` — not empty ceremonial stubs.
-- **Explicit precedence hierarchy**: `AGENTS.md > verify/ > REVIEW.md > DESIGN.md > SIMPLIFY.md`. Every subtraction or mute rule declares its applicability boundary so agents never ping-pong across rounds.
-- **How `/adlc-doctor` operates in two steps**:
-  1. **`lite` (default, read-only)**: scores entry size and truncation risk, flags `<repo>-dev` wrapper hacks, broken links, flat routing tables, and cross-contract conflicts — or reports ADLC readiness gaps when unconfigured.
-  2. **`init` or `deep` (after confirmation)**: `init` surveys an unconfigured repo's real stack, CI, and risk surfaces to scaffold only what the repo earns; `deep` fans out parallel read-only auditors, runs a 4-probe conflict walkthrough, migrates detail losslessly into canonical homes, and verifies zero dropped rules in a fresh context.
+By default, `/adlc-doctor` reports missing or conflicting guidance, broken links, and instructions at risk of truncation. It also flags hidden prompt tricks and project-specific wrapper skills that bury important rules. With your approval, `init` adds the agreed scaffold or `deep` reorganizes existing rules and checks that the original constraints survive.
 
-### Step 2 deep dive: execution that builds on Step 1
-
-Every execution skill in Rondo becomes sharper when Step 1 is in place:
+### How execution uses repository contracts
 
 - **`/ctx-grill` & `/ctx-research`** start from `AGENTS.md` and `contexts/`, so constraints the repo already settled are cited instead of re-asked or re-researched, and resolved conclusions flow back into Step 1 via `/to-ctx`.
 - **`/fan-out`** checks single-context economics before splitting, cuts along context coupling rather than work stage, ships dedicated `research`, `implement`, and `review` playbooks, and **inherits the repo's `WORKFLOW.md` / `REVIEW.md` / `verify/` budget** instead of stacking duplicate verifiers or 1-agent-per-nit reviews.
@@ -131,19 +140,18 @@ Every execution skill in Rondo becomes sharper when Step 1 is in place:
 
 ### Human attention protocols & bilingual packs
 
-- **`/lowband`** stays active across turns when your energy is low: the agent absorbs exploration noise, decides safe reversible details, and brings back at most one direction-changing decision as a two-option choice with a recommendation. **Information-processing load moves toward the agent; authorization never moves.**
-- **`/readout`** attacks sentence density rather than length: one claim per sentence, action in the verb, known before new, and uncertainty bound to its specific claim. Every rule explains the reader cost it saves instead of listing banned words, so it works both invoked as `/readout` and pasted directly into `AGENTS.md` / `CLAUDE.md`. **It governs how things are said, never what may be concluded.**
+- **`/handback`** pairs with `/handoff` (agent-to-agent) as the shared agent-to-human layer: it sorts agent output into collapsed routine checks, one-line mechanical details, and human-only decisions, enforces one-read prose (`areas/prose.md` + `areas/chinese.md`), checks decision readiness (`areas/decisions.md`), and lets you explicitly layer `/handback low` (`areas/lowband.md`) when energy is low. **It changes how work is presented, never what may be concluded or authorized.** Its stateless core can also be pasted directly into `AGENTS.md` / `CLAUDE.md`.
 - **`/just-ask`** covers one read-only turn: investigate thoroughly, answer with evidence, touch nothing.
-- **Language packs**: `skills/` is the English source of truth shipped by all install commands (`skills/readout/references/chinese.md` loads automatically when replying in Chinese). `skills-zh/` is a 1:1 Chinese reading mirror kept in exact structural parity.
+- **Language packs**: `skills/` is the English source of truth shipped by all install commands (`skills/handback/areas/chinese.md` loads automatically when replying in Chinese). `skills-zh/` is a 1:1 Chinese reading mirror kept in exact structural parity.
 
 > [!NOTE]
 > **Roadmap (TODO)**:
 > - **Offline trajectory consolidation ("dreaming")**: a human-reviewed consolidation skill that reads archived `.long-horizon/` runs (`events.jsonl`, `log.md`, `ledger.json`) between episodes to propose evidence-backed upgrades back into Step 1 (`AGENTS.md`, `contexts/`, `verify/`, `REVIEW.md`).
 > - **Composition cookbook**: concrete two-layer ADLC workflow examples across repo sizes.
 
-## Dogfooding & contributing
+## Contributing
 
-`keli-wen/rondo` practices its own proportional Step 1 setup:
+Start with these files when contributing to Rondo.
 
 - Always-on entry and invariants: [`AGENTS.md`](./AGENTS.md) (`CLAUDE.md` symlinks to it)
 - Durable architecture & skill contracts: [`contexts/CONTEXT_MAP.md`](./contexts/CONTEXT_MAP.md)

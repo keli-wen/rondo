@@ -22,7 +22,7 @@ Rondo is a bilingual **Agentic Development Lifecycle (ADLC)** skill pack structu
 ## Global invariants
 
 1. **English source of truth, 1:1 Chinese mirror**: every edit to `skills/` must land in `skills-zh/` in the same PR with matching directory and file structure.
-2. **Monolingual packs**: keep `skills/` pure English and `skills-zh/` pure Chinese (Chinese-only writing rules live in `skills/readout/references/chinese.md`).
+2. **Monolingual packs**: keep `skills/` pure English and `skills-zh/` pure Chinese (Chinese-only writing rules live in `skills/handback/areas/chinese.md`).
 3. **Downward-only skill DAG**: skill dependencies must remain acyclic; reference sibling skills with `/name` slash notation; never add hard dependencies on external repos.
 4. **Explicit scaffolds, zero hidden hacks or private leaks**: never introduce hidden prompt tricks, repo-specific catch-all wrappers, private paths (`/Users/...`), or internal project names into public skills.
 5. **Synchronized manifests**: keep `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`, and `.agents/plugins/marketplace.json` aligned on version, description, and keywords.

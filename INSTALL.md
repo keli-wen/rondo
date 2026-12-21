@@ -44,6 +44,12 @@ claude plugin marketplace add keli-wen/rondo
 claude plugin install rondo@rondo
 ```
 
+Antigravity (AGY, generates a `rondo-*` prefixed plugin bundle so skills stay grouped without collisions in AGY's flat skill namespace):
+
+```bash
+python3 scripts/build-agy-plugin.py
+```
+
 These are terminal commands. You do not need to start an interactive Codex or Claude Code session first.
 
 ## First command after install (Step 1 first)
@@ -84,6 +90,6 @@ For command details, see the [Codex plugin reference](https://learn.chatgpt.com/
 
 ## Reading the skills in Chinese
 
-`skills-zh/` holds a 1:1 Chinese mirror of every skill under the same names. It exists so Chinese-speaking users can read what each rule says; the agent itself does not need it. The English pack already mirrors the user's language when it replies, and it carries the Chinese-specific writing rules in `skills/readout/references/chinese.md`.
+`skills-zh/` holds a 1:1 Chinese mirror of every skill under the same names. It exists so Chinese-speaking users can read what each rule says; the agent itself does not need it. The English pack already mirrors the user's language when it replies, and it carries the Chinese-specific writing rules in `skills/handback/areas/chinese.md`.
 
 The mirror follows `skills/` and has no install path of its own. Nothing stops you from installing it, but the skill names collide with the English pack, so remove one before adding the other.

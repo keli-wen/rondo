@@ -2,18 +2,21 @@
 
 Durable architectural thesis for `keli-wen/rondo`.
 
-## 1. Core vision: two layers, and Setup comes first
+## 1. How repo setup supports execution
 
-Execution skills are abundant across the agent ecosystem — loops, multi-agent dispatch, plan grilling, coding workflows. In real repositories, execution skills degrade or spin in circles unless the repository underneath them is clean, legible, and contract-driven.
+Rondo uses **Agentic Development Lifecycle (ADLC)** for the process of delivering software with agents. People set intent, authority, and acceptance criteria. Agents implement changes and provide evidence. Review and production outcomes can change how the next task starts.
 
-**Execution only pays off on top of a well-organized, agent-native repository.** Even more importantly, **a stronger repository setup is the real engine of ADLC and cross-run self-improvement** — not isolated prompt tricks or execution wrappers.
+Rondo focuses on the repository's part of that lifecycle. The **scaffold** is the set of project-owned interfaces, constraints, checks, and review criteria that a new contributor can use without a previous conversation. The **skills** help agents discover, use, and maintain it. Teams can adopt the patterns directly from this repository. Installing the skills leaves the design of the target project to its maintainers.
 
-In music, a rondo (`A → B → A' → C → A''`) returns to its main theme (`A`) after each contrasting episode (`B`, `C`), carrying what changed in between. Rondo maps directly onto that two-layer structure:
+The two layers interact over time. A musical rondo returns to its theme after each episode (`A → B → A′ → C → A″`). A task (`B`) starts from the current repo (`A`). If it exposes a recurring problem, the next task (`C`) can start from a better repo (`A′`). A smaller interface or one fewer stale instruction can be the improvement.
 
 1. **Layer 1 · Repo Setup & Foundation (`Theme A` — Primary)**:
-   Build, diagnose, scaffold, and continuously strengthen the repository itself (`AGENTS.md`, `contexts/`, `WORKFLOW.md`, `verify/`, `REVIEW.md`).
+   Build, diagnose, scaffold, and continuously strengthen the repository itself (`AGENTS.md`, `contexts/`, `WORKFLOW.md`, module boundaries, `verify/`, `REVIEW.md`).
    - **`/adlc-doctor`** — Works in two steps: diagnose read-only first (`lite`), then proportionally scaffold an unconfigured repo (`init`) or losslessly align bloated/conflicting contracts (`deep`).
-   - **`/to-ctx`** — Compounds verified decisions, domain specs, and lessons back into their single canonical owner (`contexts/` or root contracts), turning `A` into a stronger `A'`.
+   - **`/arch-doctor`** — Scale-adaptive heuristic codebase doctor: read-only topology, reverse-import, SSOT, and dead-code diagnosis (`lite`), 5-minute self-explaining boundary guards (`guard`), and conflict-safe modular refactoring (`align`).
+   - **`/automation`** — Designs new recurring automations from an intention or refines noisy, unhelpful existing ones around silence rules, permission boundaries, and `/handback` decision output.
+   - **`/to-adlc`** — Turns a pile of scan findings, audit reports, PR review comments, or bug backlogs into a small set of high-level Issues by checking the repo's context foundation, filtering noise, diagnosing context recall gaps and redundancies, and proposing deliberate context and code refactoring.
+   - **`/to-ctx`** — Compounds verified decisions, domain specs, and lessons back into their single canonical owner (`contexts/` or root contracts), turning `A` into a stronger `A′`.
 2. **Layer 2 · Execution & Delivery (`Episodes B, C` — Runs on top of `A`)**:
    Research, grill plans, dispatch parallel work, and run multi-hour verified goals on top of the Layer 1 foundation.
    - **`/ctx-research`** — Deep research grounded in the repo's existing contracts and `contexts/`.
@@ -21,20 +24,22 @@ In music, a rondo (`A → B → A' → C → A''`) returns to its main theme (`A
    - **`/fan-out`** — Coupling-aware multi-agent dispatch (`research`, `implement`, `review` playbooks) honoring `WORKFLOW.md`, `REVIEW.md`, and single verification budgets.
    - **`/long-horizon`** — Spec-gated autonomous execution with a DAG ledger, authorization envelope, three-layer model policy, live board, and archived trajectory.
    - **`/handoff`** — Minimal-sufficient task transfer across sessions, agents, or compactions by reference rather than duplication.
-3. **Human Attention Protocol (Wraps Layer 2)**:
-   - **`/lowband`** — Standing mode that shifts information digestion to the agent while keeping the authorization boundary fixed.
-   - **`/readout`** — Sentence-level clarity standard (one claim per sentence, action in verb, uncertainty bound to claim); works both as a mode and pasted into `AGENTS.md`.
-   - **`/just-ask`** — One-shot read-only answer turn; investigates thoroughly and touches nothing.
 
-## 2. Scaffolds and diagnostics, never hidden hacks
+**Human attention protocols apply across Layer 2.**
 
-Rondo transforms repositories through transparent, additive engineering artifacts:
+- **`/handback`** — Shared agent-to-human layer (select what needs human attention, write one-read prose, and optionally layer `/handback low` cockpit mode without moving the authorization boundary); works referenced by other skills or pasted into `AGENTS.md`.
+- **`/just-ask`** — One-shot read-only answer turn; investigates thoroughly and touches nothing.
 
-- **Explicit scaffolds**: plain, version-controlled Markdown contracts and runnable verification scripts where every decision has one clear owner.
-- **Non-invasive diagnostics**: read-only health checks (`/adlc-doctor` lite) and proportional opt-in scaffolding (`init`) rather than forced templates.
-- **Zero hidden hacks**: no secret prompt-injection tricks, no catch-all `<repo>-dev` router skills burying rules behind 3–4 hops of indirection, no ceremonial boilerplate files, and no harness lock-in.
+## 2. What belongs in the scaffold
 
-## 3. Five orthogonal repository functions (not five mandatory files)
+Start with a real change. Ask what another contributor would need to deliver it correctly in a fresh session.
+
+- **Prevent mistakes in the design.** If two paths implement the same rule inconsistently, give the rule one owner in code. Remove redundant guidance once the interface enforces it.
+- **Make results observable.** Give reproducible failures a regression test. Document what the check proves and which decisions still require review. The [review rubric](./skill-contracts.md#4-lightweight-pr-review-rubric) illustrates the boundary for bilingual skills.
+- **Keep local decisions discoverable.** Link to the existing owner of project constraints, compatibility commitments, and authorization rules. Prefer plain, versioned artifacts and read-only diagnosis before proposing changes. Avoid hidden prompts, catch-all wrapper skills, and dependencies on a specific agent runtime.
+- **Revisit process as models improve.** Replay comparable tasks under the same permissions and acceptance criteria. Remove one aid at a time, such as fixed task decomposition. Compare missed requirements, rework, and elapsed time. Retire the step when it adds cost without improving results. A single task may need no lasting change.
+
+## 3. Five responsibilities of a repository
 
 Defined canonically in [`skills/adlc-doctor/references/contracts.md`](../skills/adlc-doctor/references/contracts.md):
 
@@ -51,5 +56,5 @@ Split a function into its own root file only when it has a distinct reader, trig
 
 ## 4. Roadmap boundary
 
-- **Live today**: Repo Setup diagnosis, proportional scaffolding, lossless contract convergence (`/adlc-doctor`), canonical compounding (`/to-ctx`), Execution on top of that setup (`/ctx-research`, `/ctx-grill`, `/fan-out`, `/long-horizon`, `/handoff`), attention protocols (`/lowband`, `/readout`, `/just-ask`), and trajectory recording (`.long-horizon/<goal-slug>/events.jsonl`).
+- **Live today**: Repo Setup diagnosis, proportional scaffolding, lossless contract convergence (`/adlc-doctor`), canonical compounding (`/to-ctx`), recurring automation alignment (`/automation`), Execution on top of that setup (`/ctx-research`, `/ctx-grill`, `/fan-out`, `/long-horizon`, `/handoff`), human-attention handback (`/handback`, `/just-ask`), and trajectory recording (`.long-horizon/<goal-slug>/events.jsonl`).
 - **Planned next (not yet shipped)**: an offline trajectory-consolidation ("dreaming") skill that reads archived `.long-horizon/` runs between episodes and proposes evidence-backed, human-reviewed upgrades back into Layer 1 (`AGENTS.md`, `contexts/`, `verify/`, `REVIEW.md`). Keep future items clearly labeled as TODO rather than claiming live RSI.

@@ -18,12 +18,11 @@ For any non-trivial repo (multiple contracts, `contexts/`, or executable flows),
    - Run the **4-probe scenario walkthrough** in `references/contracts.md` §3 (trivial `T0` leaf edit, governance/auth contract edit, leaf vs. milestone slice, simplifier vs. compatibility invariant) to catch polarity clashes (agent ping-pong) and drift between prose contracts and executable control flow.
    - Respect file minimality: split root files only when distinct readers or triggers exist; never create boilerplate files to check off a list.
 3. **`verify/` Harness Auditor (proportional to repo maturity)**:
-   - Encourage a unified `verify/` entrypoint + `verify/README.md` catalog (`unit`, `mock`, `integration`, `gate`, `smoke` — including isolated environments for behavioral/Computer-Use verification and explicit blind spots) without forcing framework test directories to move. Never create a prose `VERIFY.md`.
-   - For mature engineering/UI repos, score `verify/` across 4 axes:
-     1. **Tiering**: fast inner-loop checks separated from outer gates and interactive `smoke` runs.
-     2. **Parallel safety & isolation**: concurrent worktrees/shards isolate ports, local DB/storage state, caches, and synthetic accounts.
-     3. **Fast feedback & performance**: block-scoped incremental selection, prebuilt state/templates instead of cold migrations per run, and zero accidental network/paid API calls locally.
-     4. **Schema-checked fixtures**: mocks and seed scripts import real repo types/validators rather than raw hand-written JSON.
+   - Separate the **Raw Verify Layer** (clean physical layout + fast execution primitives) from the **Dynamic Routing Layer** (instruction + in-context learning, never brittle routing scripts or prose `VERIFY.md`):
+     1. **Source-mirroring layout & always-latest naming**: organize suites to mirror source architecture (e.g., `verify/<subsystem>/{frontend,backend,shared,e2e}/<module>/`) rather than flat `test/` dumps or stage-hardcoded (`gate/`/`preview/`) folders. Retire `v1-`/`v2-` version prefixes, ticket suffixes (`*-123.test.*`), and `Round N` append-only monoliths — tests describe the **latest** system behavior.
+     2. **Instruction-driven precision routing (no `run all`, no regex routers)**: retire hand-maintained filename inventory tables and fragile regex/AST test-router scripts. Expose raw primitives per runtime pool and anchor targeted test selection in `AGENTS.md` + `verify/README.md` (with explicit blind spots), relying on the 1:1 directory mirror and agent judgment instead of blind `run all`.
+     3. **Runtime isolation & fast feedback**: split pure/DOM pools from heavy DB/worker/browser pools, avoid cold schema migrations per file, isolate ports/state across worktrees, cut paid external network calls by default, and share typed `fixtures/` builders.
+     4. **Authoring hygiene via `verify/RULES.md` + exemplars + automation**: codify test-writing standards (always-latest naming, behavior over `?raw` source-text matching, lightest pool) in `verify/RULES.md` (linked from `WORKFLOW.md`), reinforce them by cleaning existing exemplars for in-context learning, and leave drift checks to periodic automation — **never** propose brittle pre-commit filename or line-count regex ratchets.
 
 ## 2. Reconcile & Confirm Controversial Cuts
 

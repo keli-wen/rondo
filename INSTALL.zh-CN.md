@@ -42,6 +42,12 @@ claude plugin marketplace add keli-wen/rondo
 claude plugin install rondo@rondo
 ```
 
+Antigravity（AGY，自动生成带 `rondo-*` 前缀的插件包，在 AGY 扁平技能空间里保持分组且避免撞名）：
+
+```bash
+python3 scripts/build-agy-plugin.py
+```
+
 这些都是普通终端命令，不必先进入 Codex 或 Claude Code 的交互会话。
 
 ## 安装后的第一条命令（先做第一步 Setup）
@@ -82,6 +88,6 @@ claude plugin install rondo@rondo
 
 ## 用中文读这些 skill
 
-`skills-zh/` 里是每个 skill 1:1 对应的中文镜像，名称相同。它的用途是让中文用户直接读懂每条规则；agent 本身并不需要它。英文包在回复时本来就跟随用户的语言，中文特有的写作规则也内置在 `skills/readout/references/chinese.md`。
+`skills-zh/` 里是每个 skill 1:1 对应的中文镜像，名称相同。它的用途是让中文用户直接读懂每条规则；agent 本身并不需要它。英文包在回复时本来就跟随用户的语言，中文特有的写作规则也内置在 `skills/handback/areas/chinese.md`。
 
 镜像跟着 `skills/` 走，没有专属安装路径。要装也拦不住，但它和英文包的 skill 重名，装另一个之前请先移除这一个。

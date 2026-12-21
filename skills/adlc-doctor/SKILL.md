@@ -7,7 +7,7 @@ metadata:
 
 # adlc-doctor
 
-Build and maintain the **Repo Setup foundation** that makes agent execution reliable. Execution skills (`/ctx-grill`, `/fan-out`, `/long-horizon`) only pay off on top of a well-organized, agent-native repository — and a stronger repository setup is where real cross-run improvement lives.
+Build and maintain the **Repo Setup governance foundation** that makes agent execution reliable. Execution skills (`/ctx-grill`, `/fan-out`, `/long-horizon`) only pay off on top of a well-organized, agent-native repository — and a stronger repository setup is where real cross-run improvement lives. Keep instruction and contract hygiene here; for source-tree module topology, import boundaries, SSOT drift, and dead-code cleanup inside `src/`, suggest `/arch-doctor`.
 
 Every line in an always-on entry file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, always-on rules) pays rent on every turn of every session — and if the file crosses a harness's injection cap, the bottom gets silently truncated (often wiping out runtime gotchas first). Keep only what applies to *nearly every turn* at the entry; place domain specs, workflow routing, verification menus, and review calibration in their own canonical homes and route to them by scenario.
 
@@ -30,6 +30,6 @@ If the user does not specify a mode, always run **Step 1 (`lite`)** first and pr
 - **One fact, one home**: before creating a new context doc or contract, check whether an owner already exists; update or link the existing owner instead of duplicating it.
 - **Respect symlinks**: when `AGENTS.md -> CLAUDE.md` (or vice versa), audit once, edit the real target, and never break the symlink.
 - **Group routes by how work starts**: split scenario pointers into clean clusters (domain/modules, dev & review workflow, debugging & ops, external tools & docs) rather than one coupled catch-all table.
-- **Judgment over micromanagement**: flag rules that over-specify how frontier models should think, contradict actual repo practice, or duplicate what linters/schemas/scripts already enforce.
+- **Judgment over micromanagement**: flag rules and brittle scripts that over-specify how frontier models should think, contradict actual repo practice, duplicate what linters/schemas already enforce, or try to replace instruction + in-context learning with fragile regex routers, hand-maintained test-file inventories, or filename/line-count ratchets.
 - **No unsolicited git actions**: do not commit or push; leave version control to the user.
 - **Dependency direction**: may use `/fan-out` (for deep parallel audits) and align with `/to-ctx` placement rules; never invokes user-facing skills.

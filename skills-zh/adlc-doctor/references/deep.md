@@ -18,12 +18,11 @@
    - 跑 `references/contracts.md` §3 的**四场景等价性推演**（`T0` 极简叶节点修改、治理/授权条款修改、中间叶节点 vs. 里程碑合流、减法规则 vs. 兼容红线），抓出正负向指令打架（左右互搏）以及文档声明与可执行控制流脱节之处。
    - 遵守文件最小化原则：没有独立读者或触发时机就不拆新文件，绝不为凑齐五件套生造空壳文件。
 3. **`verify/` 验证基建审计（按仓库成熟度渐进触发）**：
-   - 鼓励统一 `verify/` 入口与 `verify/README.md` 菜单（涵盖 `unit`、`mock`、`integration`、`gate`、`smoke`——含供行为级 / Computer Use 使用的隔离冒烟环境，并标明各档覆盖盲区），不强搬既有框架测试目录，不写散文 `VERIFY.md`。
-   - 对成熟工程/UI 仓库按 4 轴打分：
-     1. **快慢分档（Tiering）**：秒级内循环快检与出口门禁、交互冒烟边界清晰。
-     2. **并行安全与隔离（Parallel-safe）**：多 worktree / 分片并发时，端口、本地库/状态目录、缓存与合成账号严格隔离。
-     3. **反馈性能（Fast feedback）**：支持按块增量选测、预构建模板状态免冷迁移，本地循环默认切断外网与付费 API。
-     4. **类型化夹具（Schema-checked fixtures）**：造数与 mock 直接复用仓库真实类型与校验函数，杜绝手写裸 JSON 漂移。
+   - 严格拆开**原子验证层（Raw Verify Layer：干净的物理镜像目录 + 极速执行原语）**与**动态路由层（Dynamic Routing Layer：靠清晰指令与 In-Context Learning 驱动，绝不写脆弱路由代码或散文 `VERIFY.md`）**：
+     1. **镜像源码目录与 `Always-Latest` 命名**：测试目录与源码分层及模块 `1:1` 镜像（如 `verify/<subsystem>/{frontend,backend,shared,e2e}/<module>/`），既不堆成大平铺，也不把门禁阶段（`gate`/`preview`）写死进路径。清理 `v1-`/`v2-` 版本前缀、单号后缀（`*-123.test.*`）与 `Round N` 追加式巨石文件——测试永远只描述**当前最新（latest）**能力。
+     2. **指令驱动精准路由（禁盲跑 `run all`，退役正则路由表）**：退役易冲突的手工文件名登记表与脆弱正则/AST 选测脚本；按运行池暴露干净原语，在 `AGENTS.md` 与 `verify/README.md`（须含明确盲区）中通过镜像目录直觉与路由指令引导 agent 精准点单，杜绝偷懒 `run all`。
+     3. **运行池解耦、并行隔离与类型化夹具**：拆开纯逻辑/DOM 毫秒池与重型 DB/Worker/浏览器池，消除逐文件重复冷迁移，隔离多 worktree 端口与本地状态，默认阻断外网付费调用，并沉淀共享类型化 `fixtures/` 构造器。
+     4. **靠 `verify/RULES.md` + 干净样板 + 定期 Automation 守护测试质量**：将写测规范（只按最新能力命名、测真实行为禁测 `?raw` 源码字符串、最轻运行池优先）写入 `verify/RULES.md` 并在 `WORKFLOW.md` 挂钩，通过清洗存量文件立住 In-Context Learning 样板，把长期漂移交给定期巡检 Automation——**严禁提议用死板易误伤的文件名或行数正则脚本卡日常提交**。
 
 ## 2. 第二阶段：冲突裁决与归属对齐
 

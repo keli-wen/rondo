@@ -13,15 +13,16 @@ Standards for creating, editing, and reviewing skills in `keli-wen/rondo`.
 
 ## 2. Structural invariants
 
-1. **Monolingual packs**: `skills/` is pure English; `skills-zh/` is pure Chinese. Exception: `skills/readout/references/chinese.md` ships inside the English pack so Chinese-writing rules work without installing `skills-zh/`.
+1. **Monolingual packs**: `skills/` is pure English; `skills-zh/` is pure Chinese. Exception: `skills/handback/areas/chinese.md` ships inside the English pack so Chinese-writing rules work without installing `skills-zh/`.
 2. **Slash convention**: inside skill prose, always write sibling skill invocations in `/name` form (`/ctx-grill`, `/to-ctx`). Use bare inline code for files, directories, JSON fields, and shell commands. Upstream attributions stay bare (e.g., `grilling` in `mattpocock/skills`).
 3. **Load-on-use**: whenever an orchestrating skill invokes `/name`, it loads the full `SKILL.md` rather than acting from a one-line summary.
 4. **Downward-only acyclic DAG**:
    - Layer 0: `long-horizon` (nothing invokes it)
-   - Layer 1: `adlc-doctor`, `ctx-research`, `ctx-grill`
+   - Layer 1: `adlc-doctor`, `arch-doctor`, `automation`, `to-adlc`, `ctx-research`, `ctx-grill`
    - Layer 2: `fan-out`, `to-ctx`
    - Layer 3: `handoff`
-   - Modes & one-shot (outside the call chain): `lowband`, `readout`, `just-ask`
+   - Layer 4 (shared human-interface layer): `handback`
+   - One-shot (outside the call chain): `just-ask`
 5. **Single verification budget**: outer orchestrators (`long-horizon`, `WORKFLOW.md`) declare the verification tier; inner dispatchers (`fan-out` and its playbooks) inherit that tier and never stack redundant default verifiers.
 6. **No cross-repo hard dependencies**: the agent-skills spec has no dependency resolver. Either stay self-contained or vendor small MIT-licensed engines with explicit attribution.
 7. **Zero private leaks**: never reference private repo names, personal filesystem paths (`/Users/...`), or internal-only tooling paths (e.g. `.cospan/`) in public skills or docs.
@@ -38,7 +39,7 @@ All four manifests must stay synchronized whenever version, description, or keyw
 
 Because `verify/check.py` already enforces JSON validity, EN↔ZH file parity, frontmatter fields, private-leak scans, link resolution, SVG XML well-formedness, and `AGENTS.md` size budget, reviewers focus on what scripts cannot prove:
 
-- **Semantic EN↔ZH fidelity**: does `skills-zh/` preserve every invariant, edge case, and boundary of `skills/` cleanly in natural Chinese?
+- **Semantic EN↔ZH fidelity**: does `skills-zh/` preserve every invariant, edge case, and boundary of `skills/` in natural Chinese? For changes to permissions, compare the actions allowed by both versions for the same request. For example, neither version of `/handoff` should infer permission to push from a handoff request alone.
 - **Cross-skill coherence**: does an edit in one skill (or reference playbook) contradict another skill's contract (e.g., verification budgets, authorization boundaries, carrier ownership)?
 - **Readout clarity**: is every new rule concrete, actionable, and free of micromanagement or marketing antithesis?
 - **Visual verification**: when SVGs or `report-template.html` change, were rendered previews checked for clipping, overlap, and light/dark legibility?

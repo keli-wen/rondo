@@ -14,6 +14,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -41,13 +42,15 @@ LEAK_PATTERNS = [
 SKILL_LAYERS = {
     "long-horizon": 0,
     "adlc-doctor": 1,
+    "arch-doctor": 1,
+    "automation": 1,
+    "to-adlc": 1,
     "ctx-research": 1,
     "ctx-grill": 1,
     "fan-out": 2,
     "to-ctx": 2,
     "handoff": 3,
-    "lowband": None,   # mode
-    "readout": None,   # mode
+    "handback": 4,
     "just-ask": None,  # one-shot
 }
 
@@ -336,6 +339,63 @@ def check_dag(rep: Reporter) -> None:
         rep.ok("skill dependency layers acyclic (downward-only)")
 
 
+def check_agy_packaging(rep: Reporter) -> None:
+    script = ROOT / "scripts/build-agy-plugin.py"
+    if not script.is_file():
+        rep.fail("missing scripts/build-agy-plugin.py")
+        return
+
+    en_names = sorted(real_skill_dirs(ROOT / "skills"))
+    claude_p = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+    unprefixed_re = re.compile(
+        r"(?<![A-Za-z0-9_./-])([/$])("
+        + "|".join(re.escape(n) for n in sorted(en_names, key=len, reverse=True))
+        + r")(?![A-Za-z0-9_./-])"
+    )
+
+    before_errors = len(rep.errors)
+    with tempfile.TemporaryDirectory(prefix="rondo-agy-check-") as tmp:
+        out = Path(tmp) / "rondo"
+        proc = subprocess.run(
+            [sys.executable, "-I", str(script), "--output", str(out)],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+        )
+        if proc.returncode != 0:
+            rep.fail(f"build-agy-plugin.py failed:\n{(proc.stdout + proc.stderr).strip()}")
+            return
+
+        manifest_path = out / "plugin.json"
+        if not manifest_path.is_file():
+            rep.fail("AGY bundle missing plugin.json")
+            return
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if manifest.get("version") != claude_p.get("version") or manifest.get("description") != claude_p.get("description"):
+            rep.fail("AGY bundle plugin.json out of sync with .claude-plugin/plugin.json")
+        if manifest.get("logo") and not (out / manifest["logo"]).is_file():
+            rep.fail(f"AGY bundle missing logo asset: {manifest['logo']}")
+
+        built_dirs = real_skill_dirs(out / "skills")
+        expected = {f"rondo-{n}" for n in en_names}
+        if set(built_dirs) != expected:
+            rep.fail(f"AGY bundle skills mismatch: got={sorted(built_dirs)}, expected={sorted(expected)}")
+        else:
+            for prefixed, skill_dir in built_dirs.items():
+                fm = parse_frontmatter(skill_dir / "SKILL.md")
+                if not fm or fm.get("name") != prefixed:
+                    rep.fail(f"AGY bundle {prefixed}/SKILL.md frontmatter name mismatch: {fm}")
+                for md in sorted(skill_dir.rglob("*.md")):
+                    m = unprefixed_re.search(md.read_text(encoding="utf-8"))
+                    if m:
+                        rep.fail(
+                            f"AGY bundle {md.relative_to(out)} still contains unprefixed ref '{m.group(0)}'"
+                        )
+
+    if len(rep.errors) == before_errors:
+        rep.ok(f"AGY plugin packaging clean ({len(en_names)} rondo-* skills)")
+
+
 def run_smoke(rep: Reporter) -> None:
     for pack in ("skills", "skills-zh"):
         script = ROOT / pack / "long-horizon/scripts/check-report.py"
@@ -367,6 +427,7 @@ def main() -> int:
     check_links_and_leaks(rep)
     check_svgs(rep)
     check_dag(rep)
+    check_agy_packaging(rep)
     if args.smoke:
         run_smoke(rep)
 
