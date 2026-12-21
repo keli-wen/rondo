@@ -4,20 +4,23 @@
     "name": "Keli Wen",
     "url": "https://github.com/keli-wen"
   },
-  "description": "Two-layer Agentic Development Lifecycle (ADLC) skills: build an agent-native repo foundation first, then run verified execution on top of it.",
+  "description": "ADLC scaffold & skills for Claude Code, Codex, and Antigravity: AGENTS.md & architecture doctors, bug-to-refactor loops, recurring automations, and human-first handback.",
   "plugins": [
     {
       "name": "rondo",
       "source": "./",
-      "description": "Two-layer Agentic Development Lifecycle (ADLC) skills: build an agent-native repo foundation first, then run verified execution on top of it.",
+      "description": "ADLC scaffold & skills for Claude Code, Codex, and Antigravity: AGENTS.md & architecture doctors, bug-to-refactor loops, recurring automations, and human-first handback.",
       "tags": [
         "agent-skills",
         "adlc",
         "agent-native",
         "agents-md",
+        "claude-md",
         "context-engineering",
+        "software-architecture",
         "multi-agent",
-        "long-horizon"
+        "human-in-the-loop",
+        "ai-automation"
       ]
     }
   ]

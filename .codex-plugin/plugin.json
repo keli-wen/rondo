@@ -1,7 +1,7 @@
 {
   "name": "rondo",
   "version": "0.2.0",
-  "description": "Two-layer Agentic Development Lifecycle (ADLC) skills: build an agent-native repo foundation first, then run verified execution on top of it.",
+  "description": "ADLC scaffold & skills for Claude Code, Codex, and Antigravity: AGENTS.md & architecture doctors, bug-to-refactor loops, recurring automations, and human-first handback.",
   "author": {
     "name": "Keli Wen",
     "url": "https://github.com/keli-wen"
@@ -13,21 +13,24 @@
     "adlc",
     "agent-native",
     "agents-md",
+    "claude-md",
     "context-engineering",
+    "software-architecture",
     "multi-agent",
-    "long-horizon"
+    "human-in-the-loop",
+    "ai-automation"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Rondo",
-    "shortDescription": "Two-layer ADLC: repo setup & execution",
-    "longDescription": "Two-layer Agentic Development Lifecycle (ADLC) skills: build an agent-native repo foundation first, then run verified execution on top of it.",
+    "shortDescription": "ADLC repo setup, automation & handback",
+    "longDescription": "ADLC scaffold & skills for Claude Code, Codex, and Antigravity: AGENTS.md & architecture doctors, bug-to-refactor loops, recurring automations, and human-first handback.",
     "developerName": "Keli Wen",
     "category": "Engineering",
     "capabilities": ["Instructions"],
     "defaultPrompt": [
       "Run /adlc-doctor to diagnose this repository's ADLC setup and propose proportional scaffolds.",
-      "Use Rondo to grill a plan, run verified work on top of our repo contracts, and file lessons back with /to-ctx."
+      "Use /to-adlc on these audit findings to trace recurring design and context gaps, then report back with /handback."
     ]
   }
 }
