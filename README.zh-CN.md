@@ -30,13 +30,27 @@
 
 ### 仓库基础与执行如何配合
 
-回旋曲的主题会在每段插曲后重现。Rondo 用 `A → B → A′` 表示一次开发如何改变下一次开发。
+回旋曲的主题会在每段插曲后重现。Rondo 用 `A → B → A′` 表示一次开发（`B`）如何改进它起步时的仓库（`A`），同时在每次交还结果时守住人类的注意力。
 
-- **仓库基础（A）** 保存项目自己的约束、模块边界、验证方法和周期性巡检。`/adlc-doctor` 诊断仓库契约，`/arch-doctor` 检查代码结构，`/automation` 设计或改写值得打扰人的自动化任务。
-- **执行与交付（B）** 围绕一个具体目标开展调研、实现、验证和评审。按任务需要选用 `/ctx-grill`、`/fan-out` 或 `/long-horizon`。
-- **回到仓库（A′）** 有反复出现的问题时，用 `/to-adlc` 分析根因。已经确认的决策可用 `/to-ctx` 写回原处。删掉一条过时规则也能让下一次任务更容易。
+- **仓库基础（`A`）** 保存项目自己的约束、模块边界、验证方法和周期性巡检。`/adlc-doctor` 诊断仓库契约，`/arch-doctor` 检查代码结构，`/automation` 设计或改写值得打扰人的自动化任务。
+- **执行与交付（`B`）** 围绕一个具体目标开展方案拷问、并行派发和跨会话交接。按任务需要选用 `/ctx-grill`、`/fan-out` 或 `/handoff`。
+- **回到仓库（`A′`）** 有反复出现的问题时，用 `/to-adlc` 把表面症状追查到代码设计与上下文缺口（已确认的结论也可用 `/to-ctx` 写回原处）。删掉一条过时规则也能让下一次任务更容易。
+- **交还给人（贯穿整条闭环）** 通过 `/handback`（与 `/handoff` 成对）把常规通过项收起来、只把需要人判断的信息端到面前，并用 `/just-ask` 处理纯只读提问回合。
 
-![Rondo 两层 ADLC 架构](./assets/overview.zh-CN.svg)
+```mermaid
+flowchart LR
+  A["仓库基础 (A)<br/>/adlc-doctor · /arch-doctor · /automation"]
+  B["执行交付 (B)<br/>/ctx-grill · /fan-out · /handoff"]
+  AP["回流沉淀 (A′)<br/>/to-adlc · /to-ctx"]
+  H["人类决策<br/>/handback · /just-ask"]
+
+  A --> B
+  B --> AP
+  AP --> A
+  A -.-> H
+  B -.-> H
+  AP -.-> H
+```
 
 ## 安装
 
@@ -46,7 +60,7 @@
 npx skills@latest add keli-wen/rondo
 ```
 
-这样安装进来的是无命名空间的普通 skills（`/adlc-doctor`、`/long-horizon`、`/handoff` 等）。同一套内容也可以按 plugin 方式安装到 `rondo` 命名空间下（`/rondo:adlc-doctor`、`/rondo:long-horizon`）：
+这样安装进来的是无命名空间的普通 skills（`/adlc-doctor`、`/arch-doctor`、`/to-adlc`、`/handoff`、`/handback`、`/automation` 等）。同一套内容也可以按 plugin 方式安装到 `rondo` 命名空间下（`/rondo:adlc-doctor`、`/rondo:handback`）：
 
 Codex：
 
@@ -82,26 +96,31 @@ claude plugin install rondo@rondo
 
 | 什么时候用 | 用哪个 |
 |---|---|
-| 目标值得持续自主执行数小时：第一道闸对齐仓库 `WORKFLOW.md` 与 `verify/README.md`、签定三层模型策略，跑完后审阅实时看板 | `/long-horizon` |
-| 从仓库已有契约与 `contexts/` 出发做深度调研，对关键论断做对抗核验并写回结论 | `/ctx-research` |
-| 敲定方案前按「会不会改方向」逐个追问，仓库文档已定下的事直接引用、绝不重问 | `/ctx-grill` |
-| 把任务拆给多个 subagent 并行——先判断经济性，再沿上下文耦合度切分，并继承仓库的单源验证预算 | `/fan-out` |
+| 把任务拆给多个 subagent 并行：先判断经济性，再沿上下文耦合度切分，并继承仓库的单源验证预算 | `/fan-out` |
+| 敲定方案前按“会不会改方向”逐个追问，仓库文档已定下的事直接引用、绝不重问 | `/ctx-grill` |
 | 把当前任务按引用交接给另一个 agent 或干净新会话，只携带尚未落盘的增量信息 | `/handoff` |
+| 从仓库已有契约与 `contexts/` 出发做深度调研，对关键论断做核验并写回结论 | `/ctx-research` |
 
-### 人类注意力协议
+### 人类注意力与交还
 
 | 什么时候用 | 用哪个 |
 |---|---|
 | 想让 agent 交还给人类的结果对齐注意力：折叠常规检查、把需要拍板的事放前面、写一遍读懂的句子，精力低时可显式叠加 `/handback low`（核心正文可直接贴进 `AGENTS.md`） | `/handback` |
-| 只是想问个问题、要一个查证过的只读回答，而不是让 agent 顺手改文件——只管这一回合，随后恢复正常 | `/just-ask` |
+| 只是想问个问题、要一个查证过的只读回答，而不是让 agent 顺手改文件（只管这一回合，随后恢复正常） | `/just-ask` |
+
+### 实验性 / 迭代中
+
+| Skill | 当前状态 |
+|---|---|
+| `/long-horizon` | **仍在重构迭代，暂不作为主力推荐。** 当前版本设计偏简单，在真实长程任务中的实际效果尚不佳，先留在仓库内继续打磨。 |
 
 按需组合技能时，用 `|` 表示把左侧的结果交给右侧。
 
 ```text
-/adlc-doctor                        # 第一步：先跑只读仓库诊断
-/adlc-doctor init                   # 第一步：按需初始化 ADLC 脚手架
-/ctx-research <题目> | /to-ctx      # 第二步 → 第一步：调研并反哺仓库记忆
-/fan-out <任务> | /to-ctx           # 第二步 → 第一步：并行执行并沉淀结论
+/adlc-doctor                        # 只读诊断仓库上下文与契约
+/arch-doctor                        # 只读检查目录拓扑、反向依赖与死代码
+/to-adlc <审计或评审意见>            # 把反复出现的 bug 拔高为设计与上下文重构
+/fan-out <任务> | /handback         # 并行执行，最后整理成可直接拍板的交还汇报
 ```
 
 ## 怎样选取脚手架
@@ -120,34 +139,29 @@ claude plugin install rondo@rondo
 
 只有读者、触发条件或更新节奏不同，才值得拆文件。例如 Rondo 把评审规则放在技能契约里，直接由 [CI](./.github/workflows/verify.yml) 运行检查。
 
-### 仓库诊断
+### 仓库底座、代码结构与周期巡检
 
-`/adlc-doctor` 默认只读，检查缺失或冲突的规则、失效链接和指令截断风险，也会指出藏在提示词或多层 skill 调用里的项目规则。经你确认后，`init` 按方案搭建脚手架，`deep` 则整理已有规则，并核对原有约束是否保留。
+- **`/adlc-doctor`** 默认只读诊断（`lite`），检查缺失或冲突的规则、失效链接、指令截断风险，以及藏在提示词或包装 skill 里的隐性项目规则。经你确认后，`init` 按项目规模搭建脚手架，`deep` 则整理已有规则并核对原有约束是否保留。
+- **`/arch-doctor`** 直接体检源码本身（`lite` 只读扫描目录布局、反向依赖、违反 SSOT 的重复实现和死代码），可在并行分支活跃时零搬迁安装自解释边界守卫（`guard`），或在干净窗口分波次重构归位（`align`）。
+- **`/to-adlc`** 吃入 bug 列表、扫描报告或 PR 评审意见，先核实真伪并过滤噪音，再追查表面缺陷背后是否有反复出现的硬编码或上下文缺口，整理成高层重构提案。
+- **`/automation`** 从想法出发设计新的周期性自动化，或者拿真实产出体检改写太吵、太长、没法拍板的现有自动化，重点对齐静默条件、权限边界、非可信输入隔离与 `/handback` 决策输出。
 
-### 执行时如何使用仓库契约
+### 基于仓库契约的执行
 
-- **`/ctx-grill` 与 `/ctx-research`** 从 `AGENTS.md` 和 `contexts/` 出发，仓库已定下的约束直接引用而非重问重查，新敲定的结论经 `/to-ctx` 回流第一步。
-- **`/fan-out`** 先校验单上下文经济学，再沿上下文耦合度而非工序拆分，自带 `research`、`implement`、`review` 三份操作手册，并**直接继承仓库 `WORKFLOW.md` / `REVIEW.md` / `verify/` 定义的单一验证预算**，避免层层叠加重复验证者或为每条小意见单开审查代理。
-- **`/long-horizon`** 只在头尾设两道人工闸门——开跑前的 **Spec** 与结束后的 **Review**——中间严格对齐仓库既有契约：
-  - **第一道闸（Spec）**：通过 `/ctx-grill` 把每条完成标准磨到可运行检查，划定无人值守的**授权信封**，并在 `goal.md` 里同时落盘按 DAG 角色分层的验证方案（优先对齐 `WORKFLOW.md` 与 `verify/README.md`）与**三层模型策略**（编排者 / 执行 worker / 黑盒验证者，杜绝 worker 静默继承最贵模型）。
-  - **自主运行**：通过 `/fan-out` 在单源验证预算内派发台账项。worker 的自述从不算证据；单次失败只换一次基于失败证据重写的契约，绝不原样重发。
-  - **实时看板（`report.html`）**：从 `assets/report-template.html` 复制，经 `scripts/check-report.py` 在 `375px` 与 `1440px` 下校验排版，运行期间只改写 `lh-data` 数据块；板上一切信息严格来自状态文件（`goal.md`、`ledger.json`、`log.md`、`next.md`、`events.jsonl`）。
-  - **毕业反哺第一步**：持久结论经 `/to-ctx` 写回仓库（若改动了契约可顺手跑一次 `/adlc-doctor` lite），`.long-horizon/<goal-slug>/` 原样归档保留。
-
-![Long Horizon 实时运行看板](./assets/long-horizon-board.zh-CN.png)
-
+- **`/fan-out`** 先校验单上下文经济学，再沿上下文耦合度而非工序拆分，自带 `research`、`implement`、`review` 三份操作手册（含独立反证环节），并**直接继承仓库 `WORKFLOW.md` / `REVIEW.md` / `verify/` 定义的单一验证预算**，避免层层叠加重复验证者。
+- **`/ctx-grill`**（以及 `/ctx-research`）从 `AGENTS.md` 和 `contexts/` 出发，仓库已定下的约束直接引用而非重问重查。
 - **`/handoff`** 通过引用既有持久工件来交接任务，只携带尚未落盘的增量与阻塞，并强制执行敏感信息脱敏。
 
-### 人类注意力协议与双语包
+### 人类交还与双语包
 
-- **`/handback`** 与 `/handoff`（agent 交接给 agent）成对，是共享的 agent 交还人类底层原语：先按三类分拣信息（常规检查折叠、机械细节一行带过、把版面留给需要人拍板的事），再通过按需加载的 `areas/decisions.md`、`areas/prose.md`、`areas/chinese.md` 保证决策依据齐备且一遍读懂，精力不足时可显式开启 `/handback low`（`areas/lowband.md`）驾驶舱叠加档。**它只改变呈现方式，绝不淡化结论，也不移动授权边界。**其无状态核心可直接贴进 `AGENTS.md` / `CLAUDE.md` 常驻生效。
+- **`/handback`** 与 `/handoff`（agent 交接给 agent）成对，是共享的 agent 交还人类底层原语：先按三类分拣信息（常规检查折叠、机械细节一行带过、把版面留给需要人拍板的事），再通过按需加载的 `areas/decisions.md`、`areas/prose.md`、`areas/chinese.md` 保证决策依据齐备且一遍读懂，精力不足时可显式开启 `/handback low`（`areas/lowband.md`）驾驶舱叠加档。**它只改变呈现方式，绝不淡化结论，也不移动授权边界。** 其无状态核心可直接贴进 `AGENTS.md` / `CLAUDE.md` 常驻生效。
 - **`/just-ask`** 只覆盖一个只读回合：认真调查、给有据回答、绝不动文件。
 - **语言包说明**：`skills/` 是英文事实源，也是安装命令发行的版本（中文回复时自动读取 `skills/handback/areas/chinese.md`）；`skills-zh/` 是结构 1:1 对应的中文阅读镜像。
 
 > [!NOTE]
-> **后续规划（TODO）**：
-> - **离线轨迹整固（Dreaming）**：在长跑间隙读取归档的 `.long-horizon/` 轨迹（`events.jsonl`、`log.md`、`ledger.json`），提炼经人审核的改进建议并反哺回第一步（`AGENTS.md`、`contexts/`、`verify/`、`REVIEW.md`）。
-> - **两层组合范例集**：按不同仓库规模整理真实 ADLC 端到端示例。
+> **迭代中 / 后续规划**：
+> - **重构 `/long-horizon`**：把目前过于简单的长程编排改造成真正可靠的规格与验证闭环。
+> - **离线轨迹整固**：在任务间隙读取归档轨迹，提炼经人审核的改进建议并反哺回仓库基础（`AGENTS.md`、`contexts/`、`verify/`、`REVIEW.md`）。
 
 ## 参与贡献
 

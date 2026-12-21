@@ -6,7 +6,7 @@ Everything below installs `skills/`, the English pack (`v0.2.0`). `skills-zh/` i
 
 ## Install as ordinary skills
 
-This route works across agents supported by the `skills` CLI. Skills are installed without a plugin namespace, so you invoke `/adlc-doctor`, `/long-horizon`, `/handoff`, and the other skills by their own names.
+This route works across agents supported by the `skills` CLI. Skills are installed without a plugin namespace, so you invoke `/adlc-doctor`, `/arch-doctor`, `/to-adlc`, `/handoff`, `/handback`, `/automation`, and the other skills by their own names.
 
 ### Project install
 
@@ -28,7 +28,7 @@ The installer can target a specific agent with `-a`, for example `-a codex`, `-a
 
 ## Install as a plugin
 
-Plugin installation keeps the skills together under the `rondo` namespace. For example, `/adlc-doctor` becomes `/rondo:adlc-doctor` and `/long-horizon` becomes `/rondo:long-horizon`.
+Plugin installation keeps the skills together under the `rondo` namespace. For example, `/adlc-doctor` becomes `/rondo:adlc-doctor` and `/handback` becomes `/rondo:handback`.
 
 Codex:
 
@@ -60,7 +60,7 @@ Open any repository and diagnose its ADLC foundation first (read-only, zero edit
 /adlc-doctor
 ```
 
-If the repository already has `AGENTS.md` or `CLAUDE.md`, Rondo scores truncation risk, routing, hidden wrapper hacks, and cross-contract conflicts — and offers `/adlc-doctor deep` for a lossless refactor. If it has no setup yet, Rondo reports readiness gaps and offers `/adlc-doctor init` to propose minimal, proportional scaffolds. Once the repo foundation is in place, Layer 2 execution skills (`/ctx-grill`, `/ctx-research`, `/fan-out`, `/long-horizon`) work at full strength.
+If the repository already has `AGENTS.md` or `CLAUDE.md`, Rondo scores truncation risk, routing, hidden wrapper hacks, and cross-contract conflicts — and offers `/adlc-doctor deep` for a lossless refactor. If it has no setup yet, Rondo reports readiness gaps and offers `/adlc-doctor init` to propose minimal, proportional scaffolds. Once the repo foundation is in place, Layer 2 execution and handback skills (`/ctx-grill`, `/fan-out`, `/handoff`, `/handback`) work at full strength.
 
 ## Migrating from devai
 
@@ -84,7 +84,7 @@ claude plugin marketplace add keli-wen/rondo
 claude plugin install rondo@rondo
 ```
 
-If you installed ordinary skills with `npx skills`, keep using `/long-horizon`, `/handoff`, and the other unnamespaced names, and re-run `npx skills@latest add keli-wen/rondo` to pick up `/adlc-doctor` and `v0.2.0` updates.
+If you installed ordinary skills with `npx skills`, keep using `/adlc-doctor`, `/handoff`, `/handback`, and the other unnamespaced names, and re-run `npx skills@latest add keli-wen/rondo` to pick up the latest updates.
 
 For command details, see the [Codex plugin reference](https://learn.chatgpt.com/docs/developer-commands#codex-plugin), [Codex marketplace guide](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli), and [Claude Code plugin reference](https://code.claude.com/docs/en/plugins/cli-reference).
 

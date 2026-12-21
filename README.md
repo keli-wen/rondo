@@ -30,23 +30,37 @@ Try it in your project. Pick a recurring problem and give your agent a real fail
 
 ### How the two layers work together
 
-In a musical rondo the theme returns after each episode. In Rondo, `A → B → A′` describes how a task (B) can improve the repository it started from (A).
+In a musical rondo the theme returns after each episode. In Rondo, `A → B → A′` describes how a task (`B`) can improve the repository it started from (`A`), while keeping human attention protected at every handback.
 
-- **Repo setup (A)** holds the project's constraints, module boundaries, verification methods, and recurring checks. Use `/adlc-doctor` for repository contracts, `/arch-doctor` for code structure, and `/automation` to design or refine recurring automations that earn their interruptions.
-- **Execution and delivery (B)** brings research, implementation, verification, and review to a specific goal. Choose `/ctx-grill`, `/fan-out`, or `/long-horizon` as the task warrants.
-- **Return to the repo (A′)** when evidence calls for a change. Use `/to-adlc` to investigate recurring failures and `/to-ctx` to file settled decisions where they belong. Removing an obsolete rule can make the next task easier too.
+- **Repo setup (`A`)** holds the project's constraints, module boundaries, verification methods, and recurring checks. Use `/adlc-doctor` for repository contracts, `/arch-doctor` for code structure, and `/automation` to design or refine recurring automations that earn their interruptions.
+- **Execution and delivery (`B`)** brings plan grilling, parallel dispatch, and clean session transfers to a specific goal. Choose `/ctx-grill`, `/fan-out`, or `/handoff` as the task warrants.
+- **Return to the repo (`A′`)** when evidence calls for a change. Use `/to-adlc` to trace recurring failures back to code design and context gaps (and `/to-ctx` when filing settled decisions directly). Removing an obsolete rule makes the next task easier too.
+- **Human handback (across the loop)** uses `/handback` (paired with `/handoff`) so agent outputs collapse routine passing checks and surface only what needs human judgment, plus `/just-ask` for one-turn read-only answers.
 
-![Rondo two-layer ADLC architecture](./assets/overview.svg)
+```mermaid
+flowchart LR
+  A["Repo Setup (A)<br/>/adlc-doctor · /arch-doctor · /automation"]
+  B["Execution (B)<br/>/ctx-grill · /fan-out · /handoff"]
+  AP["Compound Back (A′)<br/>/to-adlc · /to-ctx"]
+  H["Human Decisions<br/>/handback · /just-ask"]
+
+  A --> B
+  B --> AP
+  AP --> A
+  A -.-> H
+  B -.-> H
+  AP -.-> H
+```
 
 ## Install
 
-Installation adds skills to your agent. Your project keeps its own rules and checks. Run `/adlc-doctor` for a read-only diagnosis. If you need a starting point, `/adlc-doctor init` proposes a minimal scaffold based on the project’s existing code, docs, and CI.
+Installation adds skills to your agent. Your project keeps its own rules and checks. Run `/adlc-doctor` for a read-only diagnosis. If you need a starting point, `/adlc-doctor init` proposes a minimal scaffold based on the project's existing code, docs, and CI.
 
 ```bash
 npx skills@latest add keli-wen/rondo
 ```
 
-That installs ordinary, unnamespaced skills (`/adlc-doctor`, `/long-horizon`, `/handoff`, …). The same pack is available as a plugin under the `rondo` namespace (`/rondo:adlc-doctor`, `/rondo:long-horizon`):
+That installs ordinary, unnamespaced skills (`/adlc-doctor`, `/arch-doctor`, `/to-adlc`, `/handoff`, `/handback`, `/automation`, …). The same pack is available as a plugin under the `rondo` namespace (`/rondo:adlc-doctor`, `/rondo:handback`):
 
 Codex:
 
@@ -82,26 +96,31 @@ These tables describe the skills in this source tree. Installed versions may dif
 
 | When you… | Use |
 |---|---|
-| have a goal worth hours of autonomous work: align Gate 1 with `WORKFLOW.md` and `verify/README.md`, set a three-layer model policy, let the agent run, and review the live board | `/long-horizon` |
-| need deep research starting from the repo's existing contracts and `contexts/`, with adversarial claim checks and file-back | `/ctx-research` |
+| want work split across parallel subagents after checking economics, cutting along context coupling, and inheriting the repo's single verification budget | `/fan-out` |
 | are about to commit to a plan and want direction-changing gaps interrogated first, citing what the repo already settled | `/ctx-grill` |
-| want work split across parallel subagents — after checking economics, cutting along context coupling, and inheriting the repo's single verification budget | `/fan-out` |
 | want to hand the current task to another agent or fresh session by reference, carrying only the unpersisted delta | `/handoff` |
+| need deep research starting from the repo's existing contracts and `contexts/`, with claim checks and file-back | `/ctx-research` |
 
-### Human attention protocols
+### Human attention & handback
 
 | When you… | Use |
 |---|---|
-| want agent-to-human output aligned with your attention — collapse routine checks, surface decision inputs, write one-read prose, or layer `/handback low` cockpit mode when tired (core also works pasted into `AGENTS.md`) | `/handback` |
-| are only asking a question and want an investigated read-only answer without the agent editing anything — one turn, then back to normal | `/just-ask` |
+| want agent-to-human output aligned with your attention: collapse routine checks, surface decision inputs, write one-read prose, or layer `/handback low` cockpit mode when tired (core also works pasted into `AGENTS.md`) | `/handback` |
+| are only asking a question and want an investigated read-only answer without the agent editing anything (one turn, then back to normal) | `/just-ask` |
+
+### Experimental / In iteration
+
+| Skill | Current status |
+|---|---|
+| `/long-horizon` | **Under rework (not recommended as a primary workflow yet).** The current version is too simple and does not deliver reliable results in real multi-hour runs; kept in-tree while being redesigned. |
 
 Combine skills with `|` to pass the output of the first skill to the next.
 
 ```text
-/adlc-doctor                        # Step 1: read-only repo diagnosis
-/adlc-doctor init                   # Step 1: proportional ADLC scaffold
-/ctx-research <topic> | /to-ctx     # Step 2 -> Step 1: research, then compound into repo
-/fan-out <task> | /to-ctx           # Step 2 -> Step 1: dispatch, then archive conclusions
+/adlc-doctor                        # Read-only repo contract diagnosis
+/arch-doctor                        # Read-only codebase topology & SSOT audit
+/to-adlc <audit-or-pr-findings>     # Elevate recurring bugs into design + context refactors
+/fan-out <task> | /handback         # Parallel work, integrated into a decision-ready handback
 ```
 
 ## Choosing the scaffold
@@ -120,34 +139,29 @@ The [repository contract guide](./skills/adlc-doctor/references/contracts.md) se
 
 Split out a file when readers, triggers, or update schedules differ. Rondo keeps its review rubric in the skill contracts and runs its checks directly in [CI](./.github/workflows/verify.yml).
 
-### Repository diagnosis
+### Repo setup, structure, and recurring checks
 
-By default, `/adlc-doctor` reports missing or conflicting guidance, broken links, and instructions at risk of truncation. It also flags hidden prompt tricks and project-specific wrapper skills that bury important rules. With your approval, `init` adds the agreed scaffold or `deep` reorganizes existing rules and checks that the original constraints survive.
+- **`/adlc-doctor`** defaults to read-only diagnosis (`lite`): it flags truncation risks, broken links, conflicting instructions, and hidden prompt tricks or repo-specific wrapper skills. With your approval, `init` adds a proportional scaffold or `deep` reorganizes existing rules while verifying that active constraints survive.
+- **`/arch-doctor`** checks the source tree itself (`lite` read-only scan for folder layout, inverted imports, SSOT duplication, and dead code), adds fast self-explaining boundary guards (`guard`) without moving files during hot branches, or executes staged refactoring waves (`align`).
+- **`/to-adlc`** takes raw bug lists, scan reports, or PR review comments, verifies claims against code, filters noise, checks whether surface defects hide recurring hardcoding or context gaps, and proposes high-level refactoring Issues.
+- **`/automation`** designs new recurring automations or audits noisy existing ones (`doctor` flow) around explicit silence rules, permission boundaries, untrusted-input isolation, and `/handback` decision output.
 
-### How execution uses repository contracts
+### Execution on top of repository contracts
 
-- **`/ctx-grill` & `/ctx-research`** start from `AGENTS.md` and `contexts/`, so constraints the repo already settled are cited instead of re-asked or re-researched, and resolved conclusions flow back into Step 1 via `/to-ctx`.
-- **`/fan-out`** checks single-context economics before splitting, cuts along context coupling rather than work stage, ships dedicated `research`, `implement`, and `review` playbooks, and **inherits the repo's `WORKFLOW.md` / `REVIEW.md` / `verify/` budget** instead of stacking duplicate verifiers or 1-agent-per-nit reviews.
-- **`/long-horizon`** places humans at exactly two gates — **Spec** before and **Review** after — while deferring to the repo's `WORKFLOW.md` and `verify/README.md`:
-  - **Gate 1 (Spec)**: runs the goal through `/ctx-grill` until every Done-when names a runnable check, sets an explicit **authorization envelope**, and records both DAG-tiered verification and a **three-layer model policy** (orchestrator / execution worker / verifier tiers) in `goal.md`.
-  - **Autonomous run**: orchestrates through `/fan-out` under a single verification budget. Worker claims are never evidence; a failure buys one contract rewrite around failure evidence, never a verbatim repeat.
-  - **Live board (`report.html`)**: copied from `assets/report-template.html`, layout-checked at `375px` and `1440px` by `scripts/check-report.py`, and refreshed by rewriting only `lh-data`. Everything shown comes strictly from workspace state files (`goal.md`, `ledger.json`, `log.md`, `next.md`, `events.jsonl`).
-  - **Graduation back to Step 1**: distills durable findings through `/to-ctx`, runs an optional `/adlc-doctor` lite check if contracts changed, and archives `.long-horizon/<goal-slug>/` instead of deleting it.
-
-![Long Horizon live run board](./assets/long-horizon-board.png)
-
+- **`/fan-out`** checks single-context economics before splitting, cuts along context coupling rather than work stage, ships dedicated `research`, `implement`, and `review` playbooks (with independent falsification passes), and **inherits the repo's `WORKFLOW.md` / `REVIEW.md` / `verify/` budget** instead of stacking duplicate verifiers.
+- **`/ctx-grill`** (and `/ctx-research`) start from `AGENTS.md` and `contexts/`, so constraints the repo already settled are cited instead of re-asked or re-researched.
 - **`/handoff`** transfers task ownership across sessions, agents, or compactions by referencing durable artifacts and carrying only the unpersisted delta, with a mandatory secret-redaction pass.
 
-### Human attention protocols & bilingual packs
+### Human handback & bilingual packs
 
-- **`/handback`** pairs with `/handoff` (agent-to-agent) as the shared agent-to-human layer: it sorts agent output into collapsed routine checks, one-line mechanical details, and human-only decisions, enforces one-read prose (`areas/prose.md` + `areas/chinese.md`), checks decision readiness (`areas/decisions.md`), and lets you explicitly layer `/handback low` (`areas/lowband.md`) when energy is low. **It changes how work is presented, never what may be concluded or authorized.** Its stateless core can also be pasted directly into `AGENTS.md` / `CLAUDE.md`.
+- **`/handback`** pairs with `/handoff` (agent-to-agent) as the shared agent-to-human layer: it sorts agent output into collapsed routine checks, one-line mechanical details, and human-only decisions, checks decision readiness (`areas/decisions.md`), enforces one-read prose (`areas/prose.md` + `areas/chinese.md`), and lets you explicitly layer `/handback low` (`areas/lowband.md`) when energy is low. **It changes how work is presented, never what may be concluded or authorized.** Its stateless core can also be pasted directly into `AGENTS.md` / `CLAUDE.md`.
 - **`/just-ask`** covers one read-only turn: investigate thoroughly, answer with evidence, touch nothing.
 - **Language packs**: `skills/` is the English source of truth shipped by all install commands (`skills/handback/areas/chinese.md` loads automatically when replying in Chinese). `skills-zh/` is a 1:1 Chinese reading mirror kept in exact structural parity.
 
 > [!NOTE]
-> **Roadmap (TODO)**:
-> - **Offline trajectory consolidation ("dreaming")**: a human-reviewed consolidation skill that reads archived `.long-horizon/` runs (`events.jsonl`, `log.md`, `ledger.json`) between episodes to propose evidence-backed upgrades back into Step 1 (`AGENTS.md`, `contexts/`, `verify/`, `REVIEW.md`).
-> - **Composition cookbook**: concrete two-layer ADLC workflow examples across repo sizes.
+> **In progress / Roadmap**:
+> - **Redesigning `/long-horizon`**: replacing the current overly simple orchestrator with a stronger spec-and-verification loop.
+> - **Offline trajectory consolidation**: a human-reviewed pass that reads archived runs between episodes and proposes evidence-backed upgrades back into Repo Setup (`AGENTS.md`, `contexts/`, `verify/`, `REVIEW.md`).
 
 ## Contributing
 

@@ -6,7 +6,7 @@
 
 ## 安装为普通 skills
 
-这种方式适用于 `skills` CLI 支持的各种 agent。安装后没有 plugin 命名空间，直接使用 `/adlc-doctor`、`/long-horizon`、`/handoff` 等名称。
+这种方式适用于 `skills` CLI 支持的各种 agent。安装后没有 plugin 命名空间，直接使用 `/adlc-doctor`、`/arch-doctor`、`/to-adlc`、`/handoff`、`/handback`、`/automation` 等名称。
 
 ### 安装到当前项目
 
@@ -26,7 +26,7 @@ npx skills@latest add keli-wen/rondo -g
 
 ## 安装为 plugin
 
-Plugin 会把整套 skills 放在 `rondo` 命名空间下。例如，`/adlc-doctor` 变成 `/rondo:adlc-doctor`，`/long-horizon` 变成 `/rondo:long-horizon`。
+Plugin 会把整套 skills 放在 `rondo` 命名空间下。例如，`/adlc-doctor` 变成 `/rondo:adlc-doctor`，`/handback` 变成 `/rondo:handback`。
 
 Codex：
 
@@ -58,7 +58,7 @@ python3 scripts/build-agy-plugin.py
 /adlc-doctor
 ```
 
-若仓库已有 `AGENTS.md` 或 `CLAUDE.md`，Rondo 会体检截断风险、场景路由、隐性包装 hack 与跨契约冲突，并提供 `/adlc-doctor deep` 无损重构方案；若仓库尚未配置，则会汇报准备度缺口并提议用 `/adlc-doctor init` 生成恰如其分的最小脚手架。等第一步的仓库根基理顺后，第二步的执行技能（`/ctx-grill`、`/ctx-research`、`/fan-out`、`/long-horizon`）才能发挥完整效果。
+若仓库已有 `AGENTS.md` 或 `CLAUDE.md`，Rondo 会体检截断风险、场景路由、隐性包装 hack 与跨契约冲突，并提供 `/adlc-doctor deep` 无损重构方案；若仓库尚未配置，则会汇报准备度缺口并提议用 `/adlc-doctor init` 生成恰如其分的最小脚手架。等第一步的仓库根基理顺后，第二步的执行技能（`/ctx-grill`、`/fan-out`、`/handoff`、`/handback` 等）才能发挥完整效果。
 
 ## 从 devai 迁移
 
@@ -82,7 +82,7 @@ claude plugin marketplace add keli-wen/rondo
 claude plugin install rondo@rondo
 ```
 
-通过 `npx skills` 安装普通 skill 的用户继续使用 `/long-horizon`、`/handoff` 等无命名空间名称，重新运行 `npx skills@latest add keli-wen/rondo` 即可获取 `/adlc-doctor` 与 `v0.2.0` 更新。
+通过 `npx skills` 安装普通 skill 的用户继续使用 `/adlc-doctor`、`/handoff`、`/handback` 等无命名空间名称，重新运行 `npx skills@latest add keli-wen/rondo` 即可获取最新更新。
 
 命令细节见 [Codex 插件参考](https://learn.chatgpt.com/docs/developer-commands#codex-plugin)、[Codex marketplace 指南](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli)与 [Claude Code 插件参考](https://code.claude.com/docs/en/plugins/cli-reference)。
 

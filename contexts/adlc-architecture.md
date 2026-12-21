@@ -22,7 +22,7 @@ The two layers interact over time. A musical rondo returns to its theme after ea
    - **`/ctx-research`** — Deep research grounded in the repo's existing contracts and `contexts/`.
    - **`/ctx-grill`** — Context-aware plan interrogation that cites what the repo already settled and stops at diminishing returns.
    - **`/fan-out`** — Coupling-aware multi-agent dispatch (`research`, `implement`, `review` playbooks) honoring `WORKFLOW.md`, `REVIEW.md`, and single verification budgets.
-   - **`/long-horizon`** — Spec-gated autonomous execution with a DAG ledger, authorization envelope, three-layer model policy, live board, and archived trajectory.
+   - **`/long-horizon`** *(experimental / under rework)* — Spec-gated autonomous execution prototype; current design is too simple for reliable real-world runs and is being redesigned.
    - **`/handoff`** — Minimal-sufficient task transfer across sessions, agents, or compactions by reference rather than duplication.
 
 **Human attention protocols apply across Layer 2.**
@@ -56,5 +56,5 @@ Split a function into its own root file only when it has a distinct reader, trig
 
 ## 4. Roadmap boundary
 
-- **Live today**: Repo Setup diagnosis, proportional scaffolding, lossless contract convergence (`/adlc-doctor`), canonical compounding (`/to-ctx`), recurring automation alignment (`/automation`), Execution on top of that setup (`/ctx-research`, `/ctx-grill`, `/fan-out`, `/long-horizon`, `/handoff`), human-attention handback (`/handback`, `/just-ask`), and trajectory recording (`.long-horizon/<goal-slug>/events.jsonl`).
-- **Planned next (not yet shipped)**: an offline trajectory-consolidation ("dreaming") skill that reads archived `.long-horizon/` runs between episodes and proposes evidence-backed, human-reviewed upgrades back into Layer 1 (`AGENTS.md`, `contexts/`, `verify/`, `REVIEW.md`). Keep future items clearly labeled as TODO rather than claiming live RSI.
+- **Live today**: Repo Setup diagnosis, proportional scaffolding, lossless contract convergence (`/adlc-doctor`), codebase structure auditing (`/arch-doctor`), bug-to-design refactoring (`/to-adlc`), recurring automation alignment (`/automation`), Execution on top of that setup (`/ctx-grill`, `/fan-out`, `/handoff`, `/ctx-research`), human-attention handback (`/handback`, `/just-ask`), and experimental `/long-horizon` (under rework).
+- **Planned next (not yet shipped)**: a redesigned `/long-horizon` loop and an offline trajectory-consolidation skill that reads archived runs between episodes and proposes evidence-backed, human-reviewed upgrades back into Layer 1 (`AGENTS.md`, `contexts/`, `verify/`, `REVIEW.md`). Keep future items clearly labeled as TODO rather than claiming live RSI.
