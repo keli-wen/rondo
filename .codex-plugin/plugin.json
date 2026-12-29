@@ -1,7 +1,7 @@
 {
   "name": "rondo",
-  "version": "0.2.0",
-  "description": "ADLC scaffold & skills for Claude Code, Codex, and Antigravity: AGENTS.md & architecture doctors, bug-to-refactor loops, recurring automations, and human-first handback.",
+  "version": "0.3.0",
+  "description": "ADLC skill pack for Claude Code, Codex, and Antigravity: 11 orthogonal skills spanning human-agent interaction, mode-aware execution, repo doctors, and session-to-repo distillation.",
   "author": {
     "name": "Keli Wen",
     "url": "https://github.com/keli-wen"
@@ -18,19 +18,19 @@
     "software-architecture",
     "multi-agent",
     "human-in-the-loop",
-    "ai-automation"
+    "prototyping"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Rondo",
-    "shortDescription": "ADLC repo setup, automation & handback",
-    "longDescription": "ADLC scaffold & skills for Claude Code, Codex, and Antigravity: AGENTS.md & architecture doctors, bug-to-refactor loops, recurring automations, and human-first handback.",
+    "shortDescription": "11-skill ADLC pack: interaction, execution & repo doctors",
+    "longDescription": "ADLC skill pack for Claude Code, Codex, and Antigravity: 11 orthogonal skills spanning human-agent interaction, mode-aware execution, repo doctors, and session-to-repo distillation.",
     "developerName": "Keli Wen",
     "category": "Engineering",
     "capabilities": ["Instructions"],
     "defaultPrompt": [
-      "Run /adlc-doctor to diagnose this repository's ADLC setup and propose proportional scaffolds.",
-      "Use /to-adlc on these audit findings to trace recurring design and context gaps, then report back with /handback."
+      "Run /adlc-doctor to diagnose and trim this repository's ADLC setup.",
+      "Use /zoom-out to question our framing or /distill to compound session lessons back into the repo."
     ]
   }
 }

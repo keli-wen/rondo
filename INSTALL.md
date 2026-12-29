@@ -2,11 +2,11 @@
 
 [中文版](./INSTALL.zh-CN.md)
 
-Everything below installs `skills/`, the English pack (`v0.2.0`). `skills-zh/` is its 1:1 Chinese reading mirror rather than a separate release; see [Reading the skills in Chinese](#reading-the-skills-in-chinese).
+Everything below installs `skills/`, the English pack (`v0.3.0`, 11 core skills). `skills-zh/` is its 1:1 Chinese reading mirror rather than a separate release; see [Reading the skills in Chinese](#reading-the-skills-in-chinese).
 
 ## Install as ordinary skills
 
-This route works across agents supported by the `skills` CLI. Skills are installed without a plugin namespace, so you invoke `/adlc-doctor`, `/arch-doctor`, `/to-adlc`, `/handoff`, `/handback`, `/automation`, and the other skills by their own names.
+This route works across agents supported by the `skills` CLI. Skills are installed without a plugin namespace, so you invoke `/just-ask`, `/teach`, `/zoom-out`, `/grill-me`, `/handback`, `/prototype`, `/fan-out`, `/handoff`, `/adlc-doctor`, `/arch-doctor`, and `/distill` by their own names.
 
 ### Project install
 
@@ -60,7 +60,7 @@ Open any repository and diagnose its ADLC foundation first (read-only, zero edit
 /adlc-doctor
 ```
 
-If the repository already has `AGENTS.md` or `CLAUDE.md`, Rondo scores truncation risk, routing, hidden wrapper hacks, and cross-contract conflicts — and offers `/adlc-doctor deep` for a lossless refactor. If it has no setup yet, Rondo reports readiness gaps and offers `/adlc-doctor init` to propose minimal, proportional scaffolds. Once the repo foundation is in place, Layer 2 execution and handback skills (`/ctx-grill`, `/fan-out`, `/handoff`, `/handback`) work at full strength.
+If the repository already has `AGENTS.md` or `CLAUDE.md`, Rondo scores truncation risk, routing, no-op prose, hidden wrapper hacks, and cross-contract conflicts — and offers `/adlc-doctor deep` for a lossless refactor and unhobbling pass. If it has no setup yet, Rondo reports readiness gaps and offers `/adlc-doctor init` to propose minimal, proportional scaffolds. Once the repo foundation is in place, the interaction, execution, and distillation skills (`/just-ask`, `/teach`, `/zoom-out`, `/grill-me`, `/prototype`, `/fan-out`, `/handoff`, `/handback`, `/distill`) reinforce the full loop.
 
 ## Migrating from devai
 

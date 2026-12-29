@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Generate a minimal-sufficient handoff when another agent or session will take ownership of a task or continue unfinished work. Use for /handoff, "hand this to the next agent", "let another session continue", session transfer, task ownership transfer, or restarting in a fresh context when the current session has degraded (a handoff to your future self). Reuses durable artifacts by reference instead of copying them, and redacts secrets.
+description: Generate a minimal-sufficient handoff when another agent or session will take ownership of a task or continue unfinished work. Use for /handoff, "hand this to the next agent", "let another session continue", session transfer, task ownership transfer, or restarting in a fresh context when the current session has degraded (a handoff to your future self). Reuses durable artifacts by reference, stamps freshness, and redacts secrets.
 metadata:
   short-description: Minimal-sufficient task handoff
 ---
@@ -9,7 +9,7 @@ metadata:
 
 Compress the current task into a prompt the next agent can start from directly. Issues, context docs, PRs, commits, and diffs are the sources of truth; the handoff only provides entry points, current state, and the necessary not-yet-persisted delta.
 
-The same compression works in three directions: transferring ownership to another agent or session; disciplining spawn contracts when a dispatcher delegates slices (see `/fan-out`); and restarting yourself — when the current context has degraded (noise from failed explorations polluting decisions), a handoff aimed at your own fresh session beats continuing in the noise. Compaction is just a handoff to your future self.
+The same compression works in three directions: transferring ownership to another agent or session; disciplining stateful spawn contracts (see `/fan-out`); and restarting yourself — when the current context has degraded (noise from failed explorations polluting decisions), a handoff aimed at your own fresh session beats continuing in the noise.
 
 **Language**: mirror the user's language.
 
@@ -17,6 +17,7 @@ The same compression works in three directions: transferring ownership to anothe
 
 - Reuse durable artifacts first; never copy an existing spec, issue, or checklist into a fourth source of truth.
 - Return the handoff in the conversation by default; write a file only when the user asks.
+- Stamp the handoff with a clear date/time and remind the receiver that state may have moved — verify live git/PR/environment state before acting.
 - No fixed length. The standard is: the next agent can start working, and no fact is duplicated.
 - Do not create or update issues, write to external systems, or send messages without explicit consent.
 - A handoff request does not imply authorization to commit, push, open PRs, or change remote state.
@@ -29,9 +30,16 @@ The same compression works in three directions: transferring ownership to anothe
 4. **Compress by reference**: for each piece of information — already in a durable artifact → give path/URL + status + anchor only; not persisted but required to continue → state it briefly, marked as unpersisted decision / blocker; irrelevant to the next step → omit. If artifacts conflict with observed state, name the conflict and say which evidence wins.
 5. **In-progress tasks**: include branch/worktree, base, dirty files, done/not-done, latest verification, failures or blockers, and the exact next step. Quote only actionable failure conclusions and commands, never whole terminal logs. Never claim unverified work as done.
 6. **Safety pass**: strip API keys, tokens, passwords, connection strings, credential-bearing URLs, and PII the task does not need. Keep variable names, replace values with `<redacted>`. If a secret looks already-leaked, say it needs rotation without repeating the value.
-7. **Output** a copyable handoff prompt with the applicable sections (omit empty ones): Goal / Sources of truth / Current state / Unpersisted decisions & blockers / Next action / Suggested skills. Tell the next agent to read the sources of truth before acting. Suggest only the target repo's skills that the task actually needs; do not invent gates.
+7. **Output** a copyable handoff prompt with a freshness timestamp and the applicable sections (omit empty ones): Goal / Sources of truth / Current state / Unpersisted decisions & blockers / Next action / Suggested skills. Tell the next agent to read the sources of truth and verify live state before acting. Suggest only skills the task actually needs.
 
 ## Boundaries
 
 - Independent explorer/parallel subtasks whose spawn prompt already states goal, boundaries, and output do not need a handoff first.
-- Handoff replaces neither issue filing, context writing, implementation, verification, nor PR workflows; it only compresses state and routes the next step.
+- Handoff replaces neither issue filing, knowledge distillation (`/distill`), implementation, verification, nor PR workflows; it only compresses state and routes the next step.
+- **Dependency direction**: Layer 4 skill; invokes no other skills.
+
+<!-- shared-output:start -->
+## Output to the user
+
+When replying to a human, answer what they actually asked first, supply any background needed to parse the conclusion, state real impact and important evidence gaps, complete verification within your authority instead of handing checks back, and leave only genuine human judgments for them. Simplifying wording never alters facts, risks, or authorization boundaries. (Applies only to human-facing replies; subagents returning structured evidence to an orchestrator keep full detail.)
+<!-- shared-output:end -->

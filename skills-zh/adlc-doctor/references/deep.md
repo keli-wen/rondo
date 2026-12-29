@@ -10,7 +10,7 @@
    - 解析符号链接（如 `AGENTS.md -> CLAUDE.md` 只计一次、改真实目标并保留软链），记录改造前 `wc -l -c` 基线。
    - 定位持久化文档体系（`contexts/CONTEXT_MAP.md`、`docs/`、`.agents/skills/`），全仓 grep 指向 `AGENTS.md` / `CLAUDE.md` 的 `#anchor` 或章节引用，防止迁出后断链。
    - 扫描 `.agents/skills/` 与 `.claude/skills/` 是否存在**项目私有万能中转 skill**（如 `<repo>-dev` 把部署、审查、前端与业务规则包在 3–4 跳间接引用之后）；将其纳入无损拆解计划，分别归位至顶层 ADLC 契约、`verify/README.md` 与 `contexts/`，让 `.agents/skills/` 只保留跨项目复用的能力型或框架型 skill。
-   - 将原入口逐段归入四桶：`常驻保留`、`场景路由`、`迁入 <目标文档>`、`候选删除`（严禁静默丢弃）。
+   - 将原入口逐段归入四桶：`常驻保留`、`场景路由`、`迁入 <目标文档>`、`候选删除`（no-op 散文、泛用套话或已由代码/类型/linter 强制的规则——严禁静默丢弃；对团队有争议、拿不准是否仍改变模型行为的规则，建议拿真实仓库任务做针对性“带 vs 不带”对照验证）。
 2. **ADLC 跨契约冲突与执行流对齐审计（对照 `references/contracts.md`）**：
    - 把现有顶层契约（`AGENTS.md`、`WORKFLOW.md`、`REVIEW.md`，及可选的 `SIMPLIFY.md` 与 `DESIGN.md`）与可执行工作流（工作流脚本、CI 检查、hooks、测试索引脚本）作为耦合系统联合审查。
    - 抓**职责泄漏、门禁混绑与打地鼠陷阱**：塞在 `REVIEW.md` 里的分层派审表、轮次上限或拓扑路由（应归回 `WORKFLOW.md`）；`WORKFLOW.md` 把快速预览迭代与合 PR 终审门禁混为一谈、把获授权的纯运维/Secret 止血排在代码验证链末尾、或放任 `>= 3` 轮无 **Critic/Judge 分离 + `1 + 1` Scope-Frozen 收敛**的乒乓循环；`REVIEW.md` 缺少真实线上事故 `BLOCKER` 底线、显式禁标静音单（禁测试洁癖/多重罕见边角）或联动 `SIMPLIFY.md` 的减法出口；硬编码在测试索引脚本里的审查模式；伪装成 `SIMPLIFY.md` 减法规则的产品功能硬禁令。

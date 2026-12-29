@@ -12,7 +12,7 @@
      - **薄入口适配、单向依赖（Thin Entrypoints, One-Way Arrows）**：`routes/`、`pages/` 与 Worker/CLI 入口只负责协议转换、鉴权与组装业务域模块；业务域与底座严禁反向 `import` 外层入口。
      - **强制单源复用（SSOT）**：跨层共享的归一化、状态推导、格式化与标准 UI 组件只认唯一权威真源（`shared/` 或归属业务域）；发现平行实现优先收口删除，绝不双处同步维护。
      - **拒绝继续喂胖多职责巨石（Split Before Feeding Monoliths）**：向已混载多重职责的巨型文件新增独立子能力（新渠道适配器、新队列阶段、新独立子面板）时，优先在同域下拆出内聚同级模块，不再往单文件末尾堆砌（*适用边界：简短内联逻辑保持内联，未触及的存量文件不因个人偏好顺手改名*）。
-   - 若仓库包含 `>= 3` 个分包或 `>= 5` 个业务域，通过 `/to-ctx` 沉淀一页纸的统一业务域词表与分层方向图（如 `contexts/project/architecture.md`），并在 `AGENTS.md` / `SIMPLIFY.md` 留一行单跳指针。
+   - 若仓库包含 `>= 3` 个分包或 `>= 5` 个业务域，沉淀一页纸的统一业务域词表与分层方向图（如 `contexts/project/architecture.md`），并在 `AGENTS.md` / `SIMPLIFY.md` 留一行单跳指针。
 
 2. **极速确定性边界检查（`< 200 ms`，基于 AST / 静态导入扫描）**：
    - 扩展仓库已有的布局检查脚本（如 `verify/runner/check-layout.*`）或新增一个零外部依赖的小脚本接入 `verify`：

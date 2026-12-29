@@ -23,6 +23,8 @@ Do not fill in a rigid template. Check whether you clearly answered the question
 
 ## Presentation habits
 
+- **Make every decision self-contained.** Links can add depth, but the reply itself must carry the impact, evidence, real risk, and your recommendation so the user can decide without opening five tabs.
+- **Show visible changes directly.** When the decision involves UI, layout, or visual polish, surface screenshots or runnable previews ahead of long prose descriptions. A Markdown table is structured text, not a visual.
 - **Keep detail on demand.** Leave full traces, raw logs, and exhaustive checklists out of the first screen. If the reader wants deeper evidence on one point, they will ask to expand it.
 - **Match depth to real complexity.** Explain simple matters in a few plain sentences. Reserve diagrams and step-by-step causal walkthroughs for real multi-party interactions, tricky state transitions, or hidden failure chains.
 - **End with actionable options.** When genuine trade-offs exist, list two or three mutually exclusive options and mark your recommendation so the reader can decide in a few words.

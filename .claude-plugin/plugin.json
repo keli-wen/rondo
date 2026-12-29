@@ -1,8 +1,8 @@
 {
   "name": "rondo",
   "displayName": "Rondo",
-  "version": "0.2.0",
-  "description": "ADLC scaffold & skills for Claude Code, Codex, and Antigravity: AGENTS.md & architecture doctors, bug-to-refactor loops, recurring automations, and human-first handback.",
+  "version": "0.3.0",
+  "description": "ADLC skill pack for Claude Code, Codex, and Antigravity: 11 orthogonal skills spanning human-agent interaction, mode-aware execution, repo doctors, and session-to-repo distillation.",
   "author": {
     "name": "Keli Wen",
     "url": "https://github.com/keli-wen"
@@ -19,6 +19,6 @@
     "software-architecture",
     "multi-agent",
     "human-in-the-loop",
-    "ai-automation"
+    "prototyping"
   ]
 }

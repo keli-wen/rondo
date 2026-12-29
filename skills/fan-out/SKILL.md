@@ -1,44 +1,57 @@
 ---
 name: fan-out
-description: Dispatch the current task to multiple subagents — after checking that fan-out is actually justified. Use for /fan-out, when the user says "multi-agent this" or "fan out", or when a task decomposes into genuinely independent subtasks. Decomposes along context coupling, uses handoff discipline for spawn contracts.
+description: Dispatch independent subtasks to multiple subagents with explicit mode separation — Explore (prior-free divergence), Execute (shared-contract implementation), and Review (isolated scrutiny) — after checking that fan-out is actually justified. Use for /fan-out, "multi-agent this", "fan out", or genuinely independent parallel subtasks.
 metadata:
-  short-description: Coupling-aware multi-agent dispatch
+  short-description: Mode-aware multi-agent dispatch (Explore / Execute / Review)
 ---
 
-# fan-out
+# fan-out — right-sized, mode-aware multi-agent dispatch
 
-Turn the current task into a coordinated multi-agent run — but only when fan-out actually pays. You stay the orchestrator: decompose, dispatch, integrate. Do not do the subtasks inline.
+Turn the current task into a coordinated multi-agent run — **only when fan-out actually pays**, and **strictly matching the dispatch mode to the task**. Mixing exploratory divergence with pre-decided implementation constraints is the fastest way to flatten strong models into lookalike outputs.
 
 **Language**: mirror the user's language.
 
 ## Gate: is fan-out justified?
 
-Multi-agent costs are real: agents burn several times the tokens of a chat, multi-agent systems an order of magnitude more, and every hand-off pays a communication tax — a sub-agent's summary hides the implicit decisions behind its actions, and orchestrator instructions lose nuance on the way down.
+Multi-agent runs multiply token cost and introduce handoff loss.
 
-1. Exhaust the single context first: clearer instructions, compressed context, a narrower tool set. Many "needs multi-agent" problems are single-agent context management done badly.
-2. Fan out only on real signals: the current context is degrading (noise from failed explorations polluting decisions), the information space is wider than one agent can cover, or the tool set is large enough that selection accuracy drops and it splits along clear specialties.
-3. When unsure, don't split. A wrong split (information loss plus inconsistent decisions) costs more than a slightly bloated single context. Start with the simplest approach that works; add agents only when evidence supports it.
+1. **Exhaust a single clean context first.** Clearer instructions, narrower reads, or a focused single-agent pass beats premature parallelism.
+2. **Fan out only on real signals**: the information space is wider than one context (multi-source research, multi-package audits), independent options need genuine divergence without cross-contamination, or disjoint files/worktrees can execute safely in parallel.
+3. **When unsure, stay single-agent.** Start simple; split only when independence is clear.
+
+## Choose the dispatch mode (never mix Explore and Execute rules)
+
+| Mode | What the orchestrator passes | What the orchestrator MUST isolate |
+|---|---|---|
+| **Explore** (design options, UX directions, wide research, competing hypotheses) | User's original goal, verified facts, real constraints, and evaluation criteria | Your own preferred solution, specific layout/API prescriptions, sibling candidates' outputs, unconfirmed assumptions, and unconfirmed legacy demos |
+| **Execute** (parallel implementation after design is settled) | Already-confirmed design, fixed cross-cutting interfaces, data structures, naming, exact file ownership, and acceptance criteria | Unrelated discussion noise and superseded drafts |
+| **Review** (independent code/design review or verification) | Original requirements/issue, actual artifact/diff, repo `REVIEW.md`, and acceptance criteria | Author's self-assessment, persuasive diff commentary, and prior-round reviewer anchoring |
+
+> **Why this split matters**: Locking cross-cutting structure upfront is essential in **Execute** mode so parallel writers stay compatible, but fatal in **Explore** mode because it pre-decides the design and reduces frontier models to skinning the orchestrator's template. Even with a neutral prompt, if an unconfirmed legacy demo in the shared workspace would anchor explorers, control or explicitly mark what is off-limits as a prior.
 
 ## Steps
 
-1. **Decompose along context coupling, not function.** The boundary between agents must sit where shared context is minimal. Never split by work stage (one agent implements, one tests, one reviews) — that cuts exactly where coupling is highest and turns the run into a game of telephone. Low-coupling slices split well: independent search paths, doc digestion, black-box verification, separate research angles. High-coupling work stays in one agent, usually you: core implementation, architecture decisions, anything whose choices silently constrain other work.
-2. **Pick the pattern by task type**. The first three have playbooks — read the referenced file before you dispatch in that mode, not after:
-   - research / investigation → parallel explorers with distinct angles (by source, by subsystem, by time window); tell each to start wide, then narrow. Read `references/research.md`.
-   - implementation across many sites → discover the full work list first, then one agent per site; worktree isolation when they mutate the same repo in parallel. Read `references/implement.md`.
-   - review / audit → dimension-parallel finders, then an adversarial verifier per finding. Read `references/review.md`.
-   - design decision → 2–3 independent proposal agents with different priorities (MVP-first, risk-first, user-first), then a judge pass
-   - debugging → parallel hypothesis testers, each trying to falsify one hypothesis
-   - verification budget (inherit, never stack) → if an outer orchestrator, `WORKFLOW.md`, or executable flow already specifies the verification/review tier for this slice, **inherit that exact plan and do not stack an extra black-box verifier** unless execution uncovers an unverified gap. When invoked standalone, scale verification to risk and reversibility: runnable checks (`verify/`) suffice when assertions directly prove the acceptance criteria on reversible slices; add a black-box verification subagent (given only acceptance criteria and the artifact) when behavioral or UX outcomes cannot be proven mechanically, and state the chosen verification level explicitly.
-3. **Write each spawn prompt as a task contract** (handoff discipline): explicit objective, inputs by reference (paths / issues / URLs, not pasted content), expected output shape, boundaries (what NOT to touch), and a tool hint when the agent might pick wrong. Vague delegation produces duplicated or misdirected work.
-   Reference versus inline is a capability tradeoff. A reference only works when the receiver can dereference it — it has read/search tools and access — and it pays off when the content is large, durable, or only partially needed: the sub-agent pulls exactly what it wants, just in time, and reads it fresh. Inline instead when the receiver has no tools, when the snippet costs less than a read, when an exact version must be pinned, or when the information exists only in this conversation — unpersisted context cannot be referenced, so inline it or persist it first (`/to-ctx`). The short form: **reference the durable, inline the delta.**
-   Scale effort to complexity and say it in the contract: a simple lookup is one agent with a handful of tool calls; a comparison is two to four agents; only genuinely complex work justifies ten or more.
-   A contract is not a full `/handoff`, and most spawns don't need one — handoff transfers ownership of a task with its accumulated state, while a contract delegates a scoped slice and ownership stays with you. Escalate a contract into a real `/handoff` when the subtask is stateful enough to outlive this run: it works on a branch or worktree another session may continue, it must survive interruption and be resumable, or its result will be carried onward to the next agent.
-4. **Dispatch**: independent agents go out in parallel; dependent stages form a pipeline without artificial barriers. Parallelize at both levels — several agents at once, and several tool calls within each agent. Prefer the platform's native orchestration (Claude Code: Agent tool or Workflow; elsewhere: sequential subagent calls).
-5. **Integrate**: read the results yourself and hunt for cross-agent inconsistencies first — sub-agents cannot see each other's implicit decisions, so individually correct outputs can still conflict (incompatible structures, duplicated work, contradicting assumptions). Resolve the conflicts, verify the merged outcome (rerun tests, spot-check claims), and report one integrated conclusion, not a pile of agent outputs.
+1. **Decompose along context coupling, not stage.** Cut where shared context is minimal (distinct sources, packages, call sites, or independent review axes). Never split a tightly coupled feature into "one agent codes, one writes tests, one writes docs" — that cuts across peak coupling.
+2. **Read the matching playbook before dispatching**:
+   - Research / investigation → `references/research.md` (Explore mode; single-context first, fan out only across genuinely distinct angles)
+   - Parallel implementation → `references/implement.md` (Execute mode; discover full list first, fix shared contracts upfront, isolate worktrees)
+   - Independent review / audit → `references/review.md` (Review mode; split by independent dimensions, then adversarially verify candidate blockers)
+   - Design exploration → Explore mode: 2–3 genuinely independent explorers given the exact same prior-free problem brief (do **not** assign artificial personas or prescribe layouts unless the user explicitly asks for specific lenses); candidates stay blind to each other until synthesis
+   - Debugging → parallel falsification: each agent tests and tries to refute a distinct hypothesis against real evidence
+   - **Single verification budget (inherit, never stack)**: if an outer orchestrator or `WORKFLOW.md` already declares the verification tier, inherit it rather than stacking redundant verifiers.
+3. **Write crisp spawn contracts**: explicit objective, inputs by reference (paths/issues/URLs for durable state; inline only unpersisted conversation delta), expected output shape, boundaries, and effort proportionate to complexity. Escalate to `/handoff` only when ownership transfers to a long-lived session/branch.
+4. **Fresh vs. resume discipline**: resume an existing subagent for cheap local continuity (small follow-up edits on its existing checkout/state). Start a **fresh** subagent — carrying the original brief, current diff/state, and failure summary — when retrying after failed attempts (to clear sunk-cost context pollution) or when running an independent final re-review.
+5. **Integrate critically**: treat every subagent output as an unverified claim, not fact. Hunt for cross-agent contradictions, verify key findings against primary files/runs yourself, and synthesize one coherent conclusion stating explicit coverage (what was checked, what was skipped).
 
 ## Rules
 
-- Decisions that constrain more than one subtask (data structures, interfaces, naming, approach) are made by you BEFORE dispatch and stated in every affected contract — never left for sub-agents to make independently.
-- Every fan-out states its coverage: what was included, what was dropped. No silent truncation.
-- Subagent results are claims, not facts. Verify before integrating: rerun the test, reopen the file, recheck the quote.
-- Dependency direction is one-way: this skill may use `/handoff`; it never invokes user-facing skills.
+- **Never leak solution priors in Explore or Review mode; always lock shared contracts before Execute mode.**
+- State coverage explicitly — never silently truncate or drop slices.
+- Subagent-to-orchestrator returns keep full structured evidence (paths, quotes, commands); apply human-facing compression only when reporting to the user.
+- **Dependency direction**: Layer 3 skill; may use `/handoff` for stateful ownership transfers; never invokes user-facing mode skills.
+
+<!-- shared-output:start -->
+## Output to the user
+
+When replying to a human, answer what they actually asked first, supply any background needed to parse the conclusion, state real impact and important evidence gaps, complete verification within your authority instead of handing checks back, and leave only genuine human judgments for them. Simplifying wording never alters facts, risks, or authorization boundaries. (Applies only to human-facing replies; subagents returning structured evidence to an orchestrator keep full detail.)
+<!-- shared-output:end -->

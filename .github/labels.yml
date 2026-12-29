@@ -18,19 +18,19 @@
   color: "6e7781"
   description: "Repository setup, CI, plugin manifests, or release hygiene"
 
-# Area (matches Rondo's two-layer ADLC architecture + protocol & verify)
+# Area (matches Rondo's 11-skill architecture + verify)
 - name: "area:setup"
   color: "0f8f72"
-  description: "Layer 1: Repo setup, ADLC scaffolds, /adlc-doctor, and /to-ctx"
+  description: "Repo foundation & compounding (adlc-doctor, arch-doctor, distill)"
 - name: "area:execution"
   color: "2a78d6"
-  description: "Layer 2: Execution on top of setup (ctx-research, ctx-grill, fan-out, long-horizon, handoff)"
+  description: "Design & execution (prototype, fan-out, handoff)"
 - name: "area:protocol"
   color: "5319e7"
-  description: "Human attention and reporting (lowband, readout, just-ask)"
+  description: "Human interaction & thinking (just-ask, teach, zoom-out, grill-me, handback)"
 - name: "area:verify"
   color: "fbca04"
-  description: "Verification harness, scripts, and report layout checks"
+  description: "Verification harness, scripts, and sync checks"
 
 # Triage
 - name: needs-eval

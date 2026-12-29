@@ -42,7 +42,7 @@ def real_skill_dirs(base: Path) -> list[Path]:
 
 def build_ref_pattern(skill_names: list[str]) -> re.Pattern[str]:
     # Match `/skill` or `$skill` invocations while ignoring paths (`skills/foo/`,
-    # `.long-horizon/`, `../to-ctx`) and longer hyphenated identifiers.
+    # `../distill`) and longer hyphenated identifiers.
     ordered = sorted(skill_names, key=len, reverse=True)
     joined = "|".join(re.escape(name) for name in ordered)
     return re.compile(rf"(?<![A-Za-z0-9_./-])([/$])({joined})(?![A-Za-z0-9_./-])")
@@ -101,9 +101,9 @@ def build_plugin_manifest(prefix: str) -> dict:
         "homepage": claude_manifest["homepage"],
         "repository": claude_manifest["repository"],
         "suggestedPrompts": [
-            f"Run /{prefix}adlc-doctor to diagnose this repository's ADLC setup and propose proportional scaffolds.",
-            f"Run /{prefix}to-adlc on these audit findings to elevate them into ADLC upgrades and high-level Issues.",
-            f"Use /{prefix}ctx-grill to stress-test this plan and file resolved decisions back with /{prefix}to-ctx.",
+            f"Run /{prefix}adlc-doctor to diagnose and trim this repository's ADLC setup.",
+            f"Use /{prefix}zoom-out to question whether we are solving the right problem before adding another patch.",
+            f"Use /{prefix}grill-me to align on direction-changing decisions, or /{prefix}distill to compound session lessons back into the repo.",
         ],
     }
 

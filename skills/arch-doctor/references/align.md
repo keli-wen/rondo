@@ -26,7 +26,7 @@ Never mix dead-code deletion, mass file moves, SSOT logic unification, and monol
    - If multiple feature branches/PRs are open, either restrict `align` to an isolated domain slice nobody else touches, or stop after Wave 0 (`guard`) until a clean merge window opens.
    - In a **clean release window** (`0` open conflicting PRs, dedicated `release/*` or integration branch), run Waves 0 → 1 → 2 sequentially first (fast, compiler-verified), then fan out Wave 3 across independent domains in parallel worktrees!
 2. **Preserve external & runtime contracts**:
-   - HTTP paths, wire schemas, persisted D1/DB column semantics, Durable Object / Workflow class export names (required by platform bindings!), and client bundle budgets must remain 100% intact unless an explicit migration plan says otherwise.
+   - HTTP paths, wire schemas, persisted database column semantics (e.g., D1/SQL), platform class export bindings (e.g., Durable Objects / Workflows), and client bundle budgets must remain 100% intact unless an explicit migration plan says otherwise.
 
 ## 3. Fresh-context verification per wave
 

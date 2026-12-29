@@ -12,7 +12,7 @@ Prose folder rules inside `AGENTS.md` either burn tokens every turn or decay wit
      - **Thin entrypoints, one-way arrows**: `routes/`, `pages/`, and Worker/CLI entrypoints adapt I/O and compose domain modules; domain and infra layers never import upward into entrypoints.
      - **Single-source reuse (SSOT)**: shared normalization, status derivation, formatting, and canonical UI primitives live in one owner (`shared/` or the owning domain); delete parallel local copies rather than syncing two implementations.
      - **Split before feeding accretion monoliths**: when adding a distinct new capability (new provider adapter, queue stage, or sub-panel) to an already multi-responsibility monolith, extract a cohesive sibling module in the same domain instead of appending another 400 lines (*boundary: keep short inline logic inline; do not rename untouched files for style*).
-   - If the repo has `>= 3` packages or `>= 5` domains, record the canonical 1-page domain vocabulary map via `/to-ctx` (e.g., `contexts/project/architecture.md`) and add a one-line pointer from `AGENTS.md` / `SIMPLIFY.md`.
+   - If the repo has `>= 3` packages or `>= 5` domains, record the canonical 1-page domain vocabulary map (e.g., `contexts/project/architecture.md`) and add a one-line pointer from `AGENTS.md` / `SIMPLIFY.md`.
 
 2. **Fast Deterministic Boundary Check (`< 200 ms`, AST/import scan)**:
    - Extend the repo's existing layout check (e.g., `verify/runner/check-layout.*`) or add one zero-dependency script wired into `verify`:

@@ -4,12 +4,12 @@
     "name": "Keli Wen",
     "url": "https://github.com/keli-wen"
   },
-  "description": "ADLC scaffold & skills for Claude Code, Codex, and Antigravity: AGENTS.md & architecture doctors, bug-to-refactor loops, recurring automations, and human-first handback.",
+  "description": "ADLC skill pack for Claude Code, Codex, and Antigravity: 11 orthogonal skills spanning human-agent interaction, mode-aware execution, repo doctors, and session-to-repo distillation.",
   "plugins": [
     {
       "name": "rondo",
       "source": "./",
-      "description": "ADLC scaffold & skills for Claude Code, Codex, and Antigravity: AGENTS.md & architecture doctors, bug-to-refactor loops, recurring automations, and human-first handback.",
+      "description": "ADLC skill pack for Claude Code, Codex, and Antigravity: 11 orthogonal skills spanning human-agent interaction, mode-aware execution, repo doctors, and session-to-repo distillation.",
       "tags": [
         "agent-skills",
         "adlc",
@@ -20,7 +20,7 @@
         "software-architecture",
         "multi-agent",
         "human-in-the-loop",
-        "ai-automation"
+        "prototyping"
       ]
     }
   ]

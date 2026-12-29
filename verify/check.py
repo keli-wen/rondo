@@ -3,7 +3,6 @@
 
 Usage:
     python3 verify/check.py          # Fast mechanical gate (< 1s)
-    python3 verify/check.py --smoke  # Fast gate + headless Chrome report stress checks
 """
 
 from __future__ import annotations
@@ -38,20 +37,19 @@ LEAK_PATTERNS = [
     (re.compile(r"\binterview-coder\b"), "private project name"),
 ]
 
-# Allowed downward-only DAG edges across skills.
+# Allowed downward-only DAG edges across the 11 core skills.
 SKILL_LAYERS = {
-    "long-horizon": 0,
     "adlc-doctor": 1,
     "arch-doctor": 1,
-    "automation": 1,
-    "to-adlc": 1,
-    "ctx-research": 1,
-    "ctx-grill": 1,
-    "fan-out": 2,
-    "to-ctx": 2,
-    "handoff": 3,
-    "handback": 4,
-    "just-ask": None,  # one-shot
+    "distill": 1,
+    "grill-me": 1,
+    "zoom-out": 1,
+    "prototype": 2,
+    "fan-out": 3,
+    "handoff": 4,
+    "handback": 5,
+    "just-ask": None,  # one-shot read-only
+    "teach": None,     # read-only explanation
 }
 
 
@@ -212,6 +210,23 @@ def check_skills_parity_and_frontmatter(rep: Reporter) -> None:
         rep.ok(f"skills/ ↔ skills-zh/ parity & frontmatter valid ({len(en_names)} skills)")
 
 
+def check_shared_output_sync(rep: Reporter) -> None:
+    script = ROOT / "scripts/sync-shared-output.py"
+    if not script.is_file():
+        rep.fail("missing scripts/sync-shared-output.py")
+        return
+    proc = subprocess.run(
+        [sys.executable, "-I", str(script), "--check"],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        rep.fail(f"shared output principle out of sync:\n{(proc.stdout + proc.stderr).strip()}")
+    else:
+        rep.ok("shared output principle synced across all EN & ZH skills")
+
+
 def check_agents_budget(rep: Reporter) -> None:
     agents = ROOT / "AGENTS.md"
     if not agents.is_file():
@@ -261,7 +276,7 @@ def check_links_and_leaks(rep: Reporter) -> None:
         text = path.read_text(encoding="utf-8")
         rel = path.relative_to(ROOT).as_posix()
 
-        # Leak scan (skip verify/check.py itself and contexts docs discussing the rule).
+        # Leak scan (skip contexts docs discussing the rule and AGENTS.md).
         if not rel.startswith("contexts/") and rel != "AGENTS.md":
             for pattern, label in LEAK_PATTERNS:
                 for match in pattern.finditer(text):
@@ -321,7 +336,6 @@ def check_dag(rep: Reporter) -> None:
         if layer is None:
             continue
         skill_md = skill_dir / "SKILL.md"
-        # Inspect only the explicit dependency-direction bullet if present.
         for line in skill_md.read_text(encoding="utf-8").splitlines():
             if "dependency direction" not in line.lower():
                 continue
@@ -396,40 +410,20 @@ def check_agy_packaging(rep: Reporter) -> None:
         rep.ok(f"AGY plugin packaging clean ({len(en_names)} rondo-* skills)")
 
 
-def run_smoke(rep: Reporter) -> None:
-    for pack in ("skills", "skills-zh"):
-        script = ROOT / pack / "long-horizon/scripts/check-report.py"
-        if not script.is_file():
-            rep.fail(f"missing stress check script: {script.relative_to(ROOT)}")
-            continue
-        proc = subprocess.run(
-            [sys.executable, "-I", str(script), "--stress"],
-            cwd=str(ROOT),
-            capture_output=True,
-            text=True,
-        )
-        if proc.returncode != 0:
-            detail = (proc.stdout + proc.stderr).strip()
-            rep.fail(f"{pack}/long-horizon check-report.py --stress failed:\n{detail}")
-        else:
-            rep.ok(f"{pack}/long-horizon report template passed layout stress check")
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify keli-wen/rondo invariants.")
-    parser.add_argument("--smoke", action="store_true", help="Also run headless Chrome report stress checks.")
-    args = parser.parse_args()
+    parser.add_argument("--smoke", action="store_true", help="Reserved flag (all checks run in fast gate).")
+    parser.parse_args()
 
     rep = Reporter()
     check_manifests(rep)
     check_skills_parity_and_frontmatter(rep)
+    check_shared_output_sync(rep)
     check_agents_budget(rep)
     check_links_and_leaks(rep)
     check_svgs(rep)
     check_dag(rep)
     check_agy_packaging(rep)
-    if args.smoke:
-        run_smoke(rep)
 
     print("-" * 52)
     print(f"Summary: {len(rep.passed)} passed, {len(rep.errors)} failed")

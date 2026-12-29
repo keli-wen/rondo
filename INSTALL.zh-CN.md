@@ -2,11 +2,11 @@
 
 [English version](./INSTALL.md)
 
-下面所有命令装的都是英文事实源 `skills/`（`v0.2.0`）。`skills-zh/` 是它的 1:1 中文阅读镜像，不作为单独发行版，见[用中文读这些 skill](#用中文读这些-skill)。
+下面所有命令装的都是英文事实源 `skills/`（`v0.3.0`，11 个核心 skill）。`skills-zh/` 是它的 1:1 中文阅读镜像，不作为单独发行版，见[用中文读这些 skill](#用中文读这些-skill)。
 
 ## 安装为普通 skills
 
-这种方式适用于 `skills` CLI 支持的各种 agent。安装后没有 plugin 命名空间，直接使用 `/adlc-doctor`、`/arch-doctor`、`/to-adlc`、`/handoff`、`/handback`、`/automation` 等名称。
+这种方式适用于 `skills` CLI 支持的各种 agent。安装后没有 plugin 命名空间，直接使用 `/just-ask`、`/teach`、`/zoom-out`、`/grill-me`、`/handback`、`/prototype`、`/fan-out`、`/handoff`、`/adlc-doctor`、`/arch-doctor` 与 `/distill`。
 
 ### 安装到当前项目
 
@@ -58,7 +58,7 @@ python3 scripts/build-agy-plugin.py
 /adlc-doctor
 ```
 
-若仓库已有 `AGENTS.md` 或 `CLAUDE.md`，Rondo 会体检截断风险、场景路由、隐性包装 hack 与跨契约冲突，并提供 `/adlc-doctor deep` 无损重构方案；若仓库尚未配置，则会汇报准备度缺口并提议用 `/adlc-doctor init` 生成恰如其分的最小脚手架。等第一步的仓库根基理顺后，第二步的执行技能（`/ctx-grill`、`/fan-out`、`/handoff`、`/handback` 等）才能发挥完整效果。
+若仓库已有 `AGENTS.md` 或 `CLAUDE.md`，Rondo 会体检截断风险、场景路由、no-op 散文、隐性包装 hack 与跨契约冲突，并提供 `/adlc-doctor deep` 无损重构与减负方案；若仓库尚未配置，则会汇报准备度缺口并提议用 `/adlc-doctor init` 生成恰如其分的最小脚手架。等仓库根基理顺后，人机交互、执行与提纯技能（`/just-ask`、`/teach`、`/zoom-out`、`/grill-me`、`/prototype`、`/fan-out`、`/handoff`、`/handback`、`/distill`）即可形成完整闭环。
 
 ## 从 devai 迁移
 

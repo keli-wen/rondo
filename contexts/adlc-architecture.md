@@ -1,43 +1,44 @@
-# Rondo Two-Layer ADLC Architecture
+# Rondo ADLC Architecture
 
 Durable architectural thesis for `keli-wen/rondo`.
 
-## 1. How repo setup supports execution
+## 1. How interaction, execution, and repo foundation work together
 
-Rondo uses **Agentic Development Lifecycle (ADLC)** for the process of delivering software with agents. People set intent, authority, and acceptance criteria. Agents implement changes and provide evidence. Review and production outcomes can change how the next task starts.
+Rondo uses **Agentic Development Lifecycle (ADLC)** for how people and agents deliver software together. People set intent, authority, and acceptance criteria. Agents investigate, prototype, implement, and present honest evidence. Real outcomes compound back into the repository so the next task starts from a cleaner, sharper base.
 
-Rondo focuses on the repository's part of that lifecycle. The **scaffold** is the set of project-owned interfaces, constraints, checks, and review criteria that a new contributor can use without a previous conversation. The **skills** help agents discover, use, and maintain it. Teams can adopt the patterns directly from this repository. Installing the skills leaves the design of the target project to its maintainers.
+In a musical rondo, the main theme returns after each episode (`A -> B -> A' -> C -> A''`). Rondo keeps the entire core pack to **11 orthogonal skills** across four clear groups (`5 + 3 + 2 + 1`):
 
-The two layers interact over time. A musical rondo returns to its theme after each episode (`A → B → A′ → C → A″`). A task (`B`) starts from the current repo (`A`). If it exposes a recurring problem, the next task (`C`) can start from a better repo (`A′`). A smaller interface or one fewer stale instruction can be the improvement.
+1. **Human Interaction & Thinking (`H` — 5 skills)**:
+   Protect human attention, eliminate ambiguity between "just check" and "teach me", and step back before stacking patches.
+   - **`/just-ask`** — One-shot read-only brake: investigate and answer directly, challenge wrong premises, touch nothing.
+   - **`/teach`** — Read-only walkthrough and history archaeology: explain mechanisms progressively along real data/user flows and answer "why" strictly from git/PR/context records.
+   - **`/zoom-out`** — Step back from the current implementation to question the goal, shared hidden assumptions, and standard industry framing without defaulting to a rewrite.
+   - **`/grill-me`** — Low-friction alignment before building: resolve facts and reversible defaults autonomously, route visual/behavioral forks to `/prototype`, and surface only direction-changing human decisions (zero questions is valid).
+   - **`/handback`** — Explicit plain-language reset, decision-ready calibration, and `/handback low` cockpit mode. (A compact Shared Output Principle is synced into every other skill at build/publish time so baseline readability works everywhere.)
 
-1. **Layer 1 · Repo Setup & Foundation (`Theme A` — Primary)**:
-   Build, diagnose, scaffold, and continuously strengthen the repository itself (`AGENTS.md`, `contexts/`, `WORKFLOW.md`, module boundaries, `verify/`, `REVIEW.md`).
-   - **`/adlc-doctor`** — Works in two steps: diagnose read-only first (`lite`), then proportionally scaffold an unconfigured repo (`init`) or losslessly align bloated/conflicting contracts (`deep`).
-   - **`/arch-doctor`** — Scale-adaptive heuristic codebase doctor: read-only topology, reverse-import, SSOT, and dead-code diagnosis (`lite`), 5-minute self-explaining boundary guards (`guard`), and conflict-safe modular refactoring (`align`).
-   - **`/automation`** — Designs new recurring automations from an intention or refines noisy, unhelpful existing ones around silence rules, permission boundaries, and `/handback` decision output.
-   - **`/to-adlc`** — Turns a pile of scan findings, audit reports, PR review comments, or bug backlogs into a small set of high-level Issues by checking the repo's context foundation, filtering noise, diagnosing context recall gaps and redundancies, and proposing deliberate context and code refactoring.
-   - **`/to-ctx`** — Compounds verified decisions, domain specs, and lessons back into their single canonical owner (`contexts/` or root contracts), turning `A` into a stronger `A′`.
-2. **Layer 2 · Execution & Delivery (`Episodes B, C` — Runs on top of `A`)**:
-   Research, grill plans, dispatch parallel work, and run multi-hour verified goals on top of the Layer 1 foundation.
-   - **`/ctx-research`** — Deep research grounded in the repo's existing contracts and `contexts/`.
-   - **`/ctx-grill`** — Context-aware plan interrogation that cites what the repo already settled and stops at diminishing returns.
-   - **`/fan-out`** — Coupling-aware multi-agent dispatch (`research`, `implement`, `review` playbooks) honoring `WORKFLOW.md`, `REVIEW.md`, and single verification budgets.
-   - **`/long-horizon`** *(experimental / under rework)* — Spec-gated autonomous execution prototype; current design is too simple for reliable real-world runs and is being redesigned.
-   - **`/handoff`** — Minimal-sufficient task transfer across sessions, agents, or compactions by reference rather than duplication.
+2. **Design & Execution (`B` — 3 skills)**:
+   Run on top of the repository's contracts with clean isolation between divergence and implementation.
+   - **`/prototype`** — Isolated throwaway artifact to answer one unresolved UX, layout, state, or behavioral question through direct observation before locking production code.
+   - **`/fan-out`** — Mode-aware multi-agent dispatch strictly separating **Explore** (prior-free independent divergence), **Execute** (shared-contract parallel implementation), and **Review** (isolated scrutiny), with fresh-vs-resume subagent discipline.
+   - **`/handoff`** — Minimal-sufficient task transfer across sessions, agents, or compactions by reference, stamped for freshness and scrubbed of secrets.
 
-**Human attention protocols apply across Layer 2.**
+3. **Repo Foundation & Pruning (`A` — 2 skills)**:
+   Diagnose, scaffold, guard, and **actively prune** both instructions and code.
+   - **`/adlc-doctor`** — Instruction and contract doctor (`lite` / `init` / `deep`) that also owns **instruction deletion & model-upgrade unhobbling** (retiring no-op and code-enforced prose).
+   - **`/arch-doctor`** — Scale-adaptive heuristic codebase doctor (`lite` / `guard` / `align`) scoped by `git log` hotspots that owns **codebase deletion** (dead code, single-caller pass-through wrappers, and parallel clones).
 
-- **`/handback`** — Shared agent-to-human layer (select what needs human attention, write one-read prose, and optionally layer `/handback low` cockpit mode without moving the authorization boundary); works referenced by other skills or pasted into `AGENTS.md`.
-- **`/just-ask`** — One-shot read-only answer turn; investigates thoroughly and touches nothing.
+4. **Compound Back (`A'` — 1 skill)**:
+   Turn real sessions, trajectories, reviews, and failures into durable upgrades.
+   - **`/distill`** — Single compound-back engine: strip process noise, prevent recurring failures in code/types/tests (deleting superseded prose immediately), persist durable decisions and project axioms into `contexts/` (overwriting stale conclusions), or refine skills — with zero default refactoring bias and zero minimum output.
 
-## 2. What belongs in the scaffold
+## 2. Explicit ownership of deletion (anti-sediment)
 
-Start with a real change. Ask what another contributor would need to deliver it correctly in a fresh session.
+Adding rules or code feels safe; deleting feels risky. Without explicit deletion owners, every agentic repository accumulates prose sediment and dead code. Rondo binds deletion directly to every write and audit boundary:
 
-- **Prevent mistakes in the design.** If two paths implement the same rule inconsistently, give the rule one owner in code. Remove redundant guidance once the interface enforces it.
-- **Make results observable.** Give reproducible failures a regression test. Document what the check proves and which decisions still require review. The [review rubric](./skill-contracts.md#4-lightweight-pr-review-rubric) illustrates the boundary for bilingual skills.
-- **Keep local decisions discoverable.** Link to the existing owner of project constraints, compatibility commitments, and authorization rules. Prefer plain, versioned artifacts and read-only diagnosis before proposing changes. Avoid hidden prompts, catch-all wrapper skills, and dependencies on a specific agent runtime.
-- **Revisit process as models improve.** Replay comparable tasks under the same permissions and acceptance criteria. Remove one aid at a time, such as fixed task decomposition. Compare missed requirements, rework, and elapsed time. Retire the step when it adds cost without improving results. A single task may need no lasting change.
+- **Dead code, single-caller wrappers, parallel clones** → `/arch-doctor` (repo-wide `subtract before you add` & Deletion Test) + repo `SIMPLIFY.md` (per-PR).
+- **Superseded conclusions & redundant prose once code/checks enforce a rule** → `/distill` ("write new = delete old").
+- **No-op instructions & obsolete workarounds after frontier model upgrades** → `/adlc-doctor` (unhobbling pass, tracking net always-on byte reduction).
+- **Temporary exploration artifacts & noisy prose** → `/prototype` (isolated throwaway scope) + `/handback` / Shared Output Principle.
 
 ## 3. Five responsibilities of a repository
 
@@ -53,8 +54,3 @@ Precedence when rules interact:
 `AGENTS.md > verify/ > REVIEW.md > DESIGN.md > SIMPLIFY.md`
 
 Split a function into its own root file only when it has a distinct reader, trigger condition, or update cadence.
-
-## 4. Roadmap boundary
-
-- **Live today**: Repo Setup diagnosis, proportional scaffolding, lossless contract convergence (`/adlc-doctor`), codebase structure auditing (`/arch-doctor`), bug-to-design refactoring (`/to-adlc`), recurring automation alignment (`/automation`), Execution on top of that setup (`/ctx-grill`, `/fan-out`, `/handoff`, `/ctx-research`), human-attention handback (`/handback`, `/just-ask`), and experimental `/long-horizon` (under rework).
-- **Planned next (not yet shipped)**: a redesigned `/long-horizon` loop and an offline trajectory-consolidation skill that reads archived runs between episodes and proposes evidence-backed, human-reviewed upgrades back into Layer 1 (`AGENTS.md`, `contexts/`, `verify/`, `REVIEW.md`). Keep future items clearly labeled as TODO rather than claiming live RSI.

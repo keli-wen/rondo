@@ -27,7 +27,7 @@ Present this exact file plan (what each file owns, what stays omitted and why) a
 ## 3. Write clean, non-hacky scaffolds
 
 - **`AGENTS.md`** (`< 100 lines`, `< 6 KB` at birth): four compact blocks — (1) 2–3 line repo identity + progressive-disclosure note, (2) scenario routing grouped by how work starts, (3) 5–7 real high-consequence invariants (never generic coding platitudes or linter duplicates), (4) directory map, verified commands, and known runtime gotchas.
-- **`contexts/CONTEXT_MAP.md`**: placement rules for `/to-ctx`, naming/dating convention, and a table registering existing durable docs (link existing `docs/` or ADRs rather than moving them unnecessarily).
+- **`contexts/CONTEXT_MAP.md`**: placement rules (used by `/distill`), naming/dating convention, and a table registering existing durable docs (link existing `docs/` or ADRs rather than moving them unnecessarily).
 - **`verify/README.md`**: lists real commands that actually run today (fast inner-loop checks vs. outer `gate` / `smoke`), approximate cost, what each proves, and **explicit blind spots** — never write a prose `VERIFY.md` or fake unimplemented commands.
 - **`WORKFLOW.md` & `REVIEW.md`** *(only when selected in Step 2)*: strictly obey the boundary in `references/contracts.md` — routing/tiers/rounds in `WORKFLOW.md`; repo-calibrated `BLOCKER` floor, non-`BLOCKER` mute list, and diff-transition checks in `REVIEW.md`.
 
