@@ -5,102 +5,55 @@
 
 [English README](./README.md)
 
-**Rondo 是一套共 11 个正交 Skill 的 ADLC 方法论包，覆盖人机交互、分模式执行与仓库自我进化。** 你可以直接参考本仓库的设计，也可以[安装 skills](#安装)来改善日常人机对话、执行并行交付并持续瘦身你的代码库。
+**Rondo 让你用更少的注意力，和 AI 一起完成更多开发工作。**
 
-## ADLC 在 Rondo 里是什么意思
+说清目标和限制，剩下的交给 Rondo。它会先查证，自己验证结果，只把会影响方向的取舍留给你。
 
-这里的 **Agentic Development Lifecycle（ADLC）** 指人和 agent 共同交付软件的全过程。人定意图、授权边界和验收标准；agent 负责查证、做原型、实现并拿出诚实证据。每次真实交付的经验沉淀回仓库，同时主动删掉过时规则与死代码，让下一次任务从更干净、更锋利的底座出发。
+## 快速开始
 
-### 四部分如何配合（`5 + 3 + 2 + 1 = 11`）
+[安装 Rondo](./INSTALL.zh-CN.md) 后，在项目里选择 [`/rondo:rondo`](./skills-zh/rondo/SKILL.md)，接着写你想做的事。下面以 Claude Code 插件为例，其他平台的[入口写法](./INSTALL.zh-CN.md#调用入口)略有不同。
 
-回旋曲的主题在每段插曲后回归（`A → B → A′`）。Rondo 刻意把核心包封顶在 **11 个职责纯粹的 Skill**，并把**删除责任**绑定到每一次写入与体检边界，防止规则与代码悄悄堆积：
-
-- **人机交互与思考（`H` · 5 个）**——不用背操作手册就能精准控场：`/just-ask`（单轮只读刹车）、`/teach`（沿着真实数据流渐进讲懂 + 查 git/PR 历史考古）、`/zoom-out`（放下当前解法审视目标、隐含假设与标准工业术语，零重构偏置）、`/grill-me`（低能耗对齐，只问改变方向的人类取舍，视觉/行为分叉甩给原型）、`/handback`（白话重讲、决策校准与 `/handback low`）。同时通过构建期同步把精简版「共享输出原则」内嵌进其余每个 Skill，保证基础可读性默认生效。
-- **设计与执行（`B` · 3 个）**——从模糊想法平稳落地：`/prototype`（与生产隔离的一次性实物原型，靠直接观察定方向）、`/fan-out`（严格区分 **Explore** 无先验探索、**Execute** 先锁契约协同实现、**Review** 独立审查三种派单模式）、`/handoff`（带新鲜度时间戳与脱敏的引用式交接）。
-- **仓库基础与瘦身（`A` · 2 个）**——体检、守卫并主责删旧：`/adlc-doctor`（指令与契约体检、模型升级 Unhobbling 删 no-op 散文）、`/arch-doctor`（按 `git log` 热点切入的代码拓扑体检、边界守卫与死代码/单调用方包装删除）。
-- **轨迹提炼与复利（`A′` · 1 个）**——收口闭环：`/distill` 从刚结束的会话、多会话轨迹、PR 审查、用户反馈波次或反复出现的 bug 中提纯耐久改进，路由到代码/检查、`contexts/` 决策公理或 Skill，并同次删掉被替代的旧规则（零产出亦是成功）。
-
-```mermaid
-flowchart LR
-  H["人机交互 (H)<br/>/just-ask · /teach · /zoom-out · /grill-me · /handback"]
-  B["设计与执行 (B)<br/>/prototype · /fan-out · /handoff"]
-  A["仓库基础 (A)<br/>/adlc-doctor · /arch-doctor"]
-  AP["复利提纯 (A′)<br/>/distill"]
-
-  A --> B
-  B --> AP
-  AP --> A
-  H -.-> A
-  H -.-> B
-  H -.-> AP
+```text
+/rondo:rondo 每次重试都会收到两条通知。先查清原因，暂时别改代码。
 ```
 
-## 安装
+Rondo 会追踪重试过程，说明第二条通知从哪里来、还有什么没能确认，然后停下。想让它动手时，直接接着说“修好它，再加个回归测试”。同一任务的追问省去命令即可。
 
-安装的是 11 个英文事实源 skills（`v0.3.0`）。项目沿用自己的规则与检查。可以用 `/adlc-doctor` 先做一次只读体检，也可以直接从日常交互命令开始用。
+## 什么时候用
 
-```bash
-npx skills@latest add keli-wen/rondo
-```
-
-这会安装无命名空间的普通 skills（`/just-ask`、`/teach`、`/zoom-out`、`/grill-me`、`/handback`、`/prototype`、`/fan-out`、`/handoff`、`/adlc-doctor`、`/arch-doctor`、`/distill`）。也可以按 plugin 方式安装到 `rondo` 命名空间下：
-
-Codex：
-
-```bash
-codex plugin marketplace add keli-wen/rondo
-codex plugin add rondo@rondo
-```
-
-Claude Code：
-
-```bash
-claude plugin marketplace add keli-wen/rondo
-claude plugin install rondo@rondo
-```
-
-Antigravity（自动生成带 `rondo-*` 前缀的插件包到 `~/.gemini/config/plugins/rondo`）：
-
-```bash
-python3 scripts/build-agy-plugin.py
-```
-
-全局安装、项目安装与从 `devai@dev-skills` 迁移步骤见[完整安装说明](./INSTALL.zh-CN.md)。
-
-## Skills（11 个核心）
-
-### 人机交互与思考（`H` · 5 个）
-
-| 当你脑子里闪过…… | 敲哪个 |
+| 你想做的事 | Rondo 会怎么做 |
 |---|---|
-| “我就问问，查完直答，千万别动手改东西” | `/just-ask` |
-| “给我讲懂这块怎么跑的、当初为什么这么写（查 git/PR 记录，别瞎猜）” | `/teach` |
-| “等等，我们是不是想错问题或背着错误假设？这在工业界标准叫啥？” | `/zoom-out` |
-| “动工前还有哪些真正改方向的取舍需要我拍板？” | `/grill-me` |
-| “说人话重讲一遍” / “太累了，切 `/handback low`” | `/handback` |
+| “改一下按钮上的错别字。” | 直接修改并检查结果。 |
+| “这个表单自动保存和手动提交两种方式都做出来让我试试。” | 用隔离原型演示两种行为，等你选定再改正式代码。 |
+| “CI 日报太吵了，全部通过就别提醒我。” | 根据现有指令和报告调整提醒条件，保留巡检本身失败时的告警。 |
 
-### 设计与执行（`B` · 3 个）
+## 按需使用单个技能
 
-| 什么时候用 | 敲哪个 |
+入口会按需加载下面的技能。熟悉某个技能后，也可以直接调用。表里用的是普通安装下的名称。
+
+| 我想…… | 技能 |
 |---|---|
-| 靠文字聊不出 UI、布局、状态机或行为手感，想先看一个与生产隔离的一次性实物原型 | `/prototype` |
-| 需要多代理并行，并严格区分 **Explore**（无先验发散）、**Execute**（先锁契约实现）、**Review**（独立审查）模式 | `/fan-out` |
-| 把任务所有权按引用交接给另一个 agent 或干净新会话，带新鲜度时间戳并脱敏密钥 | `/handoff` |
+| 只查证并回答，不做改动 | [`/just-ask`](./skills-zh/just-ask/SKILL.md) |
+| 沿着实际代码和历史记录弄懂设计 | [`/teach`](./skills-zh/teach/SKILL.md) |
+| 退一步，检查我们是不是想错了问题 | [`/zoom-out`](./skills-zh/zoom-out/SKILL.md) |
+| 开工前只讨论会改变方向的取舍 | [`/grill-me`](./skills-zh/grill-me/SKILL.md) |
+| 用白话重讲，点明需要我决定什么 | [`/handback`](./skills-zh/handback/SKILL.md) |
+| 先试一下交互，再决定怎么做 | [`/prototype`](./skills-zh/prototype/SKILL.md) |
+| 让多个 agent 独立探索、并行实现或交叉审查 | [`/fan-out`](./skills-zh/fan-out/SKILL.md) |
+| 把工作交给另一个会话或负责人 | [`/handoff`](./skills-zh/handoff/SKILL.md) |
+| 设计周期任务，或调整太吵的自动化报告 | [`/automation`](./skills-zh/automation/SKILL.md) |
+| 查找仓库指令冲突和验证缺口 | [`/adlc-doctor`](./skills-zh/adlc-doctor/SKILL.md) |
+| 排查模块边界和多余代码 | [`/arch-doctor`](./skills-zh/arch-doctor/SKILL.md) |
+| 从已完成的工作中找出值得长期保留的改进 | [`/distill`](./skills-zh/distill/SKILL.md) |
 
-### 仓库基础与瘦身（`A` · 2 个）
+## 设计思路
 
-| 什么时候用 | 敲哪个 |
-|---|---|
-| 对仓库 ADLC 指令与契约做只读诊断（`lite`）、按比例初始化（`init`），或无损重构与模型升级减负（`deep`） | `/adlc-doctor` |
-| 按 `git log` 热点体检代码结构与死代码（`lite`）、零搬家装轻量边界守卫（`guard`），或先删后建分波次对齐（`align`） | `/arch-doctor` |
+回旋曲的主题会反复出现。Rondo 也希望每次任务都能改善下一次协作。比如，把反复出现的故障变成一条检查，再用 `/automation` 约定什么时候需要提醒人。人和 agent 如何分工，详见 [ADLC 架构说明](./contexts/adlc-architecture.md)。
 
-### 复利提纯（`A′` · 1 个）
+<details>
+<summary>仓库维护、检查与双语同步</summary>
 
-| 什么时候用 | 敲哪个 |
-|---|---|
-| 结束一段会话、PR 审查、反馈波次或反复故障后，提纯耐久改进送进代码/检查、`contexts/` 或 Skill，同时删掉被替代的旧规则 | `/distill` |
-
-## 明确的删除归属（反沉积）
+### 明确的删除归属（反沉积）
 
 加规则或加代码总是显得安全，删东西却显得有风险。Rondo 把删除明确绑定在每一层：
 
@@ -109,7 +62,7 @@ python3 scripts/build-agy-plugin.py
 - **臃肿的 `AGENTS.md` 与模型升级后失效的 no-op 规则** → `/adlc-doctor`（Unhobbling 减负，以常驻字节净减少为标尺）。
 - **一次性试错产物与废话表达** → `/prototype`（独立临时隔离）+ `/handback` / 共享输出原则。
 
-## 怎样选取脚手架
+### 怎样选取脚手架
 
 主力模型大升级后，选几项有代表性的历史任务，在权限与验收标准不变的前提下一次拿掉一个流程辅助。只要结果不掉，就果断退役它。
 
@@ -128,6 +81,8 @@ python3 scripts/build-agy-plugin.py
 - `skills/` 是所有安装渠道发行的英文事实源（中文回复时自动读取 `skills/handback/areas/chinese.md`）；`skills-zh/` 是结构 1:1 对应的中文阅读镜像。
 - 除 `handback` 外，每个 Skill 都通过 `python3 scripts/sync-shared-output.py` 内嵌 [`contexts/shared-output-principle.md`](./contexts/shared-output-principle.md) 中的精简人类输出原则（由 CI 校验一致性），即使单独安装单个 Skill 也能原生生效。
 
+</details>
+
 ## 参与贡献
 
 - 常驻入口与全局红线：[`AGENTS.md`](./AGENTS.md)（`CLAUDE.md` 软链指向它）
@@ -137,5 +92,5 @@ python3 scripts/build-agy-plugin.py
 ## 参考与协议
 
 - [mattpocock/skills](https://github.com/mattpocock/skills)：启发了 `/grill-me` 的访谈机制、`/fan-out` review 的规范与规格对齐维度以及精简编写原则（MIT）。
-- [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack)：启发了基于历史记录的动机考古、渐进式机制讲解、一次性原型、隐含前提审问与代码/散文减法纪律。
+- [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack)：启发了统一入口的按需选择机制、基于历史记录的动机考古、渐进式机制讲解、一次性原型、隐含前提审问与代码/散文减法纪律。
 - 基于 [MIT License](./LICENSE) 开源。

@@ -6,7 +6,7 @@ Rondo is a bilingual **Agentic Development Lifecycle (ADLC)** skill pack uniting
 ## Scenario routing
 
 ### Architecture & ADLC vision
-- Four-part 11-skill architecture (`H` Interaction · `B` Execution · `A` Repo Foundation · `A'` Compound Back) and deletion ownership: [`contexts/adlc-architecture.md`](./contexts/adlc-architecture.md)
+- Four-part architecture (`H` Interaction · `B` Execution · `A` Repo Foundation · `A'` Compound Back) and deletion ownership: [`contexts/adlc-architecture.md`](./contexts/adlc-architecture.md)
 - Durable context registry and `/distill` placement rules: [`contexts/CONTEXT_MAP.md`](./contexts/CONTEXT_MAP.md)
 - Canonical human-facing output principle synced across skills: [`contexts/shared-output-principle.md`](./contexts/shared-output-principle.md)
 
@@ -31,7 +31,7 @@ Rondo is a bilingual **Agentic Development Lifecycle (ADLC)** skill pack uniting
 
 ## Layout, commands & gotchas
 
-- **Directories**: `skills/` (canonical EN pack, 11 skills), `skills-zh/` (ZH mirror), `contexts/` (durable repo docs), `scripts/` (packaging & sync), `verify/` (deterministic checks), `assets/` (brand SVGs).
+- **Directories**: `skills/` (canonical EN pack), `skills-zh/` (ZH mirror), `contexts/` (durable repo docs), `scripts/` (packaging & sync), `verify/` (deterministic checks), `assets/` (brand SVGs).
 - **Fast check (< 1s)**: `python3 verify/check.py`
 - **Sync shared output**: `python3 scripts/sync-shared-output.py`
 - **Build AGY bundle**: `python3 scripts/build-agy-plugin.py`

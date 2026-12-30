@@ -2,11 +2,20 @@
 
 [中文版](./INSTALL.zh-CN.md)
 
-Everything below installs `skills/`, the English pack (`v0.3.0`, 11 core skills). `skills-zh/` is its 1:1 Chinese reading mirror rather than a separate release; see [Reading the skills in Chinese](#reading-the-skills-in-chinese).
+Everything below installs `skills/`, the English pack (`v0.3.1`). `skills-zh/` is its 1:1 Chinese reading mirror rather than a separate release; see [Reading the skills in Chinese](#reading-the-skills-in-chinese).
+
+## Invocation
+
+Choose one installation method. Install the full pack so the entry point can load its siblings as needed.
+
+| Installation | How to start |
+|---|---|
+| Claude Code plugin | `/rondo:rondo` |
+| Codex plugin | Type `$` and select `rondo:rondo` from the skill picker |
+| Antigravity plugin | `/rondo-rondo` |
+| Ordinary skills | Use `/rondo` in slash-command hosts or type `$` and select `rondo` in Codex |
 
 ## Install as ordinary skills
-
-This route works across agents supported by the `skills` CLI. Skills are installed without a plugin namespace, so you invoke `/just-ask`, `/teach`, `/zoom-out`, `/grill-me`, `/handback`, `/prototype`, `/fan-out`, `/handoff`, `/adlc-doctor`, `/arch-doctor`, and `/distill` by their own names.
 
 ### Project install
 
@@ -27,8 +36,6 @@ npx skills@latest add keli-wen/rondo -g
 The installer can target a specific agent with `-a`, for example `-a codex`, `-a claude-code`, or `-a gemini-cli`.
 
 ## Install as a plugin
-
-Plugin installation keeps the skills together under the `rondo` namespace. For example, `/adlc-doctor` becomes `/rondo:adlc-doctor` and `/handback` becomes `/rondo:handback`.
 
 Codex:
 
@@ -52,15 +59,9 @@ python3 scripts/build-agy-plugin.py
 
 These are terminal commands. You do not need to start an interactive Codex or Claude Code session first.
 
-## First command after install (Step 1 first)
+## First run
 
-Open any repository and diagnose its ADLC foundation first (read-only, zero edits):
-
-```text
-/adlc-doctor
-```
-
-If the repository already has `AGENTS.md` or `CLAUDE.md`, Rondo scores truncation risk, routing, no-op prose, hidden wrapper hacks, and cross-contract conflicts — and offers `/adlc-doctor deep` for a lossless refactor and unhobbling pass. If it has no setup yet, Rondo reports readiness gaps and offers `/adlc-doctor init` to propose minimal, proportional scaffolds. Once the repo foundation is in place, the interaction, execution, and distillation skills (`/just-ask`, `/teach`, `/zoom-out`, `/grill-me`, `/prototype`, `/fan-out`, `/handoff`, `/handback`, `/distill`) reinforce the full loop.
+Choose the entry point and ask “How does this project verify a change? Leave the files untouched.” Follow up directly on the same task. See [Getting Started](./README.md#getting-started) for an example.
 
 ## Migrating from devai
 

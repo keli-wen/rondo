@@ -37,10 +37,12 @@ LEAK_PATTERNS = [
     (re.compile(r"\binterview-coder\b"), "private project name"),
 ]
 
-# Allowed downward-only DAG edges across the 11 core skills.
+# Public skill inventory and allowed downward-only dependencies.
 SKILL_LAYERS = {
+    "rondo": 0,
     "adlc-doctor": 1,
     "arch-doctor": 1,
+    "automation": 1,
     "distill": 1,
     "grill-me": 1,
     "zoom-out": 1,
@@ -328,6 +330,21 @@ def check_dag(rep: Reporter) -> None:
     slash_re = re.compile(r"`/([a-z][a-z0-9-]+)`")
     before_errors = len(rep.errors)
 
+    for name in sorted(SKILL_LAYERS.keys() - en.keys()):
+        rep.fail(f"registered skill missing from skills/: {name}")
+
+    # The entry point declares its dependencies in the routing table itself.
+    expected = set(SKILL_LAYERS) - {"rondo"}
+    for pack in ("skills", "skills-zh"):
+        entry = ROOT / pack / "rondo" / "SKILL.md"
+        if entry.is_file():
+            routes = {
+                ref for row in entry.read_text(encoding="utf-8").splitlines()
+                if row.startswith("|") for ref in slash_re.findall(row)
+            }
+            if routes != expected:
+                rep.fail(f"{pack}/rondo routes: missing={sorted(expected - routes)}, unexpected={sorted(routes - expected)}")
+
     for name, skill_dir in en.items():
         if name not in SKILL_LAYERS:
             rep.fail(f"skill '{name}' missing from SKILL_LAYERS in verify/check.py")
@@ -336,6 +353,8 @@ def check_dag(rep: Reporter) -> None:
         if layer is None:
             continue
         skill_md = skill_dir / "SKILL.md"
+        if not skill_md.is_file():
+            continue  # Already reported by the parity check.
         for line in skill_md.read_text(encoding="utf-8").splitlines():
             if "dependency direction" not in line.lower():
                 continue
@@ -350,7 +369,7 @@ def check_dag(rep: Reporter) -> None:
                     )
 
     if len(rep.errors) == before_errors:
-        rep.ok("skill dependency layers acyclic (downward-only)")
+        rep.ok("registered skills present and dependency layers acyclic (downward-only)")
 
 
 def check_agy_packaging(rep: Reporter) -> None:
@@ -364,7 +383,7 @@ def check_agy_packaging(rep: Reporter) -> None:
     unprefixed_re = re.compile(
         r"(?<![A-Za-z0-9_./-])([/$])("
         + "|".join(re.escape(n) for n in sorted(en_names, key=len, reverse=True))
-        + r")(?![A-Za-z0-9_./-])"
+        + r")(?![A-Za-z0-9_/-]|\.[A-Za-z0-9_])"
     )
 
     before_errors = len(rep.errors)

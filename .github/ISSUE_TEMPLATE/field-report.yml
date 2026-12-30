@@ -7,9 +7,10 @@ body:
     attributes:
       label: Skill or ADLC area
       options:
+        - "Entry point (rondo)"
         - "Human Interaction (just-ask / teach / zoom-out / grill-me / handback)"
         - "Design & Execution (prototype / fan-out / handoff)"
-        - "Repo Foundation (adlc-doctor / arch-doctor)"
+        - "Repo Foundation & Automation (adlc-doctor / arch-doctor / automation)"
         - "Compound Back (distill)"
         - "verify / packaging / repo setup"
     validations:

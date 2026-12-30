@@ -1,7 +1,7 @@
 {
   "name": "rondo",
-  "version": "0.3.0",
-  "description": "ADLC skill pack for Claude Code, Codex, and Antigravity: 11 orthogonal skills spanning human-agent interaction, mode-aware execution, repo doctors, and session-to-repo distillation.",
+  "version": "0.3.1",
+  "description": "Agent skills for getting more done with less human attention. Design quieter automations, coordinate agents, and turn recurring issues into checks in Claude Code, Codex, and Antigravity.",
   "author": {
     "name": "Keli Wen",
     "url": "https://github.com/keli-wen"
@@ -10,6 +10,7 @@
   "license": "MIT",
   "keywords": [
     "agent-skills",
+    "automation",
     "adlc",
     "agent-native",
     "agents-md",
@@ -23,14 +24,14 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Rondo",
-    "shortDescription": "11-skill ADLC pack: interaction, execution & repo doctors",
-    "longDescription": "ADLC skill pack for Claude Code, Codex, and Antigravity: 11 orthogonal skills spanning human-agent interaction, mode-aware execution, repo doctors, and session-to-repo distillation.",
+    "shortDescription": "Agent skills for getting more done with less human attention",
+    "longDescription": "Agent skills for getting more done with less human attention. Design quieter automations, coordinate agents, and turn recurring issues into checks in Claude Code, Codex, and Antigravity.",
     "developerName": "Keli Wen",
     "category": "Engineering",
     "capabilities": ["Instructions"],
     "defaultPrompt": [
-      "Run /adlc-doctor to diagnose and trim this repository's ADLC setup.",
-      "Use /zoom-out to question our framing or /distill to compound session lessons back into the repo."
+      "$rondo:rondo Explain how this project verifies a change. Keep it read-only.",
+      "$rondo:rondo My daily CI report is too noisy. Help me decide when it should alert me."
     ]
   }
 }

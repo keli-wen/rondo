@@ -1,8 +1,8 @@
 {
   "name": "rondo",
   "displayName": "Rondo",
-  "version": "0.3.0",
-  "description": "ADLC skill pack for Claude Code, Codex, and Antigravity: 11 orthogonal skills spanning human-agent interaction, mode-aware execution, repo doctors, and session-to-repo distillation.",
+  "version": "0.3.1",
+  "description": "Agent skills for getting more done with less human attention. Design quieter automations, coordinate agents, and turn recurring issues into checks in Claude Code, Codex, and Antigravity.",
   "author": {
     "name": "Keli Wen",
     "url": "https://github.com/keli-wen"
@@ -11,6 +11,7 @@
   "repository": "https://github.com/keli-wen/rondo",
   "keywords": [
     "agent-skills",
+    "automation",
     "adlc",
     "agent-native",
     "agents-md",

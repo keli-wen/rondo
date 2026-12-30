@@ -17,6 +17,6 @@ Registry of durable repository context documents in `keli-wen/rondo`. Skills suc
 
 | Path | Status | Owns | Read when |
 |---|---|---|---|
-| [`contexts/adlc-architecture.md`](./adlc-architecture.md) | Active | Rondo's 11-skill architecture (`H` Interaction · `B` Execution · `A` Repo Foundation · `A'` Compound Back), deletion ownership, and 5-function repo contract model | Updating positioning, README framing, overview diagrams, or proposing a new skill |
+| [`contexts/adlc-architecture.md`](./adlc-architecture.md) | Active | Rondo's skill architecture (`H` Interaction · `B` Execution · `A` Repo Foundation · `A'` Compound Back), deletion ownership, and 5-function repo contract model | Updating positioning, README framing, overview diagrams, or proposing a new skill |
 | [`contexts/skill-contracts.md`](./skill-contracts.md) | Active | Frontmatter schema, bilingual parity, downward DAG, shared output sync, slash & load-on-use conventions, anti-leak checks, and PR review checklist | Creating, refactoring, or reviewing any file under `skills/`, `skills-zh/`, or plugin manifests |
 | [`contexts/shared-output-principle.md`](./shared-output-principle.md) | Active | Canonical EN and ZH human-facing output block synced into all non-`handback` skills via `scripts/sync-shared-output.py` | Updating baseline human-facing communication rules across Rondo |

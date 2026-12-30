@@ -6,7 +6,9 @@ Durable architectural thesis for `keli-wen/rondo`.
 
 Rondo uses **Agentic Development Lifecycle (ADLC)** for how people and agents deliver software together. People set intent, authority, and acceptance criteria. Agents investigate, prototype, implement, and present honest evidence. Real outcomes compound back into the repository so the next task starts from a cleaner, sharper base.
 
-In a musical rondo, the main theme returns after each episode (`A -> B -> A' -> C -> A''`). Rondo keeps the entire core pack to **11 orthogonal skills** across four clear groups (`5 + 3 + 2 + 1`):
+In a musical rondo, the main theme returns after each episode (`A -> B -> A' -> C -> A''`). Rondo groups skills by the job they do. The number of skills can change as those jobs evolve.
+
+The optional [`/rondo` entry point](../skills/rondo/SKILL.md) sits above these groups. It handles straightforward requests directly and loads a specialist only when the task calls for one. It respects the user's limits and each skill's stopping conditions. Its scope ends with the task. All specialist skills remain independently usable.
 
 1. **Human Interaction & Thinking (`H` — 5 skills)**:
    Protect human attention, eliminate ambiguity between "just check" and "teach me", and step back before stacking patches.
@@ -14,7 +16,7 @@ In a musical rondo, the main theme returns after each episode (`A -> B -> A' -> 
    - **`/teach`** — Read-only walkthrough and history archaeology: explain mechanisms progressively along real data/user flows and answer "why" strictly from git/PR/context records.
    - **`/zoom-out`** — Step back from the current implementation to question the goal, shared hidden assumptions, and standard industry framing without defaulting to a rewrite.
    - **`/grill-me`** — Low-friction alignment before building: resolve facts and reversible defaults autonomously, route visual/behavioral forks to `/prototype`, and surface only direction-changing human decisions (zero questions is valid).
-   - **`/handback`** — Explicit plain-language reset, decision-ready calibration, and `/handback low` cockpit mode. (A compact Shared Output Principle is synced into every other skill at build/publish time so baseline readability works everywhere.)
+   - **`/handback`** — Restates unclear replies in plain language and highlights decisions. The shared output principle gives every other skill the same basic communication guidance.
 
 2. **Design & Execution (`B` — 3 skills)**:
    Run on top of the repository's contracts with clean isolation between divergence and implementation.
@@ -22,8 +24,9 @@ In a musical rondo, the main theme returns after each episode (`A -> B -> A' -> 
    - **`/fan-out`** — Mode-aware multi-agent dispatch strictly separating **Explore** (prior-free independent divergence), **Execute** (shared-contract parallel implementation), and **Review** (isolated scrutiny), with fresh-vs-resume subagent discipline.
    - **`/handoff`** — Minimal-sufficient task transfer across sessions, agents, or compactions by reference, stamped for freshness and scrubbed of secrets.
 
-3. **Repo Foundation & Pruning (`A` — 2 skills)**:
-   Diagnose, scaffold, guard, and **actively prune** both instructions and code.
+3. **Repo Foundation & Automation (`A` — 3 skills)**:
+   Maintain the code, instructions, and recurring checks that carry over between tasks.
+   - **`/automation`** — A core skill for designing recurring tasks and tuning them from real output. It defines when to stay quiet, what a person needs to decide, and what each run may do. The host handles scheduling. A single design session can improve many future runs.
    - **`/adlc-doctor`** — Instruction and contract doctor (`lite` / `init` / `deep`) that also owns **instruction deletion & model-upgrade unhobbling** (retiring no-op and code-enforced prose).
    - **`/arch-doctor`** — Scale-adaptive heuristic codebase doctor (`lite` / `guard` / `align`) scoped by `git log` hotspots that owns **codebase deletion** (dead code, single-caller pass-through wrappers, and parallel clones).
 

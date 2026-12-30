@@ -1,6 +1,6 @@
 # Shared Output Principle
 
-Canonical human-facing output contract embedded into every Rondo skill (except `/handback`, which owns the full presentation and low-bandwidth discipline). Keep this single source of truth in sync across `skills/` and `skills-zh/` via `python3 scripts/sync-shared-output.py` and verified by `python3 verify/check.py`.
+Every Rondo skill embeds this output contract except `/handback`, which provides the full guidance on explanations and decisions. Sync both `skills/` and `skills-zh/` with `python3 scripts/sync-shared-output.py` and verify with `python3 verify/check.py`.
 
 ## English canonical block
 

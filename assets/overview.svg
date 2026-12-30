@@ -153,20 +153,20 @@
   <!-- Modes wrapper frame inside Band 2 -->
   <rect class="frame" x="50" y="408" width="650" height="272" rx="11"/>
   <rect class="label-bg" x="502" y="401" width="184" height="14"/>
-  <text class="ink2" x="508" y="412" font-size="11">attention modes (every turn)</text>
+  <text class="ink2" x="508" y="412" font-size="11">human-facing output</text>
 
   <!-- Mode cards riding on frame -->
   <g>
     <rect class="node" x="68" y="382" width="198" height="50" rx="8"/>
     <rect class="acc-mode" x="78" y="394" width="4" height="26" rx="2"/>
-    <text class="mono ink" x="92" y="404" font-size="13.5" font-weight="600">lowband</text>
-    <text class="ink2" x="92" y="421" font-size="10.5">filters decisions, keeps authority</text>
+    <text class="mono ink" x="92" y="404" font-size="13.5" font-weight="600">handback</text>
+    <text class="ink2" x="92" y="421" font-size="10.5">explains decisions plainly</text>
   </g>
   <g>
     <rect class="node" x="282" y="382" width="204" height="50" rx="8"/>
     <rect class="acc-mode" x="292" y="394" width="4" height="26" rx="2"/>
-    <text class="mono ink" x="306" y="404" font-size="13.5" font-weight="600">readout</text>
-    <text class="ink2" x="306" y="421" font-size="10.5">one-read declarative reports</text>
+    <text class="ink" x="306" y="404" font-size="13.5" font-weight="600">Shared output</text>
+    <text class="ink2" x="306" y="421" font-size="10.5">answers first, flags gaps</text>
   </g>
 
   <!-- Band 2 downward edges (planar, zero crossings) -->

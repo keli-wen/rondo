@@ -18,7 +18,8 @@ Standards for creating, editing, and reviewing skills in `keli-wen/rondo`.
 3. **Load-on-use**: whenever an orchestrating skill invokes `/name`, it loads the full `SKILL.md` rather than acting from a one-line summary.
 4. **Synced shared output principle**: every non-`handback` skill in `skills/` and `skills-zh/` embeds the canonical block from `contexts/shared-output-principle.md` between `<!-- shared-output:start -->` and `<!-- shared-output:end -->` so standalone single-skill installs inherit human-facing output hygiene with zero runtime cross-skill dependency. Sync with `python3 scripts/sync-shared-output.py`.
 5. **Downward-only acyclic DAG**:
-   - Layer 1: `adlc-doctor`, `arch-doctor`, `distill`, `grill-me`, `zoom-out`
+   - Layer 0: `rondo` is an explicit, task-scoped entry point. Its bilingual routing tables list every other skill. Read-only skills answer the user's request directly and stop. No skill calls back into the entry point.
+   - Layer 1: `adlc-doctor`, `arch-doctor`, `automation`, `distill`, `grill-me`, `zoom-out`
    - Layer 2: `prototype`
    - Layer 3: `fan-out`
    - Layer 4: `handoff`
@@ -40,6 +41,7 @@ All four manifests must stay synchronized whenever version, description, or keyw
 
 Because `verify/check.py` already enforces JSON validity, EN↔ZH file parity, shared-output sync, frontmatter fields, private-leak scans, link resolution, SVG XML well-formedness, AGY packaging, and `AGENTS.md` size budget, reviewers focus on what scripts cannot prove:
 
+- **Removed commands** — List each removed or renamed skill, the reason, and where its behavior went. If a capability is lost, say so explicitly. Manual invocation counts alone miss the ongoing value of recurring tasks.
 - **Semantic EN↔ZH fidelity**: does `skills-zh/` preserve every invariant, edge case, and boundary of `skills/` in natural Chinese? Compare allowed actions for the same request across both languages (for example, neither version of `/handoff` should infer permission to push).
 - **Cross-skill coherence**: does an edit in one skill (or reference playbook) contradict another skill's contract (e.g., Explore vs. Execute dispatch isolation, verification budgets, authorization boundaries, carrier ownership)?
 - **Readout clarity**: is every new rule concrete, axiomatic, and free of brittle numeric micromanagement or marketing antithesis?

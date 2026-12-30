@@ -5,102 +5,55 @@
 
 [中文版 README](./README.zh-CN.md)
 
-**Rondo is an 11-skill ADLC pack for people and agents building software together.** Use this repository as a reference or [install the skills](#install) to tighten human-agent interaction, run mode-aware execution, and keep your repository self-improving and lean.
+**Rondo — Agent skills for getting more done with less human attention.**
 
-## What ADLC means here
+Give your coding agent a goal and the limits that matter. Rondo investigates, verifies the result, and brings you the decisions that could change the direction of the work.
 
-The **Agentic Development Lifecycle (ADLC)** is how people and agents deliver software together. People set intent, authority, and acceptance criteria. Agents investigate, prototype, implement, and present honest evidence. Real outcomes compound back into the repository — and outdated rules or dead code get pruned — so the next task starts from a stronger base.
+## Getting Started
 
-### How the four parts work together (`5 + 3 + 2 + 1 = 11`)
+[Install Rondo](./INSTALL.md), open a project, and choose [`/rondo:rondo`](./skills/rondo/SKILL.md). Add your request in plain language. This example uses the Claude Code plugin. [Other hosts](./INSTALL.md#invocation) spell the same entry point differently.
 
-In a musical rondo the theme returns after each episode (`A -> B -> A'`). Rondo caps its core pack at **11 orthogonal skills**, each owning one clear intent — and every write or audit boundary explicitly owns **deletion** so rules and code do not silently bloat:
-
-- **Human Interaction (`H` · 5 skills)** — control agent behavior without memorizing a manual: `/just-ask` (one-turn read-only brake), `/teach` (progressive walkthrough + record-based history archaeology), `/zoom-out` (step back to question goals, hidden assumptions, and standard framing — zero rewrite bias), `/grill-me` (low-friction alignment surfacing only direction-changing human trade-offs), and `/handback` (plain-language reset, decision calibration, and `/handback low`). A compact Shared Output Principle is also synced into every other skill so baseline readability works everywhere.
-- **Design & Execution (`B` · 3 skills)** — move from ambiguity to verified code cleanly: `/prototype` (isolated throwaway artifact to settle UX/state questions by direct observation), `/fan-out` (strictly separates **Explore** prior-free divergence, **Execute** shared-contract implementation, and **Review** isolated scrutiny), and `/handoff` (freshness-stamped, secret-redacted transfer by reference).
-- **Repo Foundation & Pruning (`A` · 2 skills)** — diagnose, guard, and actively prune: `/adlc-doctor` (instructions, contracts, and model-upgrade unhobbling / no-op deletion) and `/arch-doctor` (hotspot-scoped codebase structure, boundary guards, and dead-code / single-caller wrapper deletion).
-- **Compound Back (`A'` · 1 skill)** — close the loop: `/distill` turns completed sessions, trajectories, PR reviews, feedback waves, or recurring bugs into durable upgrades (code/checks, `contexts/` decisions & axioms, or skill refinements) while deleting superseded prose — and treats zero output as a valid outcome.
-
-```mermaid
-flowchart LR
-  H["Interaction (H)<br/>/just-ask · /teach · /zoom-out · /grill-me · /handback"]
-  B["Design & Execution (B)<br/>/prototype · /fan-out · /handoff"]
-  A["Repo Foundation (A)<br/>/adlc-doctor · /arch-doctor"]
-  AP["Compound Back (A′)<br/>/distill"]
-
-  A --> B
-  B --> AP
-  AP --> A
-  H -.-> A
-  H -.-> B
-  H -.-> AP
+```text
+/rondo:rondo Every retry sends two notifications. Find out why. Leave the code alone for now.
 ```
 
-## Install
+Rondo traces the retry, explains what it found and what remains uncertain, then stops. When you're ready, follow up with “Fix it and add a regression test.” You can leave off the command for the rest of that task.
 
-Installation adds the 11 canonical English skills (`v0.3.0`). Your project keeps its own rules and checks. Run `/adlc-doctor` for a read-only diagnosis, or start using the interaction skills right away.
+## When to use it
 
-```bash
-npx skills@latest add keli-wen/rondo
-```
-
-That installs ordinary, unnamespaced skills (`/just-ask`, `/teach`, `/zoom-out`, `/grill-me`, `/handback`, `/prototype`, `/fan-out`, `/handoff`, `/adlc-doctor`, `/arch-doctor`, `/distill`). The same pack is available as a plugin under the `rondo` namespace:
-
-Codex:
-
-```bash
-codex plugin marketplace add keli-wen/rondo
-codex plugin add rondo@rondo
-```
-
-Claude Code:
-
-```bash
-claude plugin marketplace add keli-wen/rondo
-claude plugin install rondo@rondo
-```
-
-Antigravity (generates `rondo-*` prefixed bundle cleanly into `~/.gemini/config/plugins/rondo`):
-
-```bash
-python3 scripts/build-agy-plugin.py
-```
-
-See [the installation guide](./INSTALL.md) for global/project installs, namespace details, and migrating from `devai@dev-skills`.
-
-## Skills (11 core)
-
-### Human interaction & thinking (`H` · 5)
-
-| When you think… | Use |
+| Your request | What Rondo does |
 |---|---|
-| "I'm just asking — check and answer directly, don't touch anything" | `/just-ask` |
-| "Walk me through how this works and why it was built this way (from git/PR history, not guesses)" | `/teach` |
-| "Wait — are we solving the wrong problem or carrying a broken assumption? What's the standard term for this?" | `/zoom-out` |
-| "What genuine direction-changing trade-offs still need my call before we build?" | `/grill-me` |
-| "Say that again in plain language" / "Too tired, switch to `/handback low`" | `/handback` |
+| “Fix the typo on this button.” | Makes the edit and checks the result directly. |
+| “Let me try autosave and manual submission on this form.” | Shows both behaviors in an isolated prototype and waits for your choice before changing production code. |
+| “My daily CI report is too noisy. Stay quiet when everything passes.” | Uses the current instructions and a sample report to tune alerts, including what happens if the check itself breaks. |
 
-### Design & execution (`B` · 3)
+## Individual skills
 
-| When you… | Use |
+Rondo loads these skills as needed. You can also use them directly. The table shows their names without a plugin prefix.
+
+| I want to… | Skill |
 |---|---|
-| want an isolated throwaway preview or runnable experiment to settle a UX, layout, or state question directly | `/prototype` |
-| want parallel subagents with explicit **Explore** (prior-free), **Execute** (shared-contract), or **Review** (isolated) modes | `/fan-out` |
-| want to transfer ownership or restart in a fresh session by reference, stamped for freshness and scrubbed of secrets | `/handoff` |
+| Get a checked answer without changing anything | [`/just-ask`](./skills/just-ask/SKILL.md) |
+| Understand a design through the code and its history | [`/teach`](./skills/teach/SKILL.md) |
+| Check whether we're solving the right problem | [`/zoom-out`](./skills/zoom-out/SKILL.md) |
+| Resolve the trade-offs that matter before building | [`/grill-me`](./skills/grill-me/SKILL.md) |
+| Hear it again in plain language and see what I need to decide | [`/handback`](./skills/handback/SKILL.md) |
+| Try an interaction before committing to it | [`/prototype`](./skills/prototype/SKILL.md) |
+| Split independent exploration, implementation, or review across agents | [`/fan-out`](./skills/fan-out/SKILL.md) |
+| Transfer work to another session or owner | [`/handoff`](./skills/handoff/SKILL.md) |
+| Design a recurring task or tune a noisy automation | [`/automation`](./skills/automation/SKILL.md) |
+| Find conflicting repo instructions and gaps in verification | [`/adlc-doctor`](./skills/adlc-doctor/SKILL.md) |
+| Investigate module boundaries and redundant code | [`/arch-doctor`](./skills/arch-doctor/SKILL.md) |
+| Turn completed work into lasting improvements | [`/distill`](./skills/distill/SKILL.md) |
 
-### Repo foundation & pruning (`A` · 2)
+## Design
 
-| When you… | Use |
-|---|---|
-| want read-only ADLC contract diagnosis (`lite`), proportional scaffolding (`init`), or lossless refactor & model-upgrade unhobbling (`deep`) | `/adlc-doctor` |
-| want hotspot-scoped codebase structure diagnosis (`lite`), fast self-explaining boundary guards (`guard`), or subtract-first modular alignment (`align`) | `/arch-doctor` |
+The main theme of a rondo returns after each episode. In Rondo, each task can improve the next one. For example, turn a recurring failure into a check and use `/automation` to decide when it should interrupt someone. The [ADLC architecture guide](./contexts/adlc-architecture.md) explains how people and agents share the work.
 
-### Compound back (`A'` · 1)
+<details>
+<summary>Repository maintenance, checks, and bilingual sync</summary>
 
-| When you… | Use |
-|---|---|
-| finish a session, PR review, feedback wave, or recurring bug investigation and want durable lessons distilled into code/checks, `contexts/`, or skills (while deleting superseded prose) | `/distill` |
-
-## Explicit ownership of deletion
+### Explicit ownership of deletion
 
 Adding rules or helpers feels safe; deleting feels risky. Rondo ties pruning to every write and audit boundary:
 
@@ -109,7 +62,7 @@ Adding rules or helpers feels safe; deleting feels risky. Rondo ties pruning to 
 - **Bloated `AGENTS.md` & no-op rules after model upgrades** → `/adlc-doctor` (unhobbling pass tracking net byte reduction).
 - **Throwaway exploration artifacts & noisy prose** → `/prototype` (isolated scratch) + `/handback` / Shared Output Principle.
 
-## Choosing the scaffold
+### Choosing the scaffold
 
 When a frontier model upgrades, replay representative tasks and remove one aid at a time under constant permissions and acceptance criteria. Retire steps that no longer improve outcomes.
 
@@ -128,6 +81,8 @@ The [repository contract guide](./skills/adlc-doctor/references/contracts.md) se
 - `skills/` is the canonical English pack shipped by all install channels (`skills/handback/areas/chinese.md` loads automatically when replying in Chinese). `skills-zh/` is its 1:1 Chinese reading mirror.
 - Every non-`handback` skill embeds the canonical block from [`contexts/shared-output-principle.md`](./contexts/shared-output-principle.md) via `python3 scripts/sync-shared-output.py` (enforced by CI), so standalone single-skill installs still deliver clear, honest human-facing replies.
 
+</details>
+
 ## Contributing
 
 Start with these files when contributing to Rondo:
@@ -139,5 +94,5 @@ Start with these files when contributing to Rondo:
 ## References & License
 
 - [mattpocock/skills](https://github.com/mattpocock/skills): inspiration for `grilling` interview mechanics in `/grill-me`, `standards` and `spec-alignment` axes in `/fan-out` review, and lean skill authoring (MIT).
-- [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack): inspiration for record-based history archaeology, progressive walkthroughs, throwaway prototyping, premise questioning, and subtraction discipline.
+- [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack): inspiration for the single entry point, on-demand skill selection, record-based history archaeology, progressive walkthroughs, throwaway prototyping, premise questioning, and subtraction discipline.
 - Licensed under the [MIT License](./LICENSE).

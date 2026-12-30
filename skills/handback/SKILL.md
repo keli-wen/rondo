@@ -1,15 +1,15 @@
 ---
 name: handback
-description: Explicit agent-to-human communication reset and attention alignment — re-pitch a dense or jargon-heavy message in plain language, structure decision-ready handbacks, or toggle low-bandwidth cockpit mode when tired. Use for /handback, "/handback low", "too tired, keep it short", "speak plain language", "I didn't follow that", or "your output is hard to read".
+description: Restate a dense reply in plain language or clarify what the user needs to decide. Use for /handback, "speak plain language", "I didn't follow that", or "your output is hard to read".
 metadata:
-  short-description: Plain-language reset, decision handback & lowband mode
+  short-description: Explain a reply clearly and highlight decisions
 ---
 
 # handback — make agent output effortless for a human to act on
 
-Every Rondo skill already carries the baseline human-facing output principle (answer first, supply missing background, self-verify within authority, surface real judgments). Invoke `/handback` explicitly when you want to **re-pitch a message that did not land**, **tighten a complex decision handback**, or **switch into low-bandwidth cockpit mode**.
+Every Rondo skill already carries the shared output principle. Use `/handback` to **explain an unclear reply** or **bring a decision into focus**.
 
-**Standing use**: the core below is stateless and works without being invoked. You can paste the Shared Output Principle (or this core) into `AGENTS.md` / `CLAUDE.md`. Never paste `areas/lowband.md` into an always-on instruction file.
+For standing guidance, you can paste the shared output principle or the core rules below into `AGENTS.md` or `CLAUDE.md`.
 
 **Language**: mirror the user's language. When replying in Chinese, read `areas/chinese.md` as well.
 
@@ -21,7 +21,6 @@ Handback governs how you select and present information; it never changes what y
 
 - **Re-pitch / plain-language reset** (`/handback`, "speak plain language", "that didn't land", "too much jargon"): immediately restate the previous message in plain spoken language. Unpack every acronym, internal label, or skipped premise the reader lacked. Keep every real risk and caveat intact; cut code dumps, hashes, and implementation ceremony that do not help them decide.
 - **Session baseline** (`/handback` on an ongoing conversation): holds the full calibration below for the rest of the session.
-- **Low-bandwidth overlay** (`/handback low`, "too tired", "brain is fried", "low bandwidth"): layers `areas/lowband.md` on top of the baseline until the user says `"back to normal"` or `off`. Never activate `areas/lowband.md` automatically from another skill.
 
 ## Sort what you know into three buckets
 
@@ -46,7 +45,6 @@ Before writing a substantial handback, sort everything and give main screen spac
 | Output supports a human decision (reviews, proposals, exceptions, multi-option trade-offs) | `areas/decisions.md` |
 | Fixing dense, AI-sounding prose or calibrating sentence craft | `areas/prose.md` |
 | Replying in Chinese | `areas/chinese.md` |
-| User explicitly triggers low-energy / low-bandwidth mode (`/handback low`, "too tired") | `areas/lowband.md` |
 
 ## Rules
 

@@ -4,14 +4,15 @@
     "name": "Keli Wen",
     "url": "https://github.com/keli-wen"
   },
-  "description": "ADLC skill pack for Claude Code, Codex, and Antigravity: 11 orthogonal skills spanning human-agent interaction, mode-aware execution, repo doctors, and session-to-repo distillation.",
+  "description": "Agent skills for getting more done with less human attention. Design quieter automations, coordinate agents, and turn recurring issues into checks in Claude Code, Codex, and Antigravity.",
   "plugins": [
     {
       "name": "rondo",
       "source": "./",
-      "description": "ADLC skill pack for Claude Code, Codex, and Antigravity: 11 orthogonal skills spanning human-agent interaction, mode-aware execution, repo doctors, and session-to-repo distillation.",
+      "description": "Agent skills for getting more done with less human attention. Design quieter automations, coordinate agents, and turn recurring issues into checks in Claude Code, Codex, and Antigravity.",
       "tags": [
         "agent-skills",
+        "automation",
         "adlc",
         "agent-native",
         "agents-md",

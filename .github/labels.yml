@@ -18,16 +18,16 @@
   color: "6e7781"
   description: "Repository setup, CI, plugin manifests, or release hygiene"
 
-# Area (matches Rondo's 11-skill architecture + verify)
+# Area (matches Rondo's skill groups + verify)
 - name: "area:setup"
   color: "0f8f72"
-  description: "Repo foundation & compounding (adlc-doctor, arch-doctor, distill)"
+  description: "Repo foundation & compounding (adlc-doctor, arch-doctor, automation, distill)"
 - name: "area:execution"
   color: "2a78d6"
   description: "Design & execution (prototype, fan-out, handoff)"
 - name: "area:protocol"
   color: "5319e7"
-  description: "Human interaction & thinking (just-ask, teach, zoom-out, grill-me, handback)"
+  description: "Entry point and interaction (rondo, just-ask, teach, zoom-out, grill-me, handback)"
 - name: "area:verify"
   color: "fbca04"
   description: "Verification harness, scripts, and sync checks"

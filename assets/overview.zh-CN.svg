@@ -153,20 +153,20 @@
   <!-- 注意力模式虚线框 -->
   <rect class="frame" x="50" y="408" width="650" height="272" rx="11"/>
   <rect class="label-bg" x="530" y="401" width="156" height="14"/>
-  <text class="ink2" x="536" y="412" font-size="11">注意力模式（包覆每一轮）</text>
+  <text class="ink2" x="536" y="412" font-size="11">面向用户的输出</text>
 
   <!-- 模式卡片 -->
   <g>
     <rect class="node" x="68" y="382" width="198" height="50" rx="8"/>
     <rect class="acc-mode" x="78" y="394" width="4" height="26" rx="2"/>
-    <text class="mono ink" x="92" y="404" font-size="13.5" font-weight="600">lowband</text>
-    <text class="ink2" x="92" y="421" font-size="10.5">过滤决策，授权边界不变</text>
+    <text class="mono ink" x="92" y="404" font-size="13.5" font-weight="600">handback</text>
+    <text class="ink2" x="92" y="421" font-size="10.5">用白话讲清需要做的决定</text>
   </g>
   <g>
     <rect class="node" x="282" y="382" width="210" height="50" rx="8"/>
     <rect class="acc-mode" x="292" y="394" width="4" height="26" rx="2"/>
-    <text class="mono ink" x="306" y="404" font-size="13.5" font-weight="600">readout</text>
-    <text class="ink2" x="306" y="421" font-size="10.5">一眼读懂（也可贴进 AGENTS）</text>
+    <text class="ink" x="306" y="404" font-size="13.5" font-weight="600">共享输出原则</text>
+    <text class="ink2" x="306" y="421" font-size="10.5">先给结论，说明验证缺口</text>
   </g>
 
   <!-- 第二层依赖边（零交叉） -->

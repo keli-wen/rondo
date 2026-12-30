@@ -2,11 +2,20 @@
 
 [English version](./INSTALL.md)
 
-下面所有命令装的都是英文事实源 `skills/`（`v0.3.0`，11 个核心 skill）。`skills-zh/` 是它的 1:1 中文阅读镜像，不作为单独发行版，见[用中文读这些 skill](#用中文读这些-skill)。
+下面所有命令装的都是英文事实源 `skills/`（`v0.3.1`）。`skills-zh/` 是它的 1:1 中文阅读镜像，不作为单独发行版，见[用中文读这些 skill](#用中文读这些-skill)。
 
-## 安装为普通 skills
+## 调用入口
 
-这种方式适用于 `skills` CLI 支持的各种 agent。安装后没有 plugin 命名空间，直接使用 `/just-ask`、`/teach`、`/zoom-out`、`/grill-me`、`/handback`、`/prototype`、`/fan-out`、`/handoff`、`/adlc-doctor`、`/arch-doctor` 与 `/distill`。
+选择一种安装方式即可。建议安装整套技能，让入口按需读取同一个包里的其他技能。
+
+| 安装方式 | 如何调用 |
+|---|---|
+| Claude Code 插件 | `/rondo:rondo` |
+| Codex 插件 | 输入 `$`，在技能列表里选择 `rondo:rondo` |
+| Antigravity 插件 | `/rondo-rondo` |
+| 普通技能 | 支持斜杠命令时用 `/rondo`，在 Codex 中输入 `$` 并选择 `rondo` |
+
+## 安装为普通技能
 
 ### 安装到当前项目
 
@@ -25,8 +34,6 @@ npx skills@latest add keli-wen/rondo -g
 如果只想安装给某个 agent，可以使用 `-a`，例如 `-a codex`、`-a claude-code` 或 `-a gemini-cli`。
 
 ## 安装为 plugin
-
-Plugin 会把整套 skills 放在 `rondo` 命名空间下。例如，`/adlc-doctor` 变成 `/rondo:adlc-doctor`，`/handback` 变成 `/rondo:handback`。
 
 Codex：
 
@@ -50,15 +57,9 @@ python3 scripts/build-agy-plugin.py
 
 这些都是普通终端命令，不必先进入 Codex 或 Claude Code 的交互会话。
 
-## 安装后的第一条命令（先做第一步 Setup）
+## 第一次使用
 
-在任意代码库里先跑一次纯只读的 ADLC 根基诊断（零改动）：
-
-```text
-/adlc-doctor
-```
-
-若仓库已有 `AGENTS.md` 或 `CLAUDE.md`，Rondo 会体检截断风险、场景路由、no-op 散文、隐性包装 hack 与跨契约冲突，并提供 `/adlc-doctor deep` 无损重构与减负方案；若仓库尚未配置，则会汇报准备度缺口并提议用 `/adlc-doctor init` 生成恰如其分的最小脚手架。等仓库根基理顺后，人机交互、执行与提纯技能（`/just-ask`、`/teach`、`/zoom-out`、`/grill-me`、`/prototype`、`/fan-out`、`/handoff`、`/handback`、`/distill`）即可形成完整闭环。
+选中入口后，输入“帮我看看这个项目怎么验证改动，先别改文件”。同一任务可以直接追问。更多例子见[快速开始](./README.zh-CN.md#快速开始)。
 
 ## 从 devai 迁移
 
