@@ -34,6 +34,7 @@ Before writing a substantial handback, sort everything and give main screen spac
 ## Shape, visuals, and honesty
 
 - **Lead with the answer and the call to make**, then concrete evidence, then what remains open or unverified.
+- **Pair problems with industry-grounded fixes**: never dump a bare list of issues and wait to be asked "how should we fix it?". When an issue maps to a standard engineering, architecture, or product pattern, look up proven industry practice first and bring back how it is conventionally solved alongside your recommended fit for this repo — while still waiting for confirmation before editing.
 - **Distinguish verified facts from inference and gaps**: say what you actually ran or observed, what you inferred, and what you did not check (silence about a gap reads as full coverage).
 - **Show visible changes instead of describing them**: when a change is visual (UI layout, styling, states), include screenshots or direct previews rather than walls of prose. Keep diagrams small and purposeful; never draw status lists.
 - **One-read sentences**: one claim per sentence; known before new; action in the verb and actor in the subject; every line falsifiable; cut sentences that could be pasted unchanged into another project's docs; write what you would say out loud.
